@@ -1,0 +1,877 @@
+rules_version = '2';
+
+// ============================================================================
+// Assumed Data Model
+// ============================================================================
+//
+// 1. Collection: /site_settings/{settingId}
+//    Document IDs: 'public' | 'cms_content'
+//    - 'public' (SiteSettingsPublic — zero PII):
+//        cmsDocId: string (required, 1..120 chars)
+//        cmsFolderId: string (required, 1..120 chars)
+//        updatedAt: string (required, ISO-8601 UTC timestamp)
+//        theme: map (optional, strict ThemeSettings schema, 11 keys)
+//        seo: map (optional, strict SeoSettings schema, 9 keys, routes <= 20)
+//        checkoutPublic: map (optional, strict CheckoutPublicSettings schema, 13 keys)
+//        featureFlags: map (optional, strict FeatureFlagSettings schema, 5 bool keys)
+//    - 'cms_content' (CmsSnapshot):
+//        docId: string (required, 1..120 chars)
+//        rawText: string (required, 1..200000 chars)
+//        syncedAt: string (required, ISO-8601 UTC timestamp)
+//        parsed: map (optional, <= 100 keys)
+//        syncSource: string (optional, <= 64 chars)
+//
+// 2. Collection: /catalog_items/{itemId}
+//    Document ID: itemId matching data.id (^[a-z0-9-]+$, 1..80 chars)
+//    Fields:
+//      - id: string (required, immutable via id == itemId, 1..80 chars, ^[a-z0-9-]+$)
+//      - category: string (required, 1..40 chars)
+//      - name: string (required, 1..180 chars)
+//      - priceInr: number (required, 0..100000000)
+//      - hsn: string (required, 1..16 chars)
+//      - active: bool (required)
+//      - updatedAt: string (required, ISO-8601 UTC timestamp)
+//      - subtitle: string (optional, <= 260 chars)
+//      - description: string (optional, <= 1500 chars)
+//      - dimensions: string (optional, <= 120 chars)
+//      - gstPercent: number (optional, 0..100)
+//      - crateWeightKg: number (optional, 0..5000)
+//      - leadTime: string (optional, <= 120 chars)
+//      - featured: bool (optional)
+//
+// 3. Collection: /admin_integrations/{integrationId}
+//    Document IDs: 'payment_gateway' | 'zoho_books' | 'notifications'
+//    Fields:
+//      - provider: string (required, 1..80 chars)
+//      - enabled: bool (required)
+//      - mode: string (required, 1..32 chars)
+//      - config: map (required, validated per integrationId schema)
+//      - updatedAt: string (required, ISO-8601 UTC timestamp)
+//      - updatedByUid: string (required, == request.auth.uid, 1..128 chars)
+//
+// 4. Collection: /workspace_builds/{buildId}
+//    Document ID: auto-generated Firestore ID
+//    Fields:
+//      - ownerId: string (required, immutable, == request.auth.uid on create, 1..128 chars)
+//      - ownerEmail: string (required, immutable, == verified request.auth.token.email on create, <= 200 chars)
+//      - title: string (required, 1..160 chars)
+//      - pillar: string (required, in ['chatush', 'sthapatya', 'vistara', 'vyuh', 'upakarana', 'simhasana'])
+//      - summary: string (required, <= 500 chars)
+//      - configJson: string (required, 1..25000 chars)
+//      - subtotalInr: number (required, 0..100000000)
+//      - totalInclGstInr: number (required, 0..120000000)
+//      - createdAt: string (required, ISO-8601 UTC timestamp)
+//
+// 5. Collection: /orders/{orderId}
+//    Document ID: auto-generated Firestore ID (server-created via Admin SDK)
+//    Fields:
+//      - ownerId: string (required, immutable, 1..128 chars)
+//      - ownerEmail: string (optional, <= 200 chars)
+//      - orderRef: string (required, immutable, 1..40 chars)
+//      - clientName: string (required, immutable, 1..160 chars)
+//      - companyName: string (optional, <= 200 chars)
+//      - gstin: string (optional, <= 24 chars)
+//      - phone: string (optional, <= 32 chars)
+//      - billingState: string (optional, <= 80 chars)
+//      - deliveryCity: string (required, 1..80 chars)
+//      - shippingAddress: string (optional, <= 600 chars)
+//      - itemsJson: string (required, 1..40000 chars)
+//      - subtotalInr: number (required, 0..500000000)
+//      - cgstInr: number (optional, 0..100000000)
+//      - sgstInr: number (optional, 0..100000000)
+//      - igstInr: number (optional, 0..100000000)
+//      - totalInclGstInr: number (required, 0..600000000)
+//      - payableNowInr: number (optional, 0..600000000)
+//      - paymentMethod: string (optional, <= 40 chars)
+//      - paymentStatus: string (required, 1..40 chars)
+//      - productionStatus: string (required, mutable by admin, enum of 7 Karkhana stages)
+//      - razorpayOrderId: string (optional, <= 80 chars)
+//      - razorpayPaymentId: string (optional, <= 80 chars)
+//      - zohoInvoiceNumber: string (optional, <= 80 chars)
+//      - zohoInvoiceUrl: string (optional, <= 500 chars)
+//      - createdAt: string (required, immutable, ISO-8601 UTC timestamp)
+//      - updatedAt: string (required, mutable by admin, ISO-8601 UTC timestamp)
+//
+// 6. Collection: /bespoke_briefs/{briefId}
+//    Document ID: auto-generated Firestore ID
+//    Fields:
+//      - ownerId: string (required, immutable, == request.auth.uid on create, 1..128 chars)
+//      - ownerEmail: string (required, immutable, == verified request.auth.token.email on create, <= 200 chars)
+//      - referenceCode: string (required, immutable, 1..40 chars)
+//      - scope: string (required, 1..80 chars)
+//      - cabinWidthCm: number (required, 50..5000)
+//      - cabinDepthCm: number (required, 40..5000)
+//      - monitorCount: number (required, 0..20)
+//      - powerSpec: string (required, <= 240 chars)
+//      - fleetQuantity: number (required, 1..1000)
+//      - deliveryCity: string (required, 1..80 chars)
+//      - timeline: string (required, 1..80 chars)
+//      - clientName: string (required, 1..160 chars)
+//      - companyName: string (required, <= 200 chars)
+//      - gstin: string (required, <= 24 chars)
+//      - phone: string (required, <= 32 chars)
+//      - notes: string (required, <= 2000 chars)
+//      - ergonomicAudit: string (required, <= 4000 chars)
+//      - status: string (required, enum ['new_brief', 'batch_reservation', 'cad_in_progress', 'quoted', 'archived'])
+//      - createdAt: string (required, immutable, ISO-8601 UTC timestamp)
+//
+// 7. Collection: /notification_logs/{logId}
+//    Document ID: auto-generated Firestore ID (server-created via Admin SDK)
+//    Fields: channel, event, recipient, status, detail, createdAt
+//
+// ============================================================================
+// Access Matrix
+// ============================================================================
+//
+// - /site_settings/{settingId}:
+//     get, list: authenticated users (settingId in ['public', 'cms_content']; unauthenticated hydrate via /api/public-data)
+//     create, update: admin only ('public' -> isValidSiteSettingsPublic; 'cms_content' -> isValidCmsSnapshot)
+//     delete: denied (false)
+// - /catalog_items/{itemId}:
+//     get, list: authenticated users
+//     create, update: admin only (isValidCatalogItem && data.id == itemId)
+//     delete: admin only
+// - /admin_integrations/{integrationId}:
+//     get, list: admin only (integrationId in ['payment_gateway', 'zoho_books', 'notifications'])
+//     create, update: admin only (integrationId in ['payment_gateway', 'zoho_books', 'notifications'] && updatedByUid == request.auth.uid && isValidAdminIntegration)
+//     delete: denied (false)
+// - /workspace_builds/{buildId}:
+//     get, list: owner (resource.data.ownerId == request.auth.uid) or admin
+//     create: authenticated owner with verified email (ownerId == request.auth.uid && ownerEmail == request.auth.token.email && isValidWorkspaceBuild)
+//     update: denied (false — immutable snapshots)
+//     delete: owner (resource.data.ownerId == request.auth.uid) or admin
+// - /orders/{orderId}:
+//     get, list: owner (resource.data.ownerId == request.auth.uid) or admin
+//     create: denied (false — server-created via Admin SDK only)
+//     update: admin only (isValidWorkspaceOrder && affectedKeys hasOnly ['productionStatus', 'updatedAt'])
+//     delete: denied (false)
+// - /bespoke_briefs/{briefId}:
+//     get, list: owner (resource.data.ownerId == request.auth.uid) or admin
+//     create: authenticated owner with verified email (ownerId == request.auth.uid && ownerEmail == request.auth.token.email && status in ['new_brief', 'batch_reservation'] && isValidBespokeBrief)
+//     update: admin only (isValidBespokeBrief && immutable ['ownerId', 'ownerEmail', 'referenceCode', 'createdAt'])
+//     delete: admin only
+// - /notification_logs/{logId}:
+//     get, list: admin only
+//     create, update, delete: denied (false — server-written audit log only)
+//
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ========================================================================
+    // Helper Functions
+    // ========================================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'goenka.kshitij@gmail.com';
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isIsoTimestamp(ts) {
+      return ts is string
+        && ts.size() >= 20
+        && ts.size() <= 35
+        && ts.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}([.]\\d{1,6})?Z$");
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 3
+        && email.size() <= 200
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
+    }
+
+    // ========================================================================
+    // Nested Map Validators for /site_settings/public
+    // ========================================================================
+
+    function isValidThemeMap(t) {
+      return t is map
+        && t.keys().hasAll([
+          'bgCanvas',
+          'bgSurface',
+          'bgElevated',
+          'bgObsidian',
+          'inkPrimary',
+          'inkSecondary',
+          'inkTertiary',
+          'accentBrass',
+          'displayFont',
+          'defaultIncludeGst',
+          'showAnnouncementBar'
+        ])
+        && t.keys().hasOnly([
+          'bgCanvas',
+          'bgSurface',
+          'bgElevated',
+          'bgObsidian',
+          'inkPrimary',
+          'inkSecondary',
+          'inkTertiary',
+          'accentBrass',
+          'displayFont',
+          'defaultIncludeGst',
+          'showAnnouncementBar'
+        ])
+        && t.bgCanvas is string && t.bgCanvas.size() > 0 && t.bgCanvas.size() <= 16
+        && t.bgSurface is string && t.bgSurface.size() > 0 && t.bgSurface.size() <= 16
+        && t.bgElevated is string && t.bgElevated.size() > 0 && t.bgElevated.size() <= 16
+        && t.bgObsidian is string && t.bgObsidian.size() > 0 && t.bgObsidian.size() <= 16
+        && t.inkPrimary is string && t.inkPrimary.size() > 0 && t.inkPrimary.size() <= 16
+        && t.inkSecondary is string && t.inkSecondary.size() > 0 && t.inkSecondary.size() <= 16
+        && t.inkTertiary is string && t.inkTertiary.size() > 0 && t.inkTertiary.size() <= 16
+        && t.accentBrass is string && t.accentBrass.size() > 0 && t.accentBrass.size() <= 16
+        && t.displayFont is string && t.displayFont in ['Cormorant Garamond', 'Instrument Serif']
+        && t.defaultIncludeGst is bool
+        && t.showAnnouncementBar is bool;
+    }
+
+    function isValidSeoMap(s) {
+      return s is map
+        && s.keys().hasAll([
+          'siteTitle',
+          'siteDescription',
+          'keywords',
+          'canonicalBaseUrl',
+          'ogImageUrl',
+          'robotsPolicy',
+          'googleSiteVerification',
+          'enableJsonLdSchema',
+          'routes'
+        ])
+        && s.keys().hasOnly([
+          'siteTitle',
+          'siteDescription',
+          'keywords',
+          'canonicalBaseUrl',
+          'ogImageUrl',
+          'robotsPolicy',
+          'googleSiteVerification',
+          'enableJsonLdSchema',
+          'routes'
+        ])
+        && s.siteTitle is string && s.siteTitle.size() > 0 && s.siteTitle.size() <= 180
+        && s.siteDescription is string && s.siteDescription.size() <= 500
+        && s.keywords is string && s.keywords.size() <= 500
+        && s.canonicalBaseUrl is string && s.canonicalBaseUrl.size() <= 300
+        && s.ogImageUrl is string && s.ogImageUrl.size() <= 500
+        && s.robotsPolicy is string && s.robotsPolicy.size() <= 80
+        && s.googleSiteVerification is string && s.googleSiteVerification.size() <= 160
+        && s.enableJsonLdSchema is bool
+        && s.routes is map && s.routes.size() <= 20;
+    }
+
+    function isValidCheckoutPublicMap(c) {
+      return c is map
+        && c.keys().hasAll([
+          'activeGateway',
+          'mode',
+          'razorpayKeyId',
+          'stripePublishableKey',
+          'advancePercentage',
+          'enableUpi',
+          'enableNetbanking',
+          'enableCorporateCards',
+          'enableB2bProforma',
+          'bankBeneficiary',
+          'bankName',
+          'bankAccountNumber',
+          'bankIfsc'
+        ])
+        && c.keys().hasOnly([
+          'activeGateway',
+          'mode',
+          'razorpayKeyId',
+          'stripePublishableKey',
+          'advancePercentage',
+          'enableUpi',
+          'enableNetbanking',
+          'enableCorporateCards',
+          'enableB2bProforma',
+          'bankBeneficiary',
+          'bankName',
+          'bankAccountNumber',
+          'bankIfsc'
+        ])
+        && c.activeGateway is string && c.activeGateway in ['razorpay', 'stripe', 'manual_proforma']
+        && c.mode is string && c.mode in ['test', 'live']
+        && c.razorpayKeyId is string && c.razorpayKeyId.size() <= 160
+        && c.stripePublishableKey is string && c.stripePublishableKey.size() <= 160
+        && c.advancePercentage is number && c.advancePercentage >= 10 && c.advancePercentage <= 100
+        && c.enableUpi is bool
+        && c.enableNetbanking is bool
+        && c.enableCorporateCards is bool
+        && c.enableB2bProforma is bool
+        && c.bankBeneficiary is string && c.bankBeneficiary.size() <= 160
+        && c.bankName is string && c.bankName.size() <= 160
+        && c.bankAccountNumber is string && c.bankAccountNumber.size() <= 160
+        && c.bankIfsc is string && c.bankIfsc.size() <= 160;
+    }
+
+    function isValidFeatureFlagsMap(f) {
+      return f is map
+        && f.keys().hasAll([
+          'enableDirectCheckout',
+          'enableAiErgonomicAudit',
+          'enableWhatsAppConcierge',
+          'enable3dSnapshotInBom',
+          'enableMarqueeAutoScroll'
+        ])
+        && f.keys().hasOnly([
+          'enableDirectCheckout',
+          'enableAiErgonomicAudit',
+          'enableWhatsAppConcierge',
+          'enable3dSnapshotInBom',
+          'enableMarqueeAutoScroll'
+        ])
+        && f.enableDirectCheckout is bool
+        && f.enableAiErgonomicAudit is bool
+        && f.enableWhatsAppConcierge is bool
+        && f.enable3dSnapshotInBom is bool
+        && f.enableMarqueeAutoScroll is bool;
+    }
+
+    // ========================================================================
+    // Nested Config Validators for /admin_integrations/{integrationId}
+    // ========================================================================
+
+    function isValidPaymentGatewayConfig(c) {
+      return c is map
+        && c.keys().hasAll([
+          'razorpayKeyId',
+          'razorpayKeySecret',
+          'razorpayWebhookSecret',
+          'stripeSecretKey',
+          'autoCapture'
+        ])
+        && c.keys().hasOnly([
+          'razorpayKeyId',
+          'razorpayKeySecret',
+          'razorpayWebhookSecret',
+          'stripeSecretKey',
+          'autoCapture'
+        ])
+        && c.razorpayKeyId is string && c.razorpayKeyId.size() <= 256
+        && c.razorpayKeySecret is string && c.razorpayKeySecret.size() <= 256
+        && c.razorpayWebhookSecret is string && c.razorpayWebhookSecret.size() <= 256
+        && c.stripeSecretKey is string && c.stripeSecretKey.size() <= 256
+        && c.autoCapture is bool;
+    }
+
+    function isValidZohoBooksConfig(c) {
+      return c is map
+        && c.keys().hasAll([
+          'enabled',
+          'dataCenter',
+          'organizationId',
+          'clientId',
+          'clientSecret',
+          'refreshToken',
+          'supplierStateCode',
+          'autoCreateInvoiceOnPayment',
+          'autoCreateProformaOnOrder',
+          'salesAccountName'
+        ])
+        && c.keys().hasOnly([
+          'enabled',
+          'dataCenter',
+          'organizationId',
+          'clientId',
+          'clientSecret',
+          'refreshToken',
+          'supplierStateCode',
+          'autoCreateInvoiceOnPayment',
+          'autoCreateProformaOnOrder',
+          'salesAccountName'
+        ])
+        && c.enabled is bool
+        && c.dataCenter is string && c.dataCenter in ['in', 'com', 'eu']
+        && c.organizationId is string && c.organizationId.size() <= 512
+        && c.clientId is string && c.clientId.size() <= 512
+        && c.clientSecret is string && c.clientSecret.size() <= 512
+        && c.refreshToken is string && c.refreshToken.size() <= 512
+        && c.supplierStateCode is string && c.supplierStateCode.size() <= 32
+        && c.autoCreateInvoiceOnPayment is bool
+        && c.autoCreateProformaOnOrder is bool
+        && c.salesAccountName is string && c.salesAccountName.size() <= 512;
+    }
+
+    function isValidNotificationsConfig(c) {
+      return c is map
+        && c.keys().hasAll([
+          'emailEnabled',
+          'resendApiKey',
+          'senderName',
+          'senderEmail',
+          'conciergeRecipients',
+          'karkhanaRecipients',
+          'whatsappEnabled',
+          'whatsappPhoneNumberId',
+          'whatsappAccessToken',
+          'whatsappAdminNumber',
+          'smsEnabled',
+          'smsProvider',
+          'smsAuthKey',
+          'smsSenderId',
+          'smsDltTemplateId',
+          'templates'
+        ])
+        && c.keys().hasOnly([
+          'emailEnabled',
+          'resendApiKey',
+          'senderName',
+          'senderEmail',
+          'conciergeRecipients',
+          'karkhanaRecipients',
+          'whatsappEnabled',
+          'whatsappPhoneNumberId',
+          'whatsappAccessToken',
+          'whatsappAdminNumber',
+          'smsEnabled',
+          'smsProvider',
+          'smsAuthKey',
+          'smsSenderId',
+          'smsDltTemplateId',
+          'templates'
+        ])
+        && c.emailEnabled is bool
+        && c.resendApiKey is string && c.resendApiKey.size() <= 512
+        && c.senderName is string && c.senderName.size() <= 512
+        && c.senderEmail is string && c.senderEmail.size() <= 512
+        && c.conciergeRecipients is string && c.conciergeRecipients.size() <= 512
+        && c.karkhanaRecipients is string && c.karkhanaRecipients.size() <= 512
+        && c.whatsappEnabled is bool
+        && c.whatsappPhoneNumberId is string && c.whatsappPhoneNumberId.size() <= 512
+        && c.whatsappAccessToken is string && c.whatsappAccessToken.size() <= 512
+        && c.whatsappAdminNumber is string && c.whatsappAdminNumber.size() <= 512
+        && c.smsEnabled is bool
+        && c.smsProvider is string && c.smsProvider.size() <= 512
+        && c.smsAuthKey is string && c.smsAuthKey.size() <= 512
+        && c.smsSenderId is string && c.smsSenderId.size() <= 512
+        && c.smsDltTemplateId is string && c.smsDltTemplateId.size() <= 512
+        && c.templates is map && c.templates.size() <= 10;
+    }
+
+    // ========================================================================
+    // Domain Validators
+    // ========================================================================
+
+    function isValidSiteSettingsPublic(data) {
+      return data.keys().hasAll(['cmsDocId', 'cmsFolderId', 'updatedAt'])
+        && data.keys().hasOnly([
+          'cmsDocId',
+          'cmsFolderId',
+          'theme',
+          'seo',
+          'checkoutPublic',
+          'featureFlags',
+          'updatedAt'
+        ])
+        && data.cmsDocId is string
+        && data.cmsDocId.size() > 0
+        && data.cmsDocId.size() <= 120
+        && data.cmsFolderId is string
+        && data.cmsFolderId.size() > 0
+        && data.cmsFolderId.size() <= 120
+        && isIsoTimestamp(data.updatedAt)
+        && (!('theme' in data) || isValidThemeMap(data.theme))
+        && (!('seo' in data) || isValidSeoMap(data.seo))
+        && (!('checkoutPublic' in data) || isValidCheckoutPublicMap(data.checkoutPublic))
+        && (!('featureFlags' in data) || isValidFeatureFlagsMap(data.featureFlags));
+    }
+
+    function isValidCmsSnapshot(data) {
+      return data.keys().hasAll(['docId', 'rawText', 'syncedAt'])
+        && data.keys().hasOnly(['docId', 'rawText', 'parsed', 'syncedAt', 'syncSource'])
+        && data.docId is string
+        && data.docId.size() > 0
+        && data.docId.size() <= 120
+        && data.rawText is string
+        && data.rawText.size() > 0
+        && data.rawText.size() <= 200000
+        && isIsoTimestamp(data.syncedAt)
+        && (!('parsed' in data) || (data.parsed is map && data.parsed.size() <= 100))
+        && (!('syncSource' in data) || (data.syncSource is string && data.syncSource.size() <= 64));
+    }
+
+    function isValidCatalogItem(data) {
+      return data.keys().hasAll(['id', 'category', 'name', 'priceInr', 'hsn', 'active', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id',
+          'category',
+          'name',
+          'subtitle',
+          'description',
+          'dimensions',
+          'priceInr',
+          'hsn',
+          'gstPercent',
+          'crateWeightKg',
+          'leadTime',
+          'active',
+          'featured',
+          'updatedAt'
+        ])
+        && data.id is string
+        && data.id.size() > 0
+        && data.id.size() <= 80
+        && data.id.matches("^[a-z0-9-]+$")
+        && data.category is string
+        && data.category.size() > 0
+        && data.category.size() <= 40
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 180
+        && data.priceInr is number
+        && data.priceInr >= 0
+        && data.priceInr <= 100000000
+        && data.hsn is string
+        && data.hsn.size() > 0
+        && data.hsn.size() <= 16
+        && data.active is bool
+        && isIsoTimestamp(data.updatedAt)
+        && (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 260))
+        && (!('description' in data) || (data.description is string && data.description.size() <= 1500))
+        && (!('dimensions' in data) || (data.dimensions is string && data.dimensions.size() <= 120))
+        && (!('gstPercent' in data) || (data.gstPercent is number && data.gstPercent >= 0 && data.gstPercent <= 100))
+        && (!('crateWeightKg' in data) || (data.crateWeightKg is number && data.crateWeightKg >= 0 && data.crateWeightKg <= 5000))
+        && (!('leadTime' in data) || (data.leadTime is string && data.leadTime.size() <= 120))
+        && (!('featured' in data) || (data.featured is bool));
+    }
+
+    function isValidAdminIntegration(integrationId, data) {
+      return data.keys().hasAll(['provider', 'enabled', 'mode', 'config', 'updatedAt', 'updatedByUid'])
+        && data.keys().hasOnly(['provider', 'enabled', 'mode', 'config', 'updatedAt', 'updatedByUid'])
+        && data.provider is string
+        && data.provider.size() > 0
+        && data.provider.size() <= 80
+        && data.enabled is bool
+        && data.mode is string
+        && data.mode.size() > 0
+        && data.mode.size() <= 32
+        && isIsoTimestamp(data.updatedAt)
+        && data.updatedByUid is string
+        && data.updatedByUid.size() > 0
+        && data.updatedByUid.size() <= 128
+        && ((integrationId == 'payment_gateway' && isValidPaymentGatewayConfig(data.config))
+          || (integrationId == 'zoho_books' && isValidZohoBooksConfig(data.config))
+          || (integrationId == 'notifications' && isValidNotificationsConfig(data.config)));
+    }
+
+    function isValidWorkspaceBuild(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'ownerEmail',
+          'title',
+          'pillar',
+          'summary',
+          'configJson',
+          'subtotalInr',
+          'totalInclGstInr',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'ownerEmail',
+          'title',
+          'pillar',
+          'summary',
+          'configJson',
+          'subtotalInr',
+          'totalInclGstInr',
+          'createdAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() > 0
+        && data.ownerId.size() <= 128
+        && isValidEmail(data.ownerEmail)
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 160
+        && data.pillar is string
+        && data.pillar in ['chatush', 'sthapatya', 'vistara', 'vyuh', 'upakarana', 'simhasana']
+        && data.summary is string
+        && data.summary.size() <= 500
+        && data.configJson is string
+        && data.configJson.size() > 0
+        && data.configJson.size() <= 25000
+        && data.subtotalInr is number
+        && data.subtotalInr >= 0
+        && data.subtotalInr <= 100000000
+        && data.totalInclGstInr is number
+        && data.totalInclGstInr >= 0
+        && data.totalInclGstInr <= 120000000
+        && isIsoTimestamp(data.createdAt);
+    }
+
+    function isValidWorkspaceOrder(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'orderRef',
+          'clientName',
+          'deliveryCity',
+          'itemsJson',
+          'subtotalInr',
+          'totalInclGstInr',
+          'paymentStatus',
+          'productionStatus',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'ownerEmail',
+          'orderRef',
+          'clientName',
+          'companyName',
+          'gstin',
+          'phone',
+          'billingState',
+          'deliveryCity',
+          'shippingAddress',
+          'itemsJson',
+          'subtotalInr',
+          'cgstInr',
+          'sgstInr',
+          'igstInr',
+          'totalInclGstInr',
+          'payableNowInr',
+          'paymentMethod',
+          'paymentStatus',
+          'productionStatus',
+          'razorpayOrderId',
+          'razorpayPaymentId',
+          'zohoInvoiceNumber',
+          'zohoInvoiceUrl',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() > 0
+        && data.ownerId.size() <= 128
+        && (!('ownerEmail' in data) || (data.ownerEmail is string && data.ownerEmail.size() <= 200))
+        && data.orderRef is string
+        && data.orderRef.size() > 0
+        && data.orderRef.size() <= 40
+        && data.clientName is string
+        && data.clientName.size() > 0
+        && data.clientName.size() <= 160
+        && (!('companyName' in data) || (data.companyName is string && data.companyName.size() <= 200))
+        && (!('gstin' in data) || (data.gstin is string && data.gstin.size() <= 24))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 32))
+        && (!('billingState' in data) || (data.billingState is string && data.billingState.size() <= 80))
+        && data.deliveryCity is string
+        && data.deliveryCity.size() > 0
+        && data.deliveryCity.size() <= 80
+        && (!('shippingAddress' in data) || (data.shippingAddress is string && data.shippingAddress.size() <= 600))
+        && data.itemsJson is string
+        && data.itemsJson.size() > 0
+        && data.itemsJson.size() <= 40000
+        && data.subtotalInr is number
+        && data.subtotalInr >= 0
+        && data.subtotalInr <= 500000000
+        && (!('cgstInr' in data) || (data.cgstInr is number && data.cgstInr >= 0 && data.cgstInr <= 100000000))
+        && (!('sgstInr' in data) || (data.sgstInr is number && data.sgstInr >= 0 && data.sgstInr <= 100000000))
+        && (!('igstInr' in data) || (data.igstInr is number && data.igstInr >= 0 && data.igstInr <= 100000000))
+        && data.totalInclGstInr is number
+        && data.totalInclGstInr >= 0
+        && data.totalInclGstInr <= 600000000
+        && (!('payableNowInr' in data) || (data.payableNowInr is number && data.payableNowInr >= 0 && data.payableNowInr <= 600000000))
+        && (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod.size() <= 40))
+        && data.paymentStatus is string
+        && data.paymentStatus.size() > 0
+        && data.paymentStatus.size() <= 40
+        && data.productionStatus is string
+        && data.productionStatus in [
+          'quote_issued',
+          'advance_confirmed',
+          'timber_seasoning_cnc',
+          'hand_finishing_brass',
+          'qc_crating',
+          'dispatched',
+          'white_glove_installed'
+        ]
+        && (!('razorpayOrderId' in data) || (data.razorpayOrderId is string && data.razorpayOrderId.size() <= 80))
+        && (!('razorpayPaymentId' in data) || (data.razorpayPaymentId is string && data.razorpayPaymentId.size() <= 80))
+        && (!('zohoInvoiceNumber' in data) || (data.zohoInvoiceNumber is string && data.zohoInvoiceNumber.size() <= 80))
+        && (!('zohoInvoiceUrl' in data) || (data.zohoInvoiceUrl is string && data.zohoInvoiceUrl.size() <= 500))
+        && isIsoTimestamp(data.createdAt)
+        && isIsoTimestamp(data.updatedAt);
+    }
+
+    function isValidBespokeBrief(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'ownerEmail',
+          'referenceCode',
+          'scope',
+          'cabinWidthCm',
+          'cabinDepthCm',
+          'monitorCount',
+          'powerSpec',
+          'fleetQuantity',
+          'deliveryCity',
+          'timeline',
+          'clientName',
+          'companyName',
+          'gstin',
+          'phone',
+          'notes',
+          'ergonomicAudit',
+          'status',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'ownerEmail',
+          'referenceCode',
+          'scope',
+          'cabinWidthCm',
+          'cabinDepthCm',
+          'monitorCount',
+          'powerSpec',
+          'fleetQuantity',
+          'deliveryCity',
+          'timeline',
+          'clientName',
+          'companyName',
+          'gstin',
+          'phone',
+          'notes',
+          'ergonomicAudit',
+          'status',
+          'createdAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() > 0
+        && data.ownerId.size() <= 128
+        && isValidEmail(data.ownerEmail)
+        && data.referenceCode is string
+        && data.referenceCode.size() > 0
+        && data.referenceCode.size() <= 40
+        && data.scope is string
+        && data.scope.size() > 0
+        && data.scope.size() <= 80
+        && data.cabinWidthCm is number
+        && data.cabinWidthCm >= 50
+        && data.cabinWidthCm <= 5000
+        && data.cabinDepthCm is number
+        && data.cabinDepthCm >= 40
+        && data.cabinDepthCm <= 5000
+        && data.monitorCount is number
+        && data.monitorCount >= 0
+        && data.monitorCount <= 20
+        && data.powerSpec is string
+        && data.powerSpec.size() <= 240
+        && data.fleetQuantity is number
+        && data.fleetQuantity >= 1
+        && data.fleetQuantity <= 1000
+        && data.deliveryCity is string
+        && data.deliveryCity.size() > 0
+        && data.deliveryCity.size() <= 80
+        && data.timeline is string
+        && data.timeline.size() > 0
+        && data.timeline.size() <= 80
+        && data.clientName is string
+        && data.clientName.size() > 0
+        && data.clientName.size() <= 160
+        && data.companyName is string
+        && data.companyName.size() <= 200
+        && data.gstin is string
+        && data.gstin.size() <= 24
+        && data.phone is string
+        && data.phone.size() <= 32
+        && data.notes is string
+        && data.notes.size() <= 2000
+        && data.ergonomicAudit is string
+        && data.ergonomicAudit.size() <= 4000
+        && data.status is string
+        && data.status in ['new_brief', 'batch_reservation', 'cad_in_progress', 'quoted', 'archived']
+        && isIsoTimestamp(data.createdAt);
+    }
+
+    // ========================================================================
+    // Collection Rules
+    // ========================================================================
+
+    match /site_settings/{settingId} {
+      allow get, list: if isAuthenticated()
+        && (settingId == 'public' || settingId == 'cms_content');
+      allow create, update: if isAdmin()
+        && ((settingId == 'public' && isValidSiteSettingsPublic(request.resource.data))
+          || (settingId == 'cms_content' && isValidCmsSnapshot(request.resource.data)));
+      allow delete: if false;
+    }
+
+    match /catalog_items/{itemId} {
+      allow get, list: if isAuthenticated();
+      allow create, update: if isAdmin()
+        && isValidCatalogItem(request.resource.data)
+        && request.resource.data.id == itemId;
+      allow delete: if isAdmin();
+    }
+
+    match /admin_integrations/{integrationId} {
+      allow get, list: if isAdmin()
+        && integrationId in ['payment_gateway', 'zoho_books', 'notifications'];
+      allow create, update: if isAdmin()
+        && integrationId in ['payment_gateway', 'zoho_books', 'notifications']
+        && request.resource.data.updatedByUid == request.auth.uid
+        && isValidAdminIntegration(integrationId, request.resource.data);
+      allow delete: if false;
+    }
+
+    match /workspace_builds/{buildId} {
+      allow get, list: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated()
+        && request.auth.token.email_verified == true
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerEmail == request.auth.token.email
+        && isValidWorkspaceBuild(request.resource.data);
+      allow update: if false;
+      allow delete: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /orders/{orderId} {
+      allow get, list: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if false;
+      allow update: if isAdmin()
+        && isValidWorkspaceOrder(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['productionStatus', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /bespoke_briefs/{briefId} {
+      allow get, list: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated()
+        && request.auth.token.email_verified == true
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerEmail == request.auth.token.email
+        && request.resource.data.status in ['new_brief', 'batch_reservation']
+        && isValidBespokeBrief(request.resource.data);
+      allow update: if isAdmin()
+        && isValidBespokeBrief(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'ownerEmail', 'referenceCode', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /notification_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow write: if false;
+    }
+  }
+}

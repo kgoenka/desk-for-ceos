@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "dev-text-z3zd3",
+    "production": "dev-text-z3zd3"
+  }
+}
