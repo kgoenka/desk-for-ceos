@@ -39,12 +39,12 @@ export const AboutPage: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {[
-          { num: '01 · TIMBER & MARINE CORE', title: cms.about.TimberTitle, body: cms.about.TimberBody },
-          { num: '02 · BRASS & BHARAT POWER', title: cms.about.BrassTitle, body: cms.about.BrassBody },
-          { num: '03 · SADDLERY & KALA COTTON', title: cms.about.SaddleryTitle, body: cms.about.SaddleryBody },
+          { num: '01 · SOLID INDIAN WOOD', title: cms.about.TimberTitle, body: cms.about.TimberBody },
+          { num: '02 · BRASS & BUILT-IN POWER', title: cms.about.BrassTitle, body: cms.about.BrassBody },
+          { num: '03 · LEATHER & NATURAL CANE', title: cms.about.SaddleryTitle, body: cms.about.SaddleryBody },
         ].map((sec) => (
           <div key={sec.num} className="p-7 bg-[var(--bg-elevated)] border hairline-border space-y-3">
-            <div className="text-[11px] font-mono-spec text-[#9E7B42]">{sec.num}</div>
+            <div className="text-xs font-medium text-[#9E7B42]">{sec.num}</div>
             <h2 className="font-display text-3xl">{sec.title}</h2>
             <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">{sec.body}</p>
           </div>
@@ -52,8 +52,8 @@ export const AboutPage: React.FC = () => {
       </div>
 
       <div className="p-8 bg-[#181614] text-[#FAF8F3] border border-[#9E7B42]/50 space-y-2">
-        <div className="text-[11px] font-mono-spec uppercase tracking-widest text-[#C59B57]">
-          {brand.workshopName} Charter · Sitapura, Jaipur
+        <div className="text-xs uppercase tracking-widest text-[#C59B57]">
+          Our Promise · Jaipur
         </div>
         <p className="font-display text-2xl sm:text-3xl">{cms.about.KarkhanaPromise}</p>
       </div>
@@ -61,9 +61,7 @@ export const AboutPage: React.FC = () => {
       {/* FAQs from Live Google Doc */}
       {cms.faqs.length > 0 && (
         <div className="space-y-6 pt-4">
-          <h2 className="font-display text-3xl sm:text-4xl">
-            Executive Procurement &amp; Engineering FAQs
-          </h2>
+          <h2 className="font-display text-3xl sm:text-4xl">Frequently Asked Questions</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {cms.faqs.map((f, idx) => (
               <div key={idx} className="p-6 bg-[var(--bg-elevated)] border hairline-border space-y-2">
@@ -79,7 +77,7 @@ export const AboutPage: React.FC = () => {
 };
 
 /* ============================================================================
- * 2. /contact — STUDIO, KARKHANA & CONCIERGE
+ * 2. /contact — STUDIO & SUPPORT
  * ========================================================================== */
 export const ContactPage: React.FC = () => {
   const { cms, brand } = useSite();
@@ -87,7 +85,7 @@ export const ContactPage: React.FC = () => {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
       <SeoHead />
       <div className="space-y-3 border-b hairline-border pb-8 max-w-3xl">
-        <div className="text-[11px] font-mono-spec uppercase tracking-widest text-[#9E7B42]">
+        <div className="text-xs font-medium uppercase tracking-widest text-[#9E7B42]">
           {cms.contact.Eyebrow}
         </div>
         <h1 className="font-display text-4xl sm:text-6xl">{cms.contact.Title}</h1>
@@ -97,64 +95,56 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="p-7 bg-[var(--bg-elevated)] border hairline-border space-y-3">
           <MapPin className="w-5 h-5 text-[#9E7B42]" />
-          <div className="text-[11px] font-mono-spec uppercase text-[#9E7B42]">
-            Jaipur Tasting Studio
-          </div>
-          <h2 className="font-display text-2xl">Tilak Nagar Atelier</h2>
+          <div className="text-xs font-medium text-[#9E7B42]">Jaipur Showroom</div>
+          <h2 className="font-display text-2xl">Tilak Nagar Studio</h2>
           <p className="text-sm text-[var(--ink-secondary)]">{brand.studioAddress}</p>
-          <div className="text-xs font-mono-spec text-[var(--ink-tertiary)]">
-            {brand.workingHours}
-          </div>
+          <div className="text-xs text-[var(--ink-tertiary)]">{brand.workingHours}</div>
         </div>
 
         <div className="p-7 bg-[var(--bg-elevated)] border hairline-border space-y-3">
           <MapPin className="w-5 h-5 text-[#9E7B42]" />
-          <div className="text-[11px] font-mono-spec uppercase text-[#9E7B42]">
-            Manufacturing Floor
-          </div>
-          <h2 className="font-display text-2xl">{brand.workshopName}</h2>
+          <div className="text-xs font-medium text-[#9E7B42]">Our Workshop</div>
+          <h2 className="font-display text-2xl">Sitapura, Jaipur</h2>
           <p className="text-sm text-[var(--ink-secondary)]">{brand.workshopAddress}</p>
-          <div className="text-xs font-mono-spec text-[var(--ink-tertiary)]">
-            5-Axis CNC Timber, Brass, Stone &amp; Saddlery
+          <div className="text-xs text-[var(--ink-tertiary)]">
+            Woodworking, Solid Brass, Marble &amp; Leather Craft
           </div>
         </div>
 
         <div className="p-7 bg-[#181614] text-[#FAF8F3] border border-[#9E7B42]/50 space-y-4">
-          <div className="text-[11px] font-mono-spec uppercase text-[#C59B57]">
-            Direct Executive Concierge
-          </div>
+          <div className="text-xs uppercase text-[#C59B57]">Talk to Our Team</div>
           <div className="space-y-2 text-sm">
-            <div className="flex items-center gap-2 font-mono-spec">
+            <div className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-[#C59B57]" /> {brand.conciergePhone}
             </div>
-            <div className="flex items-center gap-2 font-mono-spec">
+            <div className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-[#C59B57]" /> {brand.conciergeEmail}
             </div>
             <div className="text-xs text-[#B6AEA2] pt-1">
-              Leadership Fleets: {cms.contact.FleetDeskEmail || 'fleet@deskforceos.in'}
+              Team / Bulk Orders: {cms.contact.FleetDeskEmail || 'fleet@deskforceos.in'}
             </div>
           </div>
           <a
             href={`https://wa.me/${brand.whatsAppNumber.replace(/[^0-9]/g, '')}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#9E7B42] text-white text-xs font-mono-spec uppercase"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#9E7B42] text-white text-xs font-medium"
           >
-            <MessageCircle className="w-4 h-4" /> Message on WhatsApp
+            <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
           </a>
         </div>
       </div>
 
-      <div className="p-6 bg-[var(--bg-surface)] border hairline-border text-xs font-mono-spec flex flex-wrap items-center justify-between gap-3">
+      <div className="p-6 bg-[var(--bg-surface)] border hairline-border text-xs flex flex-wrap items-center justify-between gap-3">
         <span>{cms.contact.AppointmentNote}</span>
-        <span>Pan-India White-Glove Metros: {brand.deliveryMetros.join(' · ')}</span>
+        <span>Free Setup in: {brand.deliveryMetros.join(' · ')}</span>
       </div>
     </div>
   );
 };
 
 /* ============================================================================
- * 3. /price-list — MASTER INR PRICE & B2B 18% GST SCHEDULE
+ * 3. /price-list — SIMPLE INR PRICE LIST (WITH GST)
  * ========================================================================== */
 export const PriceListPage: React.FC = () => {
   const { catalog, brand } = useSite();
@@ -180,7 +170,7 @@ export const PriceListPage: React.FC = () => {
       return {
         category: 'desks' as const,
         code: `CHT-${id.toUpperCase()}`,
-        name: `Chatush ${s.name}`,
+        name: `Chatush Modular Desk — ${s.name}`,
         dimensions: s.dimensions,
         hsn: '940330' as const,
         priceExcl: s.priceInr,
@@ -192,14 +182,14 @@ export const PriceListPage: React.FC = () => {
     ...[
       {
         code: 'STH-140X70',
-        name: 'Sthapatya Monolith (140 × 70 cm · Vriksha CP Teak)',
+        name: 'Sthapatya Custom-Size Desk (4.5 × 2.3 ft · Solid Teak Legs)',
         dims: '140 × 70 × 75 cm',
         price: catalog.sthapatyaPricing.basePriceInr,
         wt: 54,
       },
       {
         code: 'STH-180X85-SS',
-        name: 'Sthapatya Sit-Stand (180 × 85 cm · 2×800N Brushless)',
+        name: 'Sthapatya Sit-Stand Desk (6 × 2.8 ft · Electric Sit-Stand)',
         dims: '180 × 85 × 65–125 cm',
         price:
           catalog.sthapatyaPricing.basePriceInr +
@@ -210,14 +200,14 @@ export const PriceListPage: React.FC = () => {
       },
       {
         code: 'VST-120-CORE',
-        name: 'Vistara Telescopic Wing Desk Core (120 × 75 cm · 5-Pin Brass Detent)',
-        dims: '120–240 × 75 × 70–90 cm',
+        name: 'Vistara Expandable Desk (4 ft Base · 5-Step Height Legs)',
+        dims: '120–240 × 75 cm',
         price: catalog.pillars.find((p) => p.id === 'vistara')?.startingPriceInr || 124000,
         wt: 52,
       },
       {
-        code: 'VYH-120-JALI',
-        name: 'Vyuh Compact Vertical Study (120 × 60 cm + Jali Bridge & 3-Slot UPS Bay)',
+        code: 'VYH-120-SHELF',
+        name: 'Vyuh Compact Desk (4 × 2 ft + Top Shelf & Pegboard)',
         dims: '120 × 60 × 132 cm',
         price: (catalog.pillars.find((p) => p.id === 'vyuh')?.startingPriceInr || 108000) + 18500,
         wt: 56,
@@ -286,7 +276,7 @@ export const PriceListPage: React.FC = () => {
   const visibleRows = rows.filter((r) => filter === 'all' || r.category === filter);
 
   const handleDownloadCsv = () => {
-    const header = 'SKU,Category,Product Name,Dimensions,HSN Code,Excl GST (INR),18% GST (INR),Incl GST (INR),Crate Weight (kg)\n';
+    const header = 'Code,Category,Product Name,Size,HSN Code,Excl GST (INR),18% GST (INR),Incl GST (INR),Weight (kg)\n';
     const csvBody = visibleRows
       .map(
         (r) =>
@@ -297,7 +287,7 @@ export const PriceListPage: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'desk-for-ceos-inr-gst-schedule.csv';
+    a.download = 'desk-for-ceos-price-list.csv';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -308,15 +298,13 @@ export const PriceListPage: React.FC = () => {
 
       <div className="flex flex-wrap items-end justify-between gap-6 border-b hairline-border pb-8">
         <div className="space-y-2 max-w-2xl">
-          <div className="text-[11px] font-mono-spec uppercase tracking-widest text-[#9E7B42]">
-            04 · B2B CORPORATE PROCUREMENT SCHEDULE · {brand.legalFooter.gstin}
+          <div className="text-xs font-medium text-[#9E7B42]">
+            Transparent Pricing · GSTIN {brand.legalFooter.gstin}
           </div>
-          <h1 className="font-display text-4xl sm:text-5xl">
-            Master INR Price &amp; 18% GST HSN Schedule
-          </h1>
-          <p className="text-xs sm:text-sm text-[var(--ink-secondary)]">
-            Live synchronized from the Jaipur Karkhana catalog. Full B2B GST Input Tax Credit
-            invoices issued under HSN 940330 and HSN 940130.
+          <h1 className="font-display text-4xl sm:text-5xl">Complete Price List (with 18% GST)</h1>
+          <p className="text-sm text-[var(--ink-secondary)]">
+            Clear INR pricing for all desks, chairs, and accessories — with full 18% GST invoice for
+            company tax credit.
           </p>
         </div>
 
@@ -324,36 +312,36 @@ export const PriceListPage: React.FC = () => {
           <button
             type="button"
             onClick={handleDownloadCsv}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#181614] text-[#FAF8F3] text-xs font-mono-spec uppercase cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#181614] text-[#FAF8F3] text-xs font-medium cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-[#C59B57]" /> Export CSV
+            <Download className="w-3.5 h-3.5 text-[#C59B57]" /> Download CSV
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 px-4 py-2.5 border hairline-border bg-[var(--bg-elevated)] text-xs font-mono-spec uppercase cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 border hairline-border bg-[var(--bg-elevated)] text-xs font-medium cursor-pointer"
           >
-            <Printer className="w-3.5 h-3.5 text-[#9E7B42]" /> Print Schedule
+            <Printer className="w-3.5 h-3.5 text-[#9E7B42]" /> Print Price List
           </button>
         </div>
       </div>
 
       {/* Category Filter */}
-      <div className="no-print flex flex-wrap gap-1.5 text-xs font-mono-spec">
+      <div className="no-print flex flex-wrap gap-1.5 text-xs">
         {(
           [
-            ['all', 'Complete Schedule'],
+            ['all', 'All Products'],
             ['desks', 'Executive Desks'],
-            ['modules', 'Chatush 350 mm Modules'],
-            ['accessories', 'Upakarana Instruments'],
-            ['chairs', 'Simhasana Chairs'],
+            ['chairs', 'Executive Chairs'],
+            ['accessories', 'Desk Accessories'],
+            ['modules', 'Extra Desk Tiles'],
           ] as const
         ).map(([fid, label]) => (
           <button
             key={fid}
             type="button"
             onClick={() => setFilter(fid)}
-            className={`px-3.5 py-1.5 border cursor-pointer ${
+            className={`px-3.5 py-1.5 border font-medium cursor-pointer ${
               filter === fid
                 ? 'bg-[#181614] text-[#FAF8F3] border-[#181614]'
                 : 'bg-[var(--bg-elevated)] hairline-border'
@@ -367,33 +355,27 @@ export const PriceListPage: React.FC = () => {
       <div className="bg-[var(--bg-elevated)] border hairline-border overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="bg-[var(--bg-surface)] border-b hairline-border font-mono-spec text-[11px] uppercase text-[var(--ink-tertiary)]">
-              <th className="py-3.5 px-4">SKU</th>
-              <th className="py-3.5 px-4">Instrument / System</th>
-              <th className="py-3.5 px-4">Dimensions</th>
+            <tr className="bg-[var(--bg-surface)] border-b hairline-border text-xs text-[var(--ink-tertiary)]">
+              <th className="py-3.5 px-4">Product</th>
+              <th className="py-3.5 px-4">Size</th>
               <th className="py-3.5 px-4">HSN</th>
-              <th className="py-3.5 px-4 text-right">Excl. GST</th>
+              <th className="py-3.5 px-4 text-right">Price (Excl. GST)</th>
               <th className="py-3.5 px-4 text-right">18% GST</th>
-              <th className="py-3.5 px-4 text-right">Incl. GST</th>
-              <th className="py-3.5 px-4 text-right no-print">Commission</th>
+              <th className="py-3.5 px-4 text-right">Total (Incl. GST)</th>
+              <th className="py-3.5 px-4 text-right no-print">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y hairline-border">
             {visibleRows.map((row) => (
               <tr key={row.code} className="hover:bg-[var(--bg-canvas)]/70">
-                <td className="py-3 px-4 font-mono-spec text-[#9E7B42]">{row.code}</td>
                 <td className="py-3 px-4 font-medium">{row.name}</td>
-                <td className="py-3 px-4 font-mono-spec text-[var(--ink-secondary)]">
-                  {row.dimensions}
-                </td>
-                <td className="py-3 px-4 font-mono-spec">{row.hsn}</td>
-                <td className="py-3 px-4 font-mono-spec text-right">{formatInr(row.priceExcl)}</td>
-                <td className="py-3 px-4 font-mono-spec text-right text-[var(--ink-tertiary)]">
+                <td className="py-3 px-4 text-[var(--ink-secondary)]">{row.dimensions}</td>
+                <td className="py-3 px-4 font-mono-spec text-[var(--ink-tertiary)]">{row.hsn}</td>
+                <td className="py-3 px-4 text-right">{formatInr(row.priceExcl)}</td>
+                <td className="py-3 px-4 text-right text-[var(--ink-tertiary)]">
                   {formatInr(row.gst18)}
                 </td>
-                <td className="py-3 px-4 font-mono-spec text-right font-semibold">
-                  {formatInr(row.priceIncl)}
-                </td>
+                <td className="py-3 px-4 text-right font-semibold">{formatInr(row.priceIncl)}</td>
                 <td className="py-3 px-4 text-right no-print">
                   <button
                     type="button"
@@ -407,7 +389,7 @@ export const PriceListPage: React.FC = () => {
                               : 'upakarana',
                         skuCode: row.code,
                         name: row.name,
-                        subtitle: `Master Schedule Item · ${row.dimensions}`,
+                        subtitle: `${row.dimensions}`,
                         dimensions: row.dimensions,
                         hsn: row.hsn,
                         unitPriceInr: row.priceExcl,
@@ -417,9 +399,9 @@ export const PriceListPage: React.FC = () => {
                         configPayload: { sku: row.code },
                       })
                     }
-                    className="px-2.5 py-1 bg-[#181614] text-[#FAF8F3] font-mono-spec text-[10px] uppercase cursor-pointer"
+                    className="px-3 py-1 bg-[#181614] text-[#FAF8F3] text-xs font-medium cursor-pointer"
                   >
-                    + BOM
+                    + Add
                   </button>
                 </td>
               </tr>
@@ -542,19 +524,17 @@ export const OrdersPortalPage: React.FC = () => {
   if (!user) {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-5">
-        <SeoHead titleOverride="Executive Commissions & GST Invoices | Desk for CEOs" />
-        <div className="text-[11px] font-mono-spec uppercase tracking-widest text-[#9E7B42]">
-          Client Dockets &amp; B2B GST Invoices
-        </div>
-        <h1 className="font-display text-4xl">Sign in to view your commissions &amp; saved 3D builds</h1>
+        <SeoHead titleOverride="My Orders & GST Invoices | Desk for CEOs" />
+        <div className="text-xs font-medium text-[#9E7B42]">Orders, Saved Designs &amp; Invoices</div>
+        <h1 className="font-display text-4xl">Sign in to view your orders &amp; saved designs</h1>
         <p className="text-sm text-[var(--ink-secondary)]">
-          Access your confirmed Karkhana production stages, Zoho GST Tax Invoices, bespoke cabin
-          briefs, and saved 3D configurator specifications.
+          Track your desk build progress, download GST Tax Invoices, and view your saved 3D desk
+          designs and custom quote requests.
         </p>
         <button
           type="button"
           onClick={() => signIn().catch(() => {})}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#181614] text-[#FAF8F3] text-xs font-mono-spec uppercase tracking-wider cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#181614] text-[#FAF8F3] text-xs font-medium cursor-pointer"
         >
           <LogIn className="w-4 h-4 text-[#C59B57]" /> Sign in with Google
         </button>
@@ -564,22 +544,20 @@ export const OrdersPortalPage: React.FC = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-      <SeoHead titleOverride="My Workspace Commissions & GST Invoices | Desk for CEOs" />
+      <SeoHead titleOverride="My Orders & GST Invoices | Desk for CEOs" />
 
       <div className="border-b hairline-border pb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="text-[11px] font-mono-spec uppercase tracking-widest text-[#9E7B42]">
-            Signed in as {user.email}
-          </div>
+          <div className="text-xs font-medium text-[#9E7B42]">Signed in as {user.email}</div>
           <h1 className="font-display text-4xl sm:text-5xl">
-            Workspace Commissions, Saved 3D Builds &amp; GST Invoices
+            My Orders, Saved Designs &amp; GST Invoices
           </h1>
         </div>
         <Link
           to="/#products"
-          className="no-print px-4 py-2 bg-[#181614] text-[#FAF8F3] text-xs font-mono-spec uppercase"
+          className="no-print px-4 py-2.5 bg-[#181614] text-[#FAF8F3] text-xs font-medium"
         >
-          + Configure New Instrument
+          + Design a New Desk
         </Link>
       </div>
 
@@ -711,10 +689,10 @@ export const OrdersPortalPage: React.FC = () => {
 
       {/* 1. Confirmed Orders */}
       <section className="space-y-4">
-        <h2 className="font-display text-3xl">1. Confirmed Commissions &amp; Proformas ({orders.length})</h2>
+        <h2 className="font-display text-3xl">1. My Orders &amp; Invoices ({orders.length})</h2>
         {orders.length === 0 ? (
           <div className="p-6 bg-[var(--bg-elevated)] border hairline-border text-xs text-[var(--ink-secondary)]">
-            No workspace orders placed yet.
+            No orders placed yet.
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4">
@@ -724,26 +702,24 @@ export const OrdersPortalPage: React.FC = () => {
                 className="p-5 bg-[var(--bg-elevated)] border hairline-border flex flex-wrap items-center justify-between gap-4"
               >
                 <div className="space-y-1">
-                  <div className="text-xs font-mono-spec text-[#9E7B42]">
+                  <div className="text-xs text-[#9E7B42]">
                     {ord.orderRef} · {new Date(ord.createdAt).toLocaleDateString('en-IN')} ·{' '}
                     {ord.deliveryCity}
                   </div>
                   <div className="font-display text-2xl">
                     {formatInr(ord.totalInclGstInr)}{' '}
-                    <span className="text-xs font-mono-spec text-[var(--ink-tertiary)]">
-                      (Incl. 18% GST)
-                    </span>
+                    <span className="text-xs text-[var(--ink-tertiary)]">(Incl. 18% GST)</span>
                   </div>
-                  <div className="flex flex-wrap gap-2 text-[11px] font-mono-spec">
+                  <div className="flex flex-wrap gap-2 text-xs">
                     <span className="px-2 py-0.5 bg-[var(--bg-canvas)] border hairline-border">
                       Payment: {ord.paymentStatus}
                     </span>
                     <span className="px-2 py-0.5 bg-[#FFF8E1] border border-[#9E7B42]/40">
-                      Karkhana Stage: {ord.productionStatus}
+                      Build Status: {ord.productionStatus}
                     </span>
                     {ord.zohoInvoiceNumber && (
                       <span className="px-2 py-0.5 bg-[#e6f4ea] text-[#137333]">
-                        Zoho Invoice: {ord.zohoInvoiceNumber}
+                        Invoice: {ord.zohoInvoiceNumber}
                       </span>
                     )}
                   </div>
@@ -751,7 +727,7 @@ export const OrdersPortalPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setPrintingOrder(ord)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#181614] text-[#FAF8F3] text-xs font-mono-spec uppercase cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#181614] text-[#FAF8F3] text-xs font-medium cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5 text-[#C59B57]" /> View GST Invoice
                 </button>
@@ -761,13 +737,13 @@ export const OrdersPortalPage: React.FC = () => {
         )}
       </section>
 
-      {/* 2. Saved 3D Builds */}
+      {/* 2. Saved 3D Designs */}
       <section className="space-y-4">
-        <h2 className="font-display text-3xl">2. Saved 3D Workspace Builds ({builds.length})</h2>
+        <h2 className="font-display text-3xl">2. Saved Desk Designs ({builds.length})</h2>
         {builds.length === 0 ? (
           <div className="p-6 bg-[var(--bg-elevated)] border hairline-border text-xs text-[var(--ink-secondary)]">
-            Click &ldquo;Save Build&rdquo; inside any 3D configurator to store configurations to
-            your account.
+            Click &ldquo;Save&rdquo; at the final step of any 3D customizer to save your desk design
+            here.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -777,7 +753,7 @@ export const OrdersPortalPage: React.FC = () => {
                 className="p-5 bg-[var(--bg-elevated)] border hairline-border flex items-start justify-between gap-3"
               >
                 <div className="space-y-1">
-                  <div className="text-[10px] font-mono-spec uppercase text-[#9E7B42]">
+                  <div className="text-xs text-[#9E7B42]">
                     {b.pillar} · {formatInr(b.subtotalInr)} Excl. GST
                   </div>
                   <div className="font-display text-xl">{b.title}</div>
@@ -796,10 +772,10 @@ export const OrdersPortalPage: React.FC = () => {
         )}
       </section>
 
-      {/* 3. Bespoke Cabin Briefs */}
+      {/* 3. Custom Quote Requests */}
       {briefs.length > 0 && (
         <section className="space-y-4">
-          <h2 className="font-display text-3xl">3. Bespoke Cabin &amp; Fleet Briefs ({briefs.length})</h2>
+          <h2 className="font-display text-3xl">3. Custom Quote Requests ({briefs.length})</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {briefs.map((br) => (
               <div key={br.id} className="p-5 bg-[var(--bg-elevated)] border hairline-border space-y-1">

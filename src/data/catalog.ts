@@ -211,64 +211,58 @@ export interface ProvenanceRow {
 
 export const INDIAN_PROVENANCE_MATRIX: ProvenanceRow[] = [
   {
-    subsystem: 'Primary Structural Hardwoods',
-    indianSource: 'Seasoned Nagpur CP Teak & Jodhpur Kiln-Dried Sheesham',
+    subsystem: 'Solid Indian Hardwoods',
+    indianSource: 'Nagpur Teak, Jodhpur Sheesham & Malabar Rosewood',
     specification:
-      'Kiln-seasoned to 8–10% EMC for Indian monsoon-to-summer dimensional stability; finished in zero-VOC Coorg beeswax oil.',
+      'Properly kiln-dried for Indian summers and monsoons so the wood stays flat, finished in natural beeswax oil.',
   },
   {
-    subsystem: 'Multi-Ply Calibrated Core',
-    indianSource: '21-Ply IS:710 Andaman/Assam Gurjan BWP Marine Core',
+    subsystem: 'Warp-Free Wood Core',
+    indianSource: 'Waterproof Layered Hardwood Core',
     specification:
-      'Boiling-Water-Proof architectural hardwood laminations exposed cleanly along 45° chamfers, pen flutes, and tablet slots.',
+      'Strong multi-layer marine hardwood core prevents bending or cracking — never cheap particleboard.',
   },
   {
-    subsystem: 'Electron-Beam Super-Matte',
-    indianSource: 'Greenlam AFX (Behror, Rajasthan) & Merino Luvih',
+    subsystem: 'Fingerprint-Free Matte Finishes',
+    indianSource: 'Soft-Touch Super-Matte (Rajasthan)',
     specification:
-      '< 2 GU gloss reflectivity & thermal micro-scratch recovery in Obsidian Basalt, Deccan Anthracite (#252629), and Ranakpur Chalk.',
+      'Low-glare matte black, charcoal, and warm ivory finishes that resist fingerprints and minor scuffs.',
   },
   {
-    subsystem: 'Telescopic Wing & Box-Section Frame',
-    indianSource: 'Tata Structura IS:513 CRCA Telescopic Steel & Jamnagar Brass Cam-Couplers',
+    subsystem: 'Steel Frames & Brass Locks',
+    indianSource: 'Indian Structural Steel & Solid Brass Hardware',
     specification:
-      '50×30×2.5 mm outer / 44×24×3 mm inner laser-slotted telescopic crossbeams pulling 30–60 cm side wings flush to < 0.1 mm tolerance.',
+      'Heavy-duty powder-coated steel frames paired with concealed solid brass connectors for rock-solid joints.',
   },
   {
-    subsystem: 'Rotary Desktop Power & Halo Lighting',
-    indianSource: 'Vidyut BIS IS:1293 230V/100W GaN Puck & Prabha CRI 97+ Quartz Halo Bar',
+    subsystem: 'Built-In Power & Desk Lighting',
+    indianSource: 'Indian 3-Pin + Fast USB-C Hub & Adjustable Desk Light',
     specification:
-      'BIS-certified Indian 3-pin + dual 100W USB-C PD rotary brass puck and 2200K–5000K tilting frosted-quartz halo illumination.',
+      'Certified Indian wall socket and dual fast laptop USB-C ports hidden under a brass lid, plus warm-to-daylight desk lighting.',
   },
   {
-    subsystem: 'Joinery Couplers, Vessels & Slides',
-    indianSource: 'Jamnagar C36000 Brass, Nilgiri Cork, Jindal SS316L & Godrej / Ebco Slides',
+    subsystem: 'Height-Adjustable & Sit-Stand Legs',
+    indianSource: 'Quiet Dual-Motor Sit-Stand & 5-Step Height Legs',
     specification:
-      'CNC-turned brass M6 couplers, Chashak swivel brass/cork chai-vessel rings, 72 mm 16A full-plug grommets, and soft-close runners.',
+      'Smooth, quiet electric sit-stand lift (holds up to 140 kg) or sturdy 5-step manual height-adjustable legs.',
   },
   {
-    subsystem: 'Motorized & 5-Pin Elevation Columns',
-    indianSource: 'Pune / Coimbatore Dual-Stage 2 × 800N Brushless & 5-Pin Detent Columns',
+    subsystem: 'Ergonomic Chairs & Floor-Safe Wheels',
+    indianSource: 'Flexible Spine-Support Backrests & Soft Marble-Safe Wheels',
     specification:
-      '650–1250 mm electric stroke (< 42 dB, 140 kg dynamic lift) or 5-position brass detent pin ergonomic height (700–900 mm).',
+      'Cool breathable woven cane and mesh backs, deep reclining support, and quiet wheels that never scratch marble or wood.',
   },
   {
-    subsystem: 'Spinal Exoskeleton & Multiblock Seating',
-    indianSource: 'Meru-Danda 8-Rib Spring-Steel/Teak Spine & 60 mm MakhanGlide PU Casters',
+    subsystem: 'Leather, Natural Cane & Wool Mats',
+    indianSource: 'Kanpur Full-Grain Leather, Kerala Cane & Bhadohi Wool',
     specification:
-      'External 8-rib articulated lumbar exoskeleton with zero-foam VayuWeave cane-elastomer suspension, 90°–155° Frog multiblock, and marble-safe casters.',
+      'Soft vegetable-tanned leather desk mats and chair seats, breathable woven cane, and non-slip wool chair floor mats.',
   },
   {
-    subsystem: 'Saddlery, Cane & Hand-Tufted Floor Mats',
-    indianSource: 'Kanpur Vegetable-Tanned Leather, Kutch Kala Cotton & Bhadohi Wool/Rubber',
+    subsystem: 'Wireless Charging Stone Inlays',
+    indianSource: 'Honed Makrana White & Udaipur Green Marble',
     specification:
-      '3.5 mm full-grain leather blotters, Kala-cotton cable hammocks, and 120×150 cm Bhadohi worsted wool + Kerala plantation rubber chair mats.',
-  },
-  {
-    subsystem: 'Honed Stone Qi2 Tech Inlays',
-    indianSource: 'Kishangarh Honed Makrana White & Udaipur Green Marble',
-    specification:
-      '18 mm waterjet-honed Rajasthan stone under-milled to a 3.0 mm membrane over 15W magnetic Qi2 coils inside Tata steel carrier pans.',
+      'Real Rajasthan marble with invisible 15W magnetic wireless phone charging built neatly underneath.',
   },
 ];
 
@@ -281,39 +275,39 @@ const PILLAR_FACETS: Record<
 > = {
   chatush: {
     categoryGroup: 'desks',
-    modularityType: '4-Way Tile Grid',
-    widthSpanLabel: '105–210 cm',
-    heightSystemLabel: 'Fixed 75 cm / Electric L-Wing',
+    modularityType: 'Modular Tile Desk',
+    widthSpanLabel: '3.5 – 7 ft + L-Corner',
+    heightSystemLabel: 'Fixed or Electric Sit-Stand',
   },
   sthapatya: {
     categoryGroup: 'desks',
-    modularityType: 'Parametric Monolith',
-    widthSpanLabel: '110–220 cm (1 cm step)',
-    heightSystemLabel: 'Fixed 75 cm / Electric 65–125 cm',
+    modularityType: 'Custom-Size Desk',
+    widthSpanLabel: '3.5 – 7.2 ft (Any Size)',
+    heightSystemLabel: 'Fixed or Electric Sit-Stand',
   },
   vistara: {
     categoryGroup: 'desks',
-    modularityType: 'Telescopic Wing Frame',
-    widthSpanLabel: '120–240 cm + L-Corner',
-    heightSystemLabel: '5-Pin 70–90 cm / Electric 65–125 cm',
+    modularityType: 'Expandable Desk',
+    widthSpanLabel: '4 – 8 ft + L-Corner',
+    heightSystemLabel: '5-Step Height or Electric Sit-Stand',
   },
   vyuh: {
     categoryGroup: 'desks',
-    modularityType: 'Vertical Jali Superstructure',
-    widthSpanLabel: '120 × 60 cm Compact',
-    heightSystemLabel: 'Fixed 75 cm + 3-Slot Lower Bay',
+    modularityType: 'Compact Desk + Wall Shelf',
+    widthSpanLabel: '4 × 2 ft Compact',
+    heightSystemLabel: 'Fixed Height + Lower Shelf',
   },
   upakarana: {
     categoryGroup: 'accessories',
-    modularityType: 'Modules, Wings & Instruments',
-    widthSpanLabel: 'Universal / 30–120 cm',
-    heightSystemLabel: 'Flush / Clamp / Under-Chassis',
+    modularityType: 'Power, Lights & Mats',
+    widthSpanLabel: 'Fits All Desks',
+    heightSystemLabel: 'Drop-In & Add-On Accessories',
   },
   simhasana: {
     categoryGroup: 'chairs',
-    modularityType: '8-Rib Meru & Frog Multiblock',
-    widthSpanLabel: '155–205 cm Stature Fit',
-    heightSystemLabel: '44–54 cm Pneumatic + 155° Lock',
+    modularityType: 'Executive & Visitor Chairs',
+    widthSpanLabel: 'Fits 5\'1" – 6\'8" Heights',
+    heightSystemLabel: 'Adjustable Height & Recline',
   },
 };
 

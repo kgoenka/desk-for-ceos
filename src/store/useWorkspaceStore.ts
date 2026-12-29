@@ -394,7 +394,7 @@ export const useWorkspaceStore = create<WorkspaceStoreState>()(
         set((state) => ({ vyuh: { ...state.vyuh, ...patch } })),
 
       upakarana: {
-        mode: 'macro-module',
+        mode: 'cockpit-builder',
         inspectedModule: 'vidyut',
         inspectedMaterial: 'cp-teak',
         vidyutOpen: true,

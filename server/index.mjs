@@ -101,28 +101,37 @@ async function tryFetchGoogleDocTxtExport(docId) {
   }
 }
 
+const CANONICAL_CMS_SEED_SOURCE = 'initial-drive-seed-v2-simplified';
+
 async function ensureInitialFirestoreSeed() {
   try {
     const cmsRef = adminDb.collection('site_settings').doc('cms_content');
     const cmsSnap = await cmsRef.get();
-    if (!cmsSnap.exists) {
+    const existingData = cmsSnap.exists ? cmsSnap.data() : null;
+    const isStaleInitialSeed =
+      !cmsSnap.exists || existingData?.syncSource === 'initial-drive-seed';
+
+    if (isStaleInitialSeed) {
       await cmsRef.set({
         docId: DEFAULT_DRIVE_CMS_DOC_ID,
         rawText: CANONICAL_CMS_TEXT,
         parsed: parseSectionsSummary(CANONICAL_CMS_TEXT),
         syncedAt: new Date().toISOString(),
-        syncSource: 'initial-drive-seed',
+        syncSource: CANONICAL_CMS_SEED_SOURCE,
       });
-    } else {
-      const d = cmsSnap.data();
-      if (d?.rawText) {
-        cmsMemoryCache = {
-          rawText: d.rawText,
-          syncedAt: d.syncedAt || new Date().toISOString(),
-          syncSource: d.syncSource || 'firestore-cms',
-          lastCheckedMs: Date.now(),
-        };
-      }
+      cmsMemoryCache = {
+        rawText: CANONICAL_CMS_TEXT,
+        syncedAt: new Date().toISOString(),
+        syncSource: CANONICAL_CMS_SEED_SOURCE,
+        lastCheckedMs: Date.now(),
+      };
+    } else if (existingData?.rawText) {
+      cmsMemoryCache = {
+        rawText: existingData.rawText,
+        syncedAt: existingData.syncedAt || new Date().toISOString(),
+        syncSource: existingData.syncSource || 'firestore-cms',
+        lastCheckedMs: Date.now(),
+      };
     }
 
     const pubRef = adminDb.collection('site_settings').doc('public');

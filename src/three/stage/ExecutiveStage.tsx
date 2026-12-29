@@ -155,7 +155,7 @@ export const ExecutiveStage: React.FC<ExecutiveStageProps> = ({
   heightClass = 'h-[540px] lg:h-[640px]',
   compactControls = false,
   onSnapshotCaptured,
-  badgeLabel = 'REAL-TIME 3D PBR STUDIO · 1:1 MILLIMETER CAD',
+  badgeLabel = 'Interactive 3D Preview · Drag to Rotate',
 }) => {
   const glRef = useRef<THREE.WebGLRenderer | null>(null);
   const {
@@ -178,7 +178,7 @@ export const ExecutiveStage: React.FC<ExecutiveStageProps> = ({
       onSnapshotCaptured(dataUrl);
     }
     const link = document.createElement('a');
-    link.download = `desk-for-ceos-3d-proof-${Date.now()}.png`;
+    link.download = `desk-for-ceos-3d-preview-${Date.now()}.png`;
     link.href = dataUrl;
     link.click();
   }, [onSnapshotCaptured]);
@@ -190,10 +190,10 @@ export const ExecutiveStage: React.FC<ExecutiveStageProps> = ({
       className={`relative w-full ${heightClass} overflow-hidden border hairline-border transition-colors duration-300`}
       style={{ backgroundColor: bgColor }}
     >
-      {/* Top Studio Telemetry Bar */}
+      {/* Top Bar */}
       <div className="pointer-events-none absolute top-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2">
         <div
-          className={`pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 text-[11px] font-mono-spec uppercase tracking-wider border ${
+          className={`pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium border ${
             darkStudioBg
               ? 'bg-[#1C1A17]/90 text-[#F5F1E8] border-white/15'
               : 'bg-[#FAF8F3]/90 text-[#181614] border-black/10'
@@ -207,16 +207,16 @@ export const ExecutiveStage: React.FC<ExecutiveStageProps> = ({
           <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
             {(
               [
-                ['jaipur-morning', '01 Jaipur 5200K'],
-                ['mumbai-dusk', '02 Dusk 2700K'],
-                ['inspection-studio', '03 Studio 4500K'],
+                ['jaipur-morning', 'Daylight'],
+                ['mumbai-dusk', 'Evening'],
+                ['inspection-studio', 'Studio'],
               ] as Array<[StudioLightingMood, string]>
             ).map(([id, label]) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => setLightingMood(id)}
-                className={`px-2.5 py-1 text-[11px] font-mono-spec transition border cursor-pointer ${
+                className={`px-2.5 py-1 text-xs transition border cursor-pointer ${
                   lightingMood === id
                     ? 'bg-[#9E7B42] text-white border-[#9E7B42]'
                     : darkStudioBg
@@ -231,7 +231,7 @@ export const ExecutiveStage: React.FC<ExecutiveStageProps> = ({
             <button
               type="button"
               onClick={() => setDarkStudioBg(!darkStudioBg)}
-              title="Toggle Limestone / Deccan Obsidian Studio"
+              title="Switch light or dark background"
               className={`p-1.5 border cursor-pointer ${
                 darkStudioBg
                   ? 'bg-[#1C1A17]/85 text-[#F5F1E8] border-white/15'
@@ -269,7 +269,6 @@ export const ExecutiveStage: React.FC<ExecutiveStageProps> = ({
           blur={2.1}
           far={2.2}
         />
-        {/* Subtle architectural studio plinth line */}
         <gridHelper
           args={[
             4.2,
@@ -282,23 +281,23 @@ export const ExecutiveStage: React.FC<ExecutiveStageProps> = ({
         <CameraRig preset={cameraPreset} customScale={stageScale} />
       </Canvas>
 
-      {/* Bottom Camera Presets & CAD Overlays Bar */}
+      {/* Bottom View Controls */}
       {!compactControls && (
         <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2">
           <div className="pointer-events-auto flex flex-wrap items-center gap-1">
             {(
               [
-                ['perspective', '3/4 Perspective'],
-                ['top', 'Top Plan'],
-                ['underside', 'Underside Joinery'],
-                ['macro', 'Macro Detail'],
+                ['perspective', 'Front View'],
+                ['top', 'Top View'],
+                ['macro', 'Close-Up'],
+                ['underside', 'Under Desk'],
               ] as Array<[CameraPresetId, string]>
             ).map(([id, label]) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => setCameraPreset(id)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono-spec border transition cursor-pointer ${
+                className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs border transition cursor-pointer ${
                   cameraPreset === id
                     ? 'bg-[#181614] text-[#FAF8F3] border-[#181614]'
                     : darkStudioBg
@@ -316,34 +315,34 @@ export const ExecutiveStage: React.FC<ExecutiveStageProps> = ({
             <button
               type="button"
               onClick={() => setShowDimensionsMm(!showDimensionsMm)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono-spec border cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs border cursor-pointer ${
                 showDimensionsMm
                   ? 'bg-[#9E7B42] text-white border-[#9E7B42]'
                   : 'bg-[#FAF8F3]/90 text-[#181614] border-black/10'
               }`}
             >
               <Ruler className="w-3 h-3" />
-              mm CAD
+              Size Lines
             </button>
             <button
               type="button"
               onClick={() => setShowScaleProps(!showScaleProps)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono-spec border cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs border cursor-pointer ${
                 showScaleProps
                   ? 'bg-[#9E7B42] text-white border-[#9E7B42]'
                   : 'bg-[#FAF8F3]/90 text-[#181614] border-black/10'
               }`}
             >
               <Maximize2 className="w-3 h-3" />
-              16&quot; Scale Props
+              Show Laptop
             </button>
             <button
               type="button"
               onClick={handleExportPng}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono-spec border bg-[#FAF8F3]/95 text-[#181614] border-black/15 hover:border-[#9E7B42] cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs border bg-[#FAF8F3]/95 text-[#181614] border-black/15 hover:border-[#9E7B42] cursor-pointer"
             >
               <Camera className="w-3 h-3 text-[#9E7B42]" />
-              PNG Proof
+              Save Photo
             </button>
           </div>
         </div>
@@ -351,8 +350,8 @@ export const ExecutiveStage: React.FC<ExecutiveStageProps> = ({
 
       {compactControls && (
         <div className="pointer-events-none absolute bottom-2.5 right-3 z-10">
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono-spec bg-[#FAF8F3]/90 text-[#5C564E] border border-black/10">
-            <Eye className="w-3 h-3 text-[#9E7B42]" /> Drag 360° · Scroll Zoom
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-[#FAF8F3]/90 text-[#5C564E] border border-black/10">
+            <Eye className="w-3 h-3 text-[#9E7B42]" /> Drag to rotate · Scroll to zoom
           </span>
         </div>
       )}

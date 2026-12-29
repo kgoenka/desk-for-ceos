@@ -138,47 +138,52 @@ export const BespokePage: React.FC = () => {
         {submittedRef ? (
           <div className="py-10 text-center space-y-4">
             <CheckCircle2 className="w-12 h-12 text-[#137333] mx-auto" />
-            <div className="text-[11px] font-mono-spec uppercase tracking-widest text-[#9E7B42]">
-              Sitapura Engineering Docket Opened
-            </div>
-            <h2 className="font-display text-4xl">Bespoke Commission Brief Registered</h2>
-            <div className="inline-block px-4 py-2 bg-[var(--bg-canvas)] border hairline-border font-mono-spec text-sm">
+            <div className="text-xs font-medium text-[#9E7B42]">Custom Request Received</div>
+            <h2 className="font-display text-4xl">We&apos;ve Got Your Request</h2>
+            <div className="inline-block px-4 py-2 bg-[var(--bg-canvas)] border hairline-border text-sm">
               Reference: <strong>{submittedRef}</strong>
             </div>
             <p className="text-sm text-[var(--ink-secondary)] max-w-lg mx-auto">
-              Our Jaipur Karkhana architects will prepare your millimeter-dimensioned 3D CAD proof
-              and HSN 940330 / 940130 GST schedule within 48 business hours.
+              Our Jaipur design team will send you a custom 3D layout, wood samples, and a clear GST
+              quote within 48 hours.
             </p>
             <button
               type="button"
               onClick={() => setSubmittedRef(null)}
-              className="px-5 py-2.5 bg-[#181614] text-[#FAF8F3] text-xs font-mono-spec uppercase cursor-pointer"
+              className="px-5 py-2.5 bg-[#181614] text-[#FAF8F3] text-xs font-medium cursor-pointer"
             >
-              Start Another Cabin Brief
+              Submit Another Request
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmitBrief} className="space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b hairline-border pb-4">
               <div>
-                <div className="text-[11px] font-mono-spec uppercase tracking-widest text-[#9E7B42]">
-                  30-Day Auto-Persisted Brief · Exclusively Desks, Instruments &amp; Seating
+                <div className="text-xs font-medium text-[#9E7B42]">
+                  Step {bespokeDraft.step} of 4 · Saved automatically in your browser
                 </div>
-                <h2 className="font-display text-3xl">4-Step Cabin &amp; Fleet Commission Wizard</h2>
+                <h2 className="font-display text-3xl">Tell Us About Your Office</h2>
               </div>
               <div className="flex gap-1.5">
-                {([1, 2, 3, 4] as const).map((s) => (
+                {(
+                  [
+                    [1, '1. Basics'],
+                    [2, '2. Room'],
+                    [3, '3. Contact'],
+                    [4, '4. Send'],
+                  ] as const
+                ).map(([s, label]) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => updateBespokeDraft({ step: s })}
-                    className={`px-3 py-1.5 text-xs font-mono-spec border cursor-pointer ${
+                    className={`px-3 py-1.5 text-xs border cursor-pointer ${
                       bespokeDraft.step === s
                         ? 'bg-[#181614] text-[#FAF8F3] border-[#181614]'
                         : 'bg-[var(--bg-canvas)] hairline-border'
                     }`}
                   >
-                    0{s}
+                    {label}
                   </button>
                 ))}
               </div>
@@ -187,23 +192,23 @@ export const BespokePage: React.FC = () => {
             {bespokeDraft.step === 1 && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="block text-xs font-mono-spec uppercase">
-                    01 · Commission Mandate Scope
+                  <label className="block text-xs font-semibold text-[#9E7B42]">
+                    What are you looking for?
                   </label>
                   <div className="grid grid-cols-1 gap-2">
                     {(
                       [
-                        ['custom-desk', 'Single Bespoke Proportioned CEO Desk'],
-                        ['executive-suite', 'Complete CEO Cabin (Desk + Instruments + Chair)'],
-                        ['leadership-fleet', 'Leadership / Partner Fleet (3–50 Workstations)'],
-                        ['accessory-loadout', 'Custom Embossed Blotter & Instrument Suite'],
+                        ['custom-desk', 'One Custom-Size Executive Desk'],
+                        ['executive-suite', 'Complete CEO Cabin (Desk + Accessories + Chair)'],
+                        ['leadership-fleet', 'Team / Office Order (3–50 Desks)'],
+                        ['accessory-loadout', 'Custom Branded Desk Mats & Accessories'],
                       ] as const
                     ).map(([val, label]) => (
                       <button
                         key={val}
                         type="button"
                         onClick={() => updateBespokeDraft({ scope: val })}
-                        className={`p-3 text-left text-xs border cursor-pointer ${
+                        className={`p-3 text-left text-sm border cursor-pointer ${
                           bespokeDraft.scope === val
                             ? 'border-[#9E7B42] bg-[#FAF8F3] font-semibold'
                             : 'hairline-border bg-[var(--bg-canvas)]'
@@ -217,9 +222,7 @@ export const BespokePage: React.FC = () => {
 
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-mono-spec uppercase mb-1.5">
-                      Desk Geometry Archetype
-                    </label>
+                    <label className="block text-xs font-medium mb-1.5">Preferred Desk Shape</label>
                     <select
                       value={bespokeDraft.preferredShape}
                       onChange={(e) =>
@@ -229,17 +232,15 @@ export const BespokePage: React.FC = () => {
                       }
                       className="w-full px-3 py-2.5 text-sm bg-[var(--bg-canvas)] border hairline-border"
                     >
-                      <option value="linear-monolith">Linear Monolith Slab</option>
-                      <option value="l-command-wing">Orthogonal L-Command Wing</option>
-                      <option value="u-cockpit">Three-Zone U-Cockpit</option>
-                      <option value="partner-double">Double-Sided Partner Desk</option>
+                      <option value="linear-monolith">Straight Desk</option>
+                      <option value="l-command-wing">L-Shaped Corner Desk</option>
+                      <option value="u-cockpit">U-Shaped Executive Desk</option>
+                      <option value="partner-double">Wide 2-Person Partner Desk</option>
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono-spec uppercase mb-1.5">
-                      Primary Hardwood / AFX Surface
-                    </label>
+                    <label className="block text-xs font-medium mb-1.5">Preferred Wood or Finish</label>
                     <select
                       value={bespokeDraft.preferredMaterial}
                       onChange={(e) =>
@@ -256,9 +257,7 @@ export const BespokePage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono-spec uppercase mb-1.5">
-                      Fleet Workstation Count
-                    </label>
+                    <label className="block text-xs font-medium mb-1.5">How many desks?</label>
                     <input
                       type="number"
                       min={1}
@@ -267,7 +266,7 @@ export const BespokePage: React.FC = () => {
                       onChange={(e) =>
                         updateBespokeDraft({ fleetQuantity: Math.max(1, Number(e.target.value)) })
                       }
-                      className="w-full px-3 py-2 text-sm font-mono-spec bg-[var(--bg-canvas)] border hairline-border"
+                      className="w-full px-3 py-2 text-sm bg-[var(--bg-canvas)] border hairline-border"
                     />
                   </div>
                 </div>
@@ -278,9 +277,12 @@ export const BespokePage: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
                   <div>
-                    <div className="flex justify-between text-xs font-mono-spec mb-1">
-                      <span>Cabin Room Width</span>
-                      <strong>{bespokeDraft.cabinWidthCm} cm</strong>
+                    <div className="flex justify-between text-xs mb-1">
+                      <span>Approximate Room Width</span>
+                      <strong>
+                        {(bespokeDraft.cabinWidthCm / 30.48).toFixed(1)} ft ({bespokeDraft.cabinWidthCm}{' '}
+                        cm)
+                      </strong>
                     </div>
                     <input
                       type="range"
@@ -295,9 +297,12 @@ export const BespokePage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <div className="flex justify-between text-xs font-mono-spec mb-1">
-                      <span>Cabin Room Depth</span>
-                      <strong>{bespokeDraft.cabinDepthCm} cm</strong>
+                    <div className="flex justify-between text-xs mb-1">
+                      <span>Approximate Room Length</span>
+                      <strong>
+                        {(bespokeDraft.cabinDepthCm / 30.48).toFixed(1)} ft ({bespokeDraft.cabinDepthCm}{' '}
+                        cm)
+                      </strong>
                     </div>
                     <input
                       type="range"
@@ -313,9 +318,7 @@ export const BespokePage: React.FC = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-mono-spec uppercase mb-1">
-                        Displays Count
-                      </label>
+                      <label className="block text-xs font-medium mb-1">Number of Screens</label>
                       <select
                         value={bespokeDraft.monitorCount}
                         onChange={(e) =>
@@ -325,16 +328,14 @@ export const BespokePage: React.FC = () => {
                         }
                         className="w-full px-3 py-2 text-sm bg-[var(--bg-canvas)] border hairline-border"
                       >
-                        <option value={1}>1 Display / Laptop</option>
-                        <option value={2}>Dual Displays</option>
-                        <option value={3}>Triple Array</option>
-                        <option value={4}>Quad Quant Array</option>
+                        <option value={1}>1 Screen / Laptop</option>
+                        <option value={2}>2 Screens</option>
+                        <option value={3}>3 Screens</option>
+                        <option value={4}>4+ Screens</option>
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-mono-spec uppercase mb-1">
-                        Primary Screen Diagonal
-                      </label>
+                      <label className="block text-xs font-medium mb-1">Screen Size (inches)</label>
                       <input
                         type="number"
                         min={14}
@@ -343,7 +344,7 @@ export const BespokePage: React.FC = () => {
                         onChange={(e) =>
                           updateBespokeDraft({ monitorSizeInches: Number(e.target.value) })
                         }
-                        className="w-full px-3 py-2 text-sm font-mono-spec bg-[var(--bg-canvas)] border hairline-border"
+                        className="w-full px-3 py-2 text-sm bg-[var(--bg-canvas)] border hairline-border"
                       />
                     </div>
                   </div>
@@ -351,9 +352,7 @@ export const BespokePage: React.FC = () => {
 
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-mono-spec uppercase mb-1">
-                      Vidyut 230V + Dual 100W GaN Rotary Pucks
-                    </label>
+                    <label className="block text-xs font-medium mb-1">Built-In Power Hubs</label>
                     <select
                       value={bespokeDraft.powerModulesCount}
                       onChange={(e) =>
@@ -361,16 +360,14 @@ export const BespokePage: React.FC = () => {
                       }
                       className="w-full px-3 py-2 text-sm bg-[var(--bg-canvas)] border hairline-border"
                     >
-                      <option value={1}>1 Rotary Puck (2× 100W USB-C + 1× 230V)</option>
-                      <option value={2}>2 Rotary Pucks (Left &amp; Right Wing)</option>
-                      <option value={3}>3 Rotary Pucks + Briefing Turret Feed</option>
+                      <option value={1}>1 Power Hub (3-pin + 2 fast USB-C)</option>
+                      <option value={2}>2 Power Hubs (Left &amp; Right)</option>
+                      <option value={3}>3 Power Hubs (Extra visitor power)</option>
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono-spec uppercase mb-1">
-                      Simhasana Chair Pairing
-                    </label>
+                    <label className="block text-xs font-medium mb-1">Add a Matching Chair?</label>
                     <select
                       value={bespokeDraft.chairPairing}
                       onChange={(e) =>
@@ -378,9 +375,10 @@ export const BespokePage: React.FC = () => {
                       }
                       className="w-full px-3 py-2 text-sm bg-[var(--bg-canvas)] border hairline-border"
                     >
-                      <option value="apex">Simhasana Apex High-Back Command</option>
-                      <option value="vayu">Simhasana Vayu Woven-Cane Task</option>
-                      <option value="sabha">Simhasana Sabha Visitor Pair</option>
+                      <option value="apex">Apex High-Back Leather Chair</option>
+                      <option value="meru">Meru Breathable Spine-Support Chair</option>
+                      <option value="vayu">Vayu Natural Woven Cane Chair</option>
+                      <option value="sabha">Sabha Visitor Chairs</option>
                       <option value="none">Desk Only</option>
                     </select>
                   </div>
@@ -392,7 +390,7 @@ export const BespokePage: React.FC = () => {
                       onChange={(e) => updateBespokeDraft({ needsSitStand: e.target.checked })}
                       className="accent-[#9E7B42]"
                     />
-                    <span>Include Dual-Stage 2 × 800N Motorized Sit-Stand Actuation (65–125 cm)</span>
+                    <span>I want electric sit-stand height adjustment</span>
                   </label>
                 </div>
               </div>
@@ -401,9 +399,7 @@ export const BespokePage: React.FC = () => {
             {bespokeDraft.step === 3 && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono-spec uppercase mb-1">
-                    Full Name *
-                  </label>
+                  <label className="block text-xs font-medium mb-1">Your Name *</label>
                   <input
                     required
                     value={bespokeDraft.clientName}
@@ -413,9 +409,7 @@ export const BespokePage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono-spec uppercase mb-1">
-                    Phone / WhatsApp *
-                  </label>
+                  <label className="block text-xs font-medium mb-1">Phone / WhatsApp *</label>
                   <input
                     required
                     value={bespokeDraft.phone}
@@ -425,9 +419,7 @@ export const BespokePage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono-spec uppercase mb-1">
-                    Organization / Chambers
-                  </label>
+                  <label className="block text-xs font-medium mb-1">Company Name (Optional)</label>
                   <input
                     value={bespokeDraft.companyName}
                     onChange={(e) => updateBespokeDraft({ companyName: e.target.value })}
@@ -435,20 +427,16 @@ export const BespokePage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono-spec uppercase mb-1">
-                    Company GSTIN (Optional for 18% ITC)
-                  </label>
+                  <label className="block text-xs font-medium mb-1">Company GSTIN (Optional)</label>
                   <input
                     value={bespokeDraft.gstin}
                     maxLength={15}
                     onChange={(e) => updateBespokeDraft({ gstin: e.target.value.toUpperCase() })}
-                    className="w-full px-3 py-2 text-sm font-mono-spec uppercase bg-[var(--bg-canvas)] border hairline-border"
+                    className="w-full px-3 py-2 text-sm uppercase bg-[var(--bg-canvas)] border hairline-border"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono-spec uppercase mb-1">
-                    Installation Metro
-                  </label>
+                  <label className="block text-xs font-medium mb-1">Delivery City</label>
                   <select
                     value={bespokeDraft.deliveryCity}
                     onChange={(e) => updateBespokeDraft({ deliveryCity: e.target.value })}
@@ -462,9 +450,7 @@ export const BespokePage: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-mono-spec uppercase mb-1">
-                    Target Cabin Readiness
-                  </label>
+                  <label className="block text-xs font-medium mb-1">When do you need it?</label>
                   <select
                     value={bespokeDraft.timeline}
                     onChange={(e) =>
@@ -474,20 +460,20 @@ export const BespokePage: React.FC = () => {
                     }
                     className="w-full px-3 py-2 text-sm bg-[var(--bg-canvas)] border hairline-border"
                   >
-                    <option value="standard-4w">Standard Karkhana Schedule (3–4 Weeks)</option>
-                    <option value="priority-2w">Priority Slot (2 Weeks)</option>
-                    <option value="architect-schedule">Aligned With Interior Handover</option>
+                    <option value="standard-4w">Standard (3–4 Weeks)</option>
+                    <option value="priority-2w">Urgent / Priority (2 Weeks)</option>
+                    <option value="architect-schedule">Match my office renovation date</option>
                   </select>
                 </div>
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-mono-spec uppercase mb-1">
-                    Architectural &amp; Crest Embossing Notes
+                  <label className="block text-xs font-medium mb-1">
+                    Any special notes? (Optional)
                   </label>
                   <textarea
                     rows={3}
                     value={bespokeDraft.notes}
                     onChange={(e) => updateBespokeDraft({ notes: e.target.value })}
-                    placeholder="Window glare direction, floor stone type, monogram embossing on Kanpur leather blotter..."
+                    placeholder="E.g., initials embossed on leather mat, corner window placement, lift access..."
                     className="w-full px-3 py-2 text-sm bg-[var(--bg-canvas)] border hairline-border"
                   />
                 </div>
@@ -496,27 +482,26 @@ export const BespokePage: React.FC = () => {
 
             {bespokeDraft.step === 4 && (
               <div className="space-y-5">
-                <div className="p-5 bg-[var(--bg-canvas)] border hairline-border grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono-spec">
+                <div className="p-5 bg-[var(--bg-canvas)] border hairline-border grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
                   <div>
-                    <div className="text-[var(--ink-tertiary)]">SCOPE</div>
+                    <div className="text-[var(--ink-tertiary)]">Desks</div>
+                    <div className="font-semibold mt-0.5">{bespokeDraft.fleetQuantity}</div>
+                  </div>
+                  <div>
+                    <div className="text-[var(--ink-tertiary)]">Room Size</div>
                     <div className="font-semibold mt-0.5">
-                      {bespokeDraft.scope} × {bespokeDraft.fleetQuantity}
+                      {(bespokeDraft.cabinWidthCm / 30.48).toFixed(1)} ×{' '}
+                      {(bespokeDraft.cabinDepthCm / 30.48).toFixed(1)} ft
                     </div>
                   </div>
                   <div>
-                    <div className="text-[var(--ink-tertiary)]">CABIN</div>
-                    <div className="font-semibold mt-0.5">
-                      {bespokeDraft.cabinWidthCm} × {bespokeDraft.cabinDepthCm} cm
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-[var(--ink-tertiary)]">DISPLAYS</div>
+                    <div className="text-[var(--ink-tertiary)]">Screens</div>
                     <div className="font-semibold mt-0.5">
                       {bespokeDraft.monitorCount} × {bespokeDraft.monitorSizeInches}&quot;
                     </div>
                   </div>
                   <div>
-                    <div className="text-[var(--ink-tertiary)]">DELIVERY</div>
+                    <div className="text-[var(--ink-tertiary)]">City</div>
                     <div className="font-semibold mt-0.5">{bespokeDraft.deliveryCity}</div>
                   </div>
                 </div>
@@ -524,17 +509,19 @@ export const BespokePage: React.FC = () => {
                 {siteSettings.featureFlags.enableAiErgonomicAudit && (
                   <div className="p-5 bg-[#181614] text-[#FAF8F3] border border-[#9E7B42]/60 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="text-xs font-mono-spec uppercase tracking-wider text-[#C59B57] flex items-center gap-2">
-                        <Cpu className="w-4 h-4" /> Karkhana Spatial &amp; Ergonomic Engineering Audit
+                      <div className="text-xs font-medium text-[#C59B57] flex items-center gap-2">
+                        <Cpu className="w-4 h-4" /> Free Instant Size &amp; Comfort Recommendation
                       </div>
                       <button
                         type="button"
                         disabled={auditing}
                         onClick={handleRunErgonomicAudit}
-                        className="px-3.5 py-1.5 bg-[#9E7B42] text-white text-xs font-mono-spec uppercase inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3.5 py-1.5 bg-[#9E7B42] text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         {auditing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                        {bespokeDraft.ergonomicAuditReport ? 'Re-Run Spatial Audit' : 'Run Ergonomic Audit'}
+                        {bespokeDraft.ergonomicAuditReport
+                          ? 'Refresh Recommendation'
+                          : 'Get Instant Recommendation'}
                       </button>
                     </div>
                     {bespokeDraft.ergonomicAuditReport ? (
@@ -543,9 +530,8 @@ export const BespokePage: React.FC = () => {
                       </pre>
                     ) : (
                       <p className="text-xs text-[#A9A195]">
-                        Click &ldquo;Run Ergonomic Audit&rdquo; to verify viewing distance vs{' '}
-                        {bespokeDraft.monitorSizeInches}&quot; display size, cabin circulation
-                        clearance, BIS 230V/GaN drop count, and chair armrest-under-bevel geometry.
+                        Click the button above for an instant recommendation on the best desk size
+                        and screen distance for your room.
                       </p>
                     )}
                   </div>
@@ -563,9 +549,9 @@ export const BespokePage: React.FC = () => {
                     step: Math.max(1, bespokeDraft.step - 1) as 1 | 2 | 3 | 4,
                   })
                 }
-                className="px-4 py-2 text-xs font-mono-spec border hairline-border disabled:opacity-40 cursor-pointer"
+                className="px-4 py-2 text-xs border hairline-border disabled:opacity-40 cursor-pointer"
               >
-                ← Previous
+                ← Back
               </button>
 
               {bespokeDraft.step < 4 ? (
@@ -576,18 +562,22 @@ export const BespokePage: React.FC = () => {
                       step: Math.min(4, bespokeDraft.step + 1) as 1 | 2 | 3 | 4,
                     })
                   }
-                  className="px-5 py-2.5 bg-[#181614] text-[#FAF8F3] text-xs font-mono-spec uppercase cursor-pointer"
+                  className="px-5 py-2.5 bg-[#181614] text-[#FAF8F3] text-xs font-medium cursor-pointer"
                 >
-                  Continue to Step 0{bespokeDraft.step + 1} →
+                  Next Step →
                 </button>
               ) : (
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-3 bg-[#9E7B42] text-white text-xs font-mono-spec uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 bg-[#9E7B42] text-white text-xs font-medium inline-flex items-center gap-2 cursor-pointer"
                 >
-                  {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                  {user ? 'Submit Commission Brief' : 'Sign In & Submit Commission Brief'}
+                  {submitting ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Send className="w-4 h-4" />
+                  )}
+                  {user ? 'Send Custom Request' : 'Sign In & Send Request'}
                 </button>
               )}
             </div>
@@ -595,17 +585,17 @@ export const BespokePage: React.FC = () => {
         )}
       </section>
 
-      {/* Filterable Desk & Chair Engineering Pinboard */}
+      {/* Craft Highlights */}
       <section className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="font-display text-3xl">Karkhana Desk &amp; Seating Detail Pinboard</h2>
-          <div className="flex gap-1.5 text-xs font-mono-spec">
+          <h2 className="font-display text-3xl">Thoughtful Details Built Into Every Desk</h2>
+          <div className="flex flex-wrap gap-1.5 text-xs">
             {(
               [
                 ['all', 'All Details'],
-                ['joinery', 'Timber & Brass Joinery'],
-                ['power', '230V / Qi2 / Cabling'],
-                ['seating', 'Cane & Whisper Casters'],
+                ['joinery', 'Wood & Brass'],
+                ['power', 'Power & Cables'],
+                ['seating', 'Chairs & Wheels'],
               ] as const
             ).map(([fid, label]) => (
               <button

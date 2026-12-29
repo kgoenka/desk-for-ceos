@@ -3,15 +3,12 @@ DESK FOR CEOS — LIVE WEBSITE CONTENT
 HOW TO EDIT:
 Edit any text or INR figure after the colon (:) below. Keep the [SECTION] headings and Key names intact.
 Pipe-separated lists (Item A | Item B | Item C) become bullet points on the live website.
-Changes sync to the live website via /admin -> Drive CMS Manager or /api/content/refresh.
-
-# Group 1 — Brand Identity, Hero & Global Navigation
 
 [BRAND]
 BrandName: Desk for CEOs
-WorkshopName: The Jaipur Karkhana
-Tagline: Command surfaces, desktop instruments, and executive seating — engineered in India.
-AnnouncementBar: Jaipur Karkhana Commissions · Pan-India White-Glove Cabin Assembly · Full 18% GST Input Tax Credit Invoice
+WorkshopName: Crafted in Jaipur
+Tagline: Custom executive desks, desk accessories, and ergonomic chairs — handcrafted in India.
+AnnouncementBar: Handcrafted in Jaipur · Free Delivery & Setup in 8 Indian Cities · 18% GST Invoice Included
 StudioAddress: Shanti Path, Tilak Nagar, Jaipur 302004, Rajasthan, India
 WorkshopAddress: Plot E-114, Sitapura Industrial Precinct, Jaipur 302022, Rajasthan, India
 ConciergeEmail: concierge@deskforceos.in
@@ -19,648 +16,638 @@ ConciergePhone: +91 95277 30502
 WhatsAppNumber: 919527730502
 WorkingHours: Mon–Sat, 09:30 – 18:30 IST
 Currency: INR
-TaxSpec: 18% GST (HSN 940330 Desks & Accessories / HSN 940130 Swivel Chairs — Full B2B GST Input Tax Credit invoice issued)
+TaxSpec: 18% GST Invoice included for company tax credit (Desks: HSN 940330 · Chairs: HSN 940130)
 EntityName: Desk for CEOs Atelier
 GSTIN: 08AAHCD4821K1Z5
 Udyam: UDYAM-RJ-17-0094821
 DeliveryMetros: Mumbai | Delhi NCR | Bengaluru | Hyderabad | Pune | Ahmedabad | Chennai | Jaipur
-PrivacyNotice: First-party privacy: zero third-party advertising cookies or cross-site trackers. 30-day browser persistence keeps your 3D workspace builds and custom desk briefs intact.
+PrivacyNotice: No ad trackers or third-party cookies. Your custom desk designs stay saved in your browser for 30 days.
 
 [HERO]
-Eyebrow: JAIPUR KARKHANA · EXECUTIVE WORKSPACE ARCHITECTURE
-Headline: Your work carries a mandate no catalogue desk was built for.
-Subheadline: Modular solid-teak command surfaces, flush Moradabad brass power instruments, and tropical-poise executive seating — precision-milled in Jaipur and assembled white-glove in your cabin.
-PrimaryCTA: Explore the 4-Pillar Collection
-SecondaryCTA: Commission a Bespoke Cabin Desk
-AtelierQuote: Before we mill a single plank of Nagpur CP Teak, we study how you work — how many displays you run, where your briefcase lands, and how twelve hours feel in an Indian summer.
-AtelierAttribution: The Karkhana Engineering Ledger · Sitapura, Jaipur
+Eyebrow: HANDCRAFTED IN JAIPUR · MADE FOR INDIAN OFFICES
+Headline: Executive desks and chairs, made to fit the way you work.
+Subheadline: Solid Indian teak desks with hidden power and wireless charging, paired with all-day ergonomic chairs — customized online in 3D and set up in your office.
+PrimaryCTA: Explore Desks & Chairs
+SecondaryCTA: Request a Custom Size
+AtelierQuote: A great desk should feel effortless — no tangled cables, no awkward sizes, and solid Indian wood that looks even better ten years from now.
+AtelierAttribution: Desk for CEOs Workshop · Jaipur
 
 [COLLECTION_OVERVIEW]
-Eyebrow: 01 — THE COLLECTION
-Title: Four instruments of executive focus. Zero non-desk distractions.
-Subtitle: Every surface, cable aperture, brass coupler, and ergonomic backrest is engineered around the twelve-hour Indian C-suite workday.
+Eyebrow: EXPLORE THE COLLECTION
+Title: Pick a desk style, customize it in 3D, and make it yours.
+Subtitle: Every desk and chair is built for long Indian workdays, clean cable management, and effortless comfort.
 
 [BENCHMARKS]
-Eyebrow: KARKHANA ENGINEERING BENCHMARKS
-Title: Measured in tenths of a millimeter and decades of monsoon stability.
-Description: Each commission is machined on 5-axis CNC gantries in Sitapura, hand-rubbed with zero-VOC Coorg beeswax oil, and load-tested prior to crating for white-glove installation across eight Indian metros.
-Stat1Value: ±0.15 mm
-Stat1Label: 5-Axis CNC Brass & Gurjan Joinery Tolerance
-Stat2Value: 8–10% EMC
-Stat2Label: Kiln-Seasoned Nagpur CP Teak & Jodhpur Sheesham
-Stat3Value: 140 kg
-Stat3Label: Dual-Stage 2 × 800N Brushless Sit-Stand Lift
-Stat4Value: 150 kg
-Stat4Label: Class-4 Pneumatic Cylinder & Marble-Safe Casters
-
-# Group 2 — The Four Product Pillars
+Eyebrow: WHY CUSTOMERS CHOOSE US
+Title: Built from solid Indian hardwood and brass — never particleboard.
+Description: Every desk is handcrafted in Jaipur, finished with natural beeswax oil, and delivered and assembled inside your office across 8 Indian cities.
+Stat1Value: 100% Solid
+Stat1Label: Seasoned Indian Teak, Sheesham & Rosewood — built for Indian weather
+Stat2Value: Zero Clutter
+Stat2Label: Hidden power sockets, fast USB-C ports & invisible wireless charging
+Stat3Value: 140 kg Lift
+Stat3Label: Whisper-quiet motorized sit-stand desks that adjust at a touch
+Stat4Value: 8 Cities
+Stat4Label: Free white-glove delivery and in-office assembly across India
 
 [PILLAR:chatush]
 Index: 01
-Name: Chatush
-SanskritMeaning: Chatuṣ — Four-sided interlocking precision grid
-Tagline: An executive command surface that evolves with your mandate.
-Summary: Reconfigurable 350 × 350 × 42 mm square modules interlocking on all four sides via concealed Jamnagar C36000 brass M6 couplers and Jindal SS316L alignment dowels. Mix timber, Greenlam AFX nano-matte, Kanpur saddle leather, and Makrana marble Qi2 charging tiles across one unified chassis.
+Name: Chatush — Modular Tile Desk
+SanskritMeaning: Swap tiles anytime as your needs change
+Tagline: The desk that adapts whenever your setup changes.
+Summary: Built from matching square wooden tiles that lock together cleanly. Click any tile on the desk to turn it into a power hub, wireless phone charger, pen tray, or tablet stand — and swap tiles anytime in the future.
 StartingPrice: 118000
 HSN: 940330
-LeadTime: 3–4 Weeks · White-Glove Metro Assembly
-Highlights: 350 × 350 × 42 mm grain-matched square modules | Scales from 6-tile Solo Study to 12-tile L-Command Wing | Tool-free Jamnagar brass M6 & N52 magnetic couplers | Swap individual power, Qi2 stone, or leather tiles anytime
+LeadTime: Delivered & Set Up in 3–4 Weeks
+Highlights: Choose from 4 sizes — from compact 3.5 ft to full L-shaped corner | Click any tile to add power sockets, wireless charging, or pen trays | Mix solid wood, matte finishes, leather, or marble tiles on one desk | Available with wooden legs, steel legs, or electric sit-stand
 
 [PILLAR:sthapatya]
 Index: 02
-Name: Sthapatya
-SanskritMeaning: Sthāpatya — Exact spatial proportion & structural harmony
-Tagline: Proportioned to the exact millimeter of your cabin.
-Summary: Continuous-slab CEO monolith desk parameterized to the centimeter (Width 110–220 cm × Depth 60–95 cm × 36 mm 45° chamfered edge exposing 21-ply IS:710 Gurjan hardwood). Complete with rear Kerala coir-brush cable trough, pivot brass headphone stanchion, and flush briefcase hook.
+Name: Sthapatya — Custom-Size Desk
+SanskritMeaning: Made to the exact width and depth of your room
+Tagline: A clean, seamless wooden desk sized to your exact office.
+Summary: Standard store desks are often too small or too large for your room. With Sthapatya, pick the exact width (3.5 to 7.2 ft) and depth you want in one seamless top, complete with a hidden rear cable channel and built-in brass power hub.
 StartingPrice: 145000
 HSN: 940330
-LeadTime: 3–5 Weeks · Custom Milled to Cabin Dimensions
-Highlights: Continuous 1 cm parametric Width (110–220 cm) & Depth (60–95 cm) | Rear cable trough with dense Kerala black coir dust seal | Vriksha branching CP Teak, Deccan Steel, or 2 × 800N Sit-Stand lift | Integrated brass headphone stanchion & retractable briefcase pin
+LeadTime: Custom Made & Set Up in 3–5 Weeks
+Highlights: Choose your exact width (110–220 cm) and depth (60–95 cm) | Hidden full-length back channel keeps all wires out of sight | Available with fixed wood/steel legs or smooth electric sit-stand | Includes built-in power hub, headphone holder & under-desk bag hook
 
 [PILLAR:upakarana]
-Index: 03
-Name: Upakarana
-SanskritMeaning: Upakaraṇa — Instruments & implements of the desk
-Tagline: Every instrument flush with the timber, zero clutter on deck.
-Summary: Eight swappable 350 × 350 × 42 mm functional tabletop tiles plus eight standalone and under-chassis executive instruments — from BIS IS:1293 230V + dual 100W GaN rotary brass pucks and sub-surface Makrana marble Qi2 chargers to Kanpur magnetic saddle-leather blotters.
+Index: 05
+Name: Desk Accessories
+SanskritMeaning: Power, lighting, leather mats & storage made to match
+Tagline: Everything you need on your desk, with zero clutter.
+Summary: Thoughtfully designed add-ons that match your desk finish — from Indian 3-pin power & fast USB-C hubs and marble wireless chargers to soft leather desk mats, monitor stands with warm lighting, lockable drawers, and chair floor mats.
 StartingPrice: 9500
 HSN: 940330
-LeadTime: 1–2 Weeks · Ships Ready to Dock
-Highlights: Vidyut 230V BIS IS:1293 + Dual 100W USB-C PD rotary brass puck | Urja 3.0 mm sub-surface milled Makrana marble 15W Qi2 charger | Setu solid teak monitor riser with CRI 97+ dimmable LED bar | Kanpur full-grain leather blotter & Kutch Kala-cotton cable hammock
+LeadTime: Ships in 1–2 Weeks
+Highlights: Flush brass power hub with Indian 3-pin plug + dual fast USB-C charging | Hidden marble wireless phone charger built straight into the desk | Solid teak monitor stand with adjustable warm-to-daylight desk lamp | Soft full-grain leather desk mats, lockable drawers & cable trays
 
 [PILLAR:simhasana]
-Index: 04
-Name: Simhasana
-SanskritMeaning: Siṃhāsana — The seat of command, distilled for the Indian climate
-Tagline: Twelve-hour ergonomic poise, engineered for Indian stone floors and tropical summers.
-Summary: Three sculpted executive seating silhouettes pairing molded Malabar Rosewood and Nagpur CP Teak shells with vegetable-tanned Kanpur saddle leather, breathable double-tensioned Malabar rattan cane, synchronized knee-tilt kinematics, and Makrana/Kota marble-safe soft PU whisper casters.
+Index: 06
+Name: Executive Chairs
+SanskritMeaning: All-day back support built for Indian weather & marble floors
+Tagline: Comfortable for 12-hour workdays, cool in Indian summers.
+Summary: Four executive and visitor chairs crafted with curved Indian hardwood frames, breathable natural cane or soft full-grain leather, smooth reclining support, and floor-safe wheels that never scratch marble or wooden floors.
 StartingPrice: 68000
 HSN: 940130
-LeadTime: 2–4 Weeks · Pre-Calibrated Ergonomic Delivery
-Highlights: Apex High-Back Command, Vayu Woven-Cane Task & Sabha Counsel silhouettes | Weight-sensing 90°–132° synchro-tilt with brass lumbar dial | Breathable Kerala/Assam rattan cane & Kanpur vegetable-tanned leather | Soft polyurethane whisper casters safe for Makrana marble & Kota stone
-
-# Group 3 — Curated Setups Marquee & 11 Macro Engineering Details
+LeadTime: Delivered in 2–4 Weeks
+Highlights: Choose from spine-support mesh, high-back recline, woven cane & visitor styles | Breathable designs that stay cool during long Indian summers | Easy height, seat-depth, and recline adjustments tailored to your height | Soft quiet wheels that protect marble, stone, and wooden floors
 
 [ARCHETYPE:1]
-Code: SETUP 01
-Title: Founder's Solo Cabin
-Subtitle: Compact high-focus leadership study
-Composition: Chatush 8-Tile CEO Standard in Nagpur CP Teak + Vidyut Brass Puck + Simhasana Apex Tan Leather
-Footprint: 140 × 70 cm
+Code: POPULAR SETUP 01
+Title: Solo Founder's Desk
+Subtitle: Clean, compact setup for focused daily work
+Composition: Chatush 4.5 ft Teak Desk + Built-in Power Hub + Apex Leather Executive Chair
+Footprint: 4.5 × 2.3 ft (140 × 70 cm)
 PriceInr: 242000
 
 [ARCHETYPE:2]
-Code: SETUP 02
-Title: Corner L-Wing Command Setup
-Subtitle: Dual-zone briefing & deep-work wing
-Composition: Chatush 12-Tile Command L-Wing + Sit-Stand Return + Setu 120 cm Riser + Simhasana Apex Espresso
-Footprint: 140 × 140 cm
+Code: POPULAR SETUP 02
+Title: Corner Executive Suite
+Subtitle: Extra side space for meetings and documents
+Composition: Vistara Expandable Desk with L-Corner + Monitor Stand + Apex Executive Chair
+Footprint: 6 × 5 ft L-Shape
 PriceInr: 358000
 
 [ARCHETYPE:3]
-Code: SETUP 03
-Title: Dual-Counsel 210 cm Partner Desk
-Subtitle: Expansive boardroom & chambers surface
-Composition: Chatush 12-Tile Counsel Linear + Chakra 360° Briefing Turret + Pair of Simhasana Sabha Counsel Chairs
-Footprint: 210 × 70 cm
+Code: POPULAR SETUP 03
+Title: Wide Partner Desk
+Subtitle: Generous 7-foot desk with matching visitor chairs
+Composition: Chatush 7 ft Wide Desk + Swivel Tablet Stand + 2 Visitor Chairs
+Footprint: 7 × 2.3 ft (210 × 70 cm)
 PriceInr: 384000
 
 [ARCHETYPE:4]
-Code: SETUP 04
-Title: Sit-Stand Quant & Engineering Desk
-Subtitle: Multi-display motorized precision deck
-Composition: Sthapatya 180 × 85 cm in AFX Obsidian Basalt + 2 × 800N Sit-Stand + Dual Bahu Arms + Simhasana Vayu Cane
-Footprint: 180 × 85 cm
+Code: POPULAR SETUP 04
+Title: Sit-Stand Multi-Screen Desk
+Subtitle: Motorized height adjustment for dual monitors
+Composition: Sthapatya 6 ft Matte Black Sit-Stand Desk + Dual Monitor Arms + Vayu Cane Chair
+Footprint: 6 × 2.8 ft (180 × 85 cm)
 PriceInr: 289000
 
 [ARCHETYPE:5]
-Code: SETUP 05
-Title: Minimalist Writer's Blotter Desk
-Subtitle: Tactile analog clarity with hidden Qi2 stone
-Composition: Sthapatya 150 × 75 cm Malabar Rosewood + Aasana 900 mm Leather Blotter + Urja Makrana Marble Qi2 + Lekhani
-Footprint: 150 × 75 cm
+Code: POPULAR SETUP 05
+Title: Minimalist Leather & Wood Setup
+Subtitle: Warm rosewood top with hidden wireless phone charging
+Composition: Sthapatya 5 ft Rosewood Desk + Leather Desk Mat + Marble Wireless Charger
+Footprint: 5 × 2.5 ft (150 × 75 cm)
 PriceInr: 236000
 
 [ARCHETYPE:6]
-Code: SETUP 06
-Title: Boardroom Executive Suite
-Subtitle: Flagship C-suite monolith & visitor ensemble
-Composition: Sthapatya 220 × 95 cm CP Teak + Full Upakarana Suite + Simhasana Apex + 2 × Simhasana Sabha Visitor Chairs
-Footprint: 220 × 95 cm
+Code: POPULAR SETUP 06
+Title: Complete CEO Cabin
+Subtitle: Flagship 7-foot desk with executive and guest seating
+Composition: Sthapatya 7 ft Teak Desk + Full Accessory Kit + Executive Chair + 2 Guest Chairs
+Footprint: 7.2 × 3 ft (220 × 95 cm)
 PriceInr: 492000
 
 [MACRO_DETAIL:1]
 Code: 01
-Title: Vriksha Branching Leg Joint
-Material: Seasoned Nagpur CP Teak
-Description:  Twin-tenon architectural leg junction dispersing lateral load into a poised Y-cantilever without knee-knocking crossbars.
+Title: Solid Teak Legs
+Material: Seasoned Indian Teak
+Description: Sculpted solid teak legs give rock-solid stability with plenty of open legroom underneath.
 
 [MACRO_DETAIL:2]
 Code: 02
-Title: Jamnagar M6 Brass Module Coupler
-Material: C36000 Brass & Jindal SS316L
-Description: Concealed CNC-knurled brass tie-rods paired with stainless dowels and N52 magnets lock Chatush tiles to ±0.15 mm flushness.
+Title: Solid Brass Connectors
+Material: Turned Solid Brass
+Description: Hidden brass connectors lock modular tiles tightly together so you can rearrange them cleanly for years.
 
 [MACRO_DETAIL:3]
 Code: 03
-Title: Darpan Angled Tablet Cut
-Material: 21-Ply IS:710 Gurjan BWP Core
-Description: 14° ergonomic slot milled straight into the calibrated marine hardwood core, revealing crisp void-free laminations.
+Title: Built-In Tablet Slot
+Material: Layered Hardwood Core
+Description: A gently angled slot holds your tablet or phone upright while hiding charging cables underneath.
 
 [MACRO_DETAIL:4]
 Code: 04
-Title: Vidyut Rotary 230V + 100W GaN Puck
-Material: Moradabad Brass & 6061-T6 Aluminum
-Description: Quarter-turn solid brass lid conceals a BIS IS:1293 Indian 3-pin socket and dual 100W USB-C PD 3.1 laptop ports.
+Title: Twist-Open Brass Power Hub
+Material: Brushed Brass
+Description: Twist open the flush brass lid for an Indian 3-pin plug and two fast USB-C laptop chargers — close it when not in use.
 
 [MACRO_DETAIL:5]
 Code: 05
-Title: Urja Hidden Makrana Marble Qi2 Dot
-Material: Kishangarh Honed Makrana Marble
-Description: Under-milled to a 3.0 mm stone membrane housing a 15W magnetic Qi2 coil, marked only by a 1.5 mm inlaid brass datum pin.
+Title: Invisible Marble Charger
+Material: Honed Makrana Marble
+Description: Place your phone on the subtle brass dot in the marble surface for effortless 15W wireless charging.
 
 [MACRO_DETAIL:6]
 Code: 06
-Title: Stambha Pivot Headphone Stanchion
-Material: Turned Solid Moradabad Brass
-Description: Weighted rear-channel stanchion pivots upright when needed and folds flush below deck during client briefings.
+Title: Fold-Away Headphone Holder
+Material: Solid Brass
+Description: Pivots up when you need to rest your headphones, and tucks away neatly during meetings.
 
 [MACRO_DETAIL:7]
 Code: 07
-Title: Flush Retractable Briefcase Pin
-Material: Hand-Brushed Solid Brass
-Description:  slides smoothly from the 45° chamfered flank to suspend a full-grain leather briefcase cleanly off stone floors.
+Title: Slide-Out Bag & Briefcase Hook
+Material: Brushed Brass
+Description: Pulls out from the side of the desk to keep your laptop bag or briefcase off the floor.
 
 [MACRO_DETAIL:8]
 Code: 08
-Title: Lekhani 3-Flute Fountain-Pen Groove
-Material: Beeswax-Rubbed Hardwood
-Description: Three parabolic pen flutes cradle Montblanc-scale barrels so precious nibs never roll across the work surface.
+Title: Carved Pen Tray
+Material: Natural Beeswax Hardwood
+Description: Three smooth grooves keep your favorite pens neatly in place so they never roll away.
 
 [MACRO_DETAIL:9]
 Code: 09
-Title: Kerala Black Coir Cable Trough
-Material: Dyed Natural Kerala Coir Bristle
-Description: Dense natural coir dust seal spans the full rear cable trough—pass display cables anywhere along the span without plastic grommets.
+Title: Hidden Rear Cable Brush
+Material: Natural Coir Brush Seal
+Description: Drop monitor and charger wires anywhere along the back edge — the soft brush hides cables and keeps dust out.
 
 [MACRO_DETAIL:10]
 Code: 10
-Title: Simhasana Malabar Cane Backrest
-Material: Seasoned Kerala/Assam Rattan Cane
-Description: Double-tensioned octagonal cane weave inside steam-bent CP Teak delivers continuous dorsal airflow in tropical summers.
+Title: Breathable Natural Cane Back
+Material: Hand-Woven Natural Cane
+Description: Natural woven cane lets air flow through the backrest so you stay cool all day without sweaty foam.
 
 [MACRO_DETAIL:11]
 Code: 11
-Title: Marble-Safe Soft PU Whisper Casters
-Material: Dual-Durometer Polyurethane
-Description: Non-marking quiet-glide treads engineered specifically for honed Makrana marble, Kota stone, and oiled hardwood floors.
-
-# Group 4 — Catalog Pricing, Modules, Accessories, Chairs & Materials
+Title: Marble-Safe Quiet Wheels
+Material: Soft Polyurethane Wheels
+Description: Quiet, smooth-rolling wheels designed specially to protect marble, stone, and wooden floors without marks.
 
 [CHATUSH_SET:solo]
-Name: Solo Study (6-Tile Grid)
+Name: Compact Desk (6 Tiles)
 Tiles: 6
-Dimensions: 105 × 70 × 75 cm
+Dimensions: 3.5 × 2.3 ft (105 × 70 cm)
 PriceInr: 118000
 CrateWeightKg: 44
-Description: 3 × 2 modular grid ideal for focused founder studies and compact city cabins.
+Description: Ideal for compact home offices and focused solo workspaces.
 
 [CHATUSH_SET:ceo]
-Name: CEO Standard (8-Tile Grid)
+Name: Standard Executive (8 Tiles)
 Tiles: 8
-Dimensions: 140 × 70 × 75 cm
+Dimensions: 4.5 × 2.3 ft (140 × 70 cm)
 PriceInr: 148000
 CrateWeightKg: 56
-Description: 4 × 2 balanced executive surface accommodating dual displays, blotter zone, and integrated power.
+Description: Our most popular size — comfortably fits two screens, a desk mat, and built-in power.
 
 [CHATUSH_SET:counsel]
-Name: Counsel Linear (12-Tile Grid)
+Name: Wide Executive (12 Tiles)
 Tiles: 12
-Dimensions: 210 × 70 × 75 cm
+Dimensions: 7 × 2.3 ft (210 × 70 cm)
 PriceInr: 208000
 CrateWeightKg: 78
-Description: 6 × 2 commanding partner span with dedicated briefing turret and multi-instrument zones.
+Description: A spacious 7-foot desk with room for multiple screens, documents, and client meetings.
 
 [CHATUSH_SET:l-command]
-Name: Command L-Wing (12-Tile Corner)
+Name: L-Shaped Corner (12 Tiles)
 Tiles: 12
-Dimensions: 140 × 140 × 75 cm
+Dimensions: 4.5 × 4.5 ft Corner (140 × 140 cm)
 PriceInr: 226000
 CrateWeightKg: 84
-Description: Orthogonal L-wing cockpit separating deep display work from tactile writing and counsel reviews.
+Description: Wrap-around L-shaped layout separating your screen area from your writing space.
 
 [MODULE:sama]
-Name: Sama — Base Surface Tile
-Subtitle: Unbroken grain-matched field tile
-Dimensions: 350 × 350 × 42 mm
+Name: Plain Surface Tile
+Subtitle: Clean solid wood or matte finish
+Dimensions: 35 × 35 cm
 PriceDeltaInr: 0
 StandalonePriceInr: 14500
-MaterialNote: CP Teak, Sheesham, AFX Nano-Matte, or Kanpur Leather Inlay
-Description: Precision-calibrated base module with 4-side brass coupler bores and micro-beveled perimeter.
+MaterialNote: Teak, Sheesham, Rosewood, Matte Finish, or Leather
+Description: Smooth, seamless work surface tile that locks cleanly with neighboring tiles.
 
 [MODULE:sutram]
-Name: Sutram — Dual Cable Drop Tile
-Subtitle: Twin Moradabad brass pass-through collars
-Dimensions: 350 × 350 × 42 mm
+Name: Cable Pass-Through Tile
+Subtitle: Dual brass wire openings
+Dimensions: 35 × 35 cm
 PriceDeltaInr: 4500
 StandalonePriceInr: 19000
-MaterialNote: CNC-turned brushed Moradabad brass collars
-Description: Twin chamfered cable apertures lined with solid brass collars feeding directly into the under-chassis hammock.
+MaterialNote: Brushed Brass Rings
+Description: Two neat brass-lined openings drop monitor and laptop cables cleanly under the desk.
 
 [MODULE:lekhani]
-Name: Lekhani — Fountain-Pen & Stylus Tile
-Subtitle: Triple parabolic pen flutes
-Dimensions: 350 × 350 × 42 mm
+Name: Pen & Stylus Tray Tile
+Subtitle: Three carved pen grooves
+Dimensions: 35 × 35 cm
 PriceDeltaInr: 3800
 StandalonePriceInr: 18300
-MaterialNote: Exposes 21-ply Gurjan BWP core striations
-Description: Three precision-milled parabolic flutes keep fountain pens, Apple Pencil, and brass scales indexed at hand.
+MaterialNote: Carved Solid Hardwood
+Description: Keeps your fountain pens, stylus, and small tools neatly arranged right beside your hand.
 
 [MODULE:darpan]
-Name: Darpan — Angled Tablet & Phone Dock Tile
-Subtitle: 260 mm upright device slot with cable drops
-Dimensions: 350 × 350 × 42 mm
+Name: Tablet & Phone Stand Tile
+Subtitle: Angled dock with hidden cable slot
+Dimensions: 35 × 35 cm
 PriceDeltaInr: 5200
 StandalonePriceInr: 19700
-MaterialNote: IS:710 Gurjan core + concealed bottom pass-throughs
-Description: Holds a 13-inch tablet and smartphone at an ergonomic 14° viewing angle with three hidden charging drops.
+MaterialNote: Angled Hardwood Dock
+Description: Holds your tablet and phone upright at an easy viewing angle while charging neatly.
 
 [MODULE:chakra]
-Name: Chakra — 360° Rotating Briefing Turret
-Subtitle: Stainless ball-bearing tablet turntable
-Dimensions: 350 × 350 × 42 mm
+Name: Swivel Sharing Stand Tile
+Subtitle: 360° rotating tablet dock
+Dimensions: 35 × 35 cm
 PriceDeltaInr: 8900
 StandalonePriceInr: 23400
-MaterialNote: Mumbai SS316L bearing race with detented stops
-Description: Flush circular dock spins smoothly 360° so you can pivot financial models or drawings to a visitor across the desk.
+MaterialNote: Smooth Steel Ball-Bearing Swivel
+Description: Spins smoothly 360° so you can turn a tablet or document toward someone sitting across from you.
 
 [MODULE:urja]
-Name: Urja — Sub-Surface Qi2 Stone/Timber Charger
-Subtitle: Invisible 15W magnetic wireless charging membrane
-Dimensions: 350 × 350 × 42 mm
+Name: Wireless Charger Tile
+Subtitle: Hidden 15W magnetic phone charger
+Dimensions: 35 × 35 cm
 PriceDeltaInr: 12500
 StandalonePriceInr: 27000
-MaterialNote: Honed Makrana White Marble, Udaipur Green Marble, or CP Teak
-Description: Under-milled to a 3.0 mm stone or timber membrane concealing a 15W Qi2 magnetic charger below a 1.5 mm brass datum dot.
+MaterialNote: White Marble, Green Marble, or Natural Teak
+Description: Built-in wireless charging hidden seamlessly inside real marble or wood — just set your phone on the brass dot.
 
 [MODULE:vidyut]
-Name: Vidyut — Rotary 230V + 100W GaN Power Puck
-Subtitle: BIS IS:1293 Indian 3-pin + Dual 100W USB-C PD 3.1
-Dimensions: 350 × 350 × 42 mm
+Name: Power & Fast USB-C Hub Tile
+Subtitle: Indian 3-pin plug + two 100W USB-C ports
+Dimensions: 35 × 35 cm
 PriceDeltaInr: 16800
 StandalonePriceInr: 31300
-MaterialNote: Bangalore 6061-T6 anodized housing & Moradabad brass lid
-Description: Flush rotary brass lid twists open to reveal a surge-protected 230V/50Hz Indian 3-pin outlet and dual 100W GaN laptop ports.
+MaterialNote: Twist-Open Brushed Brass Lid
+Description: Twist open the flush brass lid for an Indian wall socket and two fast laptop USB-C charging ports.
 
 [MODULE:vakra]
-Name: Vakra — Radiused Perimeter Corner Tile
-Subtitle: Swept quarter-round circulation corner
-Dimensions: 350 × 350 × 42 mm
+Name: Rounded Corner Tile
+Subtitle: Soft curved outer edge
+Dimensions: 35 × 35 cm
 PriceDeltaInr: 3200
 StandalonePriceInr: 17700
-MaterialNote: Continuous radial chamfer exposing Gurjan plies
-Description: Softens outer desk corners along high-traffic cabin doorways while preserving full structural interlocking.
+MaterialNote: Smooth Curved Hardwood Edge
+Description: Replaces a sharp outer corner with a gentle curve for easier movement around your desk.
 
 [ACCESSORY:aasana]
-Name: Aasana Magnetic Saddle-Leather Blotter
-Subtitle: 650 × 420 mm & 900 × 450 mm writing field
-Dimensions: 900 × 450 × 5 mm
+Name: Leather Desk Mat
+Subtitle: Soft full-grain Kanpur saddle leather pad
+Dimensions: 90 × 45 cm
 PriceInr: 18500
 CrateWeightKg: 3.2
-Description: 3.5 mm vegetable-tanned Kanpur full-grain saddle leather bonded to a 1.5 mm Tata GI steel core with micro-suede base.
+Description: Smooth vegetable-tanned leather writing mat with a weighted non-slip backing that protects your desk surface.
 
 [ACCESSORY:setu]
-Name: Setu Cockpit Monitor Riser & CRI 97+ Task Bar
-Subtitle: 120 cm solid timber shelf with warm-to-daylight LED spine
-Dimensions: 1200 × 240 × 115 mm
+Name: Monitor Stand with Built-In Light
+Subtitle: Solid wood riser + dimmable desk lamp
+Dimensions: 120 × 24 × 11.5 cm
 PriceInr: 26500
 CrateWeightKg: 6.8
-Description: Elevates displays on solid Moradabad brass pedestals while casting glare-free 2700K–4500K dimmable illumination over your blotter.
+Description: Raises your screen to a comfortable eye level while casting soft warm-to-daylight illumination across your desk.
 
 [ACCESSORY:bahu]
-Name: Bahu Articulated Gas-Spring Monitor Arm
-Subtitle: Coimbatore die-cast aluminum & brass tension collars
-Dimensions: VESA 75/100 · 2–14 kg
+Name: Adjustable Monitor Arm
+Subtitle: Smooth lift arm with hidden cable channel
+Dimensions: Fits 24"–40" screens (up to 14 kg)
 PriceInr: 22000
 CrateWeightKg: 4.5
-Description: Internal-cable-routed Deccan Charcoal arm with knurled brass joints supporting 27-inch to 40-inch ultrawide displays.
+Description: Frees up desk space and lets you position your monitor effortlessly with wires hidden inside the arm.
 
 [ACCESSORY:gupti]
-Name: Gupti Under-Chassis Slim Lockable Drawer
-Subtitle: 48 mm low-profile steel & Kala-cotton valet drawer
-Dimensions: 520 × 320 × 48 mm
+Name: Under-Desk Lockable Drawer
+Subtitle: Slim soft-close personal storage drawer
+Dimensions: 52 × 32 × 4.8 cm
 PriceInr: 19500
 CrateWeightKg: 5.4
-Description: Mounts cleanly beneath Sthapatya or Chatush rails on Godrej/Ebco Pro-Motion soft-close slides with Kutch Kala-cotton liner and brass lock.
+Description: Tucks discreetly under your desk with soft-close slides, cotton-lined interior, and a solid brass lock for documents and keys.
 
 [ACCESSORY:jhula]
-Name: Jhula Leather & Kala-Cotton Cable Hammock
-Subtitle: Under-desk hand-loomed power & brick cradle
-Dimensions: 780 × 220 mm
+Name: Under-Desk Cable Hammock
+Subtitle: Hand-loomed cotton & leather wire tray
+Dimensions: 78 × 22 cm
 PriceInr: 11500
 CrateWeightKg: 1.8
-Description: Hand-loomed Kutch Kala cotton and Kanpur leather straps on solid brass snap studs cradling a 6-way BIS surge strip out of sight.
+Description: Holds your power strip and laptop adapters neatly out of sight beneath the desk.
 
 [ACCESSORY:kosh]
-Name: Kosh Solid Brass & Sheesham EDC Valet Block
-Subtitle: Weighted monolith for pens, watch & visiting cards
-Dimensions: 240 × 110 × 38 mm
+Name: Brass & Wood Desk Organizer
+Subtitle: Weighted tray for pens, watch & cards
+Dimensions: 24 × 11 × 3.8 cm
 PriceInr: 9500
 CrateWeightKg: 2.1
-Description: Machined Moradabad brass and Jodhpur Sheesham desktop block organizing daily instruments without visual noise.
+Description: Solid brass and Sheesham desk valet that keeps your watch, pens, and visiting cards tidy.
 
 [ACCESSORY:stambha]
-Name: Stambha Headphone Stanchion & Briefcase Hook
-Subtitle: Turned solid brass desktop & under-bevel pair
-Dimensions: 265 mm stanchion + 95 mm hook
+Name: Brass Headphone Stand & Bag Hook
+Subtitle: Matching desk stand + under-desk bag hook
+Dimensions: 26.5 cm stand + 9.5 cm hook
 PriceInr: 12800
 CrateWeightKg: 1.6
-Description: Keeps reference headphones poised above deck and leather briefcases suspended cleanly beneath the chamfer.
+Description: Keeps your headphones upright on the desk and hangs your briefcase neatly off the floor.
 
 [ACCESSORY:kosha-cpu]
-Name: Kosha-CPU Suspended Workstation Tower Sling
-Subtitle: Kanpur saddle-leather & Tata steel under-frame cradle
-Dimensions: Adjustable 180–260 mm width · 35 kg
+Name: Under-Desk PC Tower Holder
+Subtitle: Heavy-duty leather & steel computer sling
+Dimensions: Fits standard PC towers (up to 35 kg)
 PriceInr: 21000
 CrateWeightKg: 6.2
-Description: Suspends heavy engineering or quant towers beneath the desk frame so sit-stand travel never strains display cables.
+Description: Lifts your desktop computer off the floor so it moves smoothly with sit-stand desks and stays dust-free.
 
 [STHAPATYA_SPEC]
-StoryEyebrow: 02 — STHAPATYA MONOLITH ARCHITECTURE
-StoryTitle: Continuous timber proportioned to your cabin down to the single centimeter.
-StoryBody: Standard 120 cm and 180 cm catalogue desks either crowd an alcove or underwhelm a corner suite. Sthapatya lets you dial exact Width (110–220 cm) and Depth (60–95 cm) while our 5-axis CNC recalculates leg stance, coir-brush cable trough geometry, and world-space grain continuity.
+StoryEyebrow: CUSTOM-SIZE EXECUTIVE DESK
+StoryTitle: Sized to fit your room — down to the centimeter.
+StoryBody: Pick the exact width and depth your office needs. Every Sthapatya desk comes with a seamless solid-wood or matte top, a hidden rear cable channel, a built-in brass power hub, and your choice of fixed or electric sit-stand legs.
 BasePriceInr: 145000
 PerCmWidthInr: 650
 PerCmDepthInr: 750
 LegTeakDeltaInr: 0
 LegSteelDeltaInr: 8000
 LegSitStandDeltaInr: 46000
-KinematicsNote: Includes full-span Kerala black coir cable trough, pivot Moradabad brass headphone stanchion, and flush retractable briefcase pin as standard.
+KinematicsNote: Includes hidden back cable channel, built-in power hub, fold-away headphone holder, and slide-out bag hook.
 
 [CHAIR:apex]
-Name: Simhasana Apex — High-Back CEO Command Chair
-Subtitle: Molded Rosewood/Teak dorsal shell & Kanpur full-grain saddle leather
-Dimensions: 68 × 68 × 118–128 cm · Seat 44–54 cm
+Name: Simhasana Apex — High-Back Leather Chair
+Subtitle: Curved wood back, soft leather & deep 155° recline
+Dimensions: Seat height 44–54 cm · Supports up to 150 kg
 PriceInr: 112000
 CrateWeightKg: 31
 HSN: 940130
-RatingNote: 150 kg Class-4 cylinder · 90°–132° 4-position knee-tilt
-Description: Flagship high-back command chair pairing an 11-ply molded Malabar Rosewood or Nagpur CP Teak outer shell with multi-density Sheela Foam HR cushions in Kanpur vegetable-tanned leather and a brass-dial lumbar arch.
-Highlights: 11-ply molded hardwood dorsal shell | Kanpur full-grain leather or Kutch worsted wool | 90°–132° weight-sensing synchronized knee-tilt | Marble-safe soft PU whisper casters
+RatingNote: Deep 155° multi-angle lock recline · Floor-safe quiet wheels
+Description: Our flagship high-back executive chair crafted with a molded Indian hardwood outer shell, plush full-grain leather cushioning, adjustable lumbar support, and smooth reclining lock.
+Highlights: Molded Rosewood or Teak outer shell | Soft full-grain leather or breathable wool upholstery | Deep 90°–155° recline with lockable positions | Soft quiet wheels safe for marble & wood floors
 
 [CHAIR:vayu]
-Name: Simhasana Vayu — Tropical Woven-Cane & Teak Task Chair
-Subtitle: Double-tensioned Malabar rattan cane backrest for Indian summers
-Dimensions: 65 × 64 × 98–108 cm · Seat 44–54 cm
+Name: Simhasana Vayu — Woven Cane Chair
+Subtitle: Natural breathable cane backrest for Indian summers
+Dimensions: Seat height 44–54 cm · Breathable cane back
 PriceInr: 86000
 CrateWeightKg: 24
 HSN: 940130
-RatingNote: Continuous airflow backrest · 90°–126° synchro-tilt
-Description: Engineered specifically for twelve-hour Indian summers: seasoned Kerala/Assam natural rattan cane double-tensioned inside a steam-bent Nagpur CP Teak frame with contoured saddle-leather or wool seat.
-Highlights: Breathable octagonal Malabar rattan cane weave | Steam-bent seasoned Nagpur CP Teak frame | 3D solid-teak-capped CNC aluminum armrests | Zero heat buildup across marathon sessions
+RatingNote: Cool natural airflow backrest · Smooth tilt lock
+Description: Designed specially for warm Indian offices: hand-woven natural rattan cane framed in curved solid teak keeps your back cool all day, paired with a comfortable cushioned seat.
+Highlights: Natural breathable woven cane backrest | Solid steam-bent Indian Teak frame | Soft adjustable armrests with wood caps | Stays cool during long 12-hour workdays
 
 [CHAIR:sabha]
-Name: Simhasana Sabha — Sculpted Visitor & Counsel Armchair
-Subtitle: Low-back solid CP Teak & Kanpur leather architectural counsel chair
-Dimensions: 62 × 60 × 82 cm · Seat 46 cm
+Name: Simhasana Sabha — Visitor & Meeting Chair
+Subtitle: Refined solid teak armchair for guests & meeting rooms
+Dimensions: Height 82 cm · Seat height 46 cm
 PriceInr: 68000
 CrateWeightKg: 18
 HSN: 940130
-RatingNote: Choice of 4-leg solid CP Teak or Deccan Steel cantilever sled
-Description: Dignified counsel seating scaled to sit opposite Chatush or Sthapatya for board briefings, partner reviews, and investor conversations.
-Highlights: Hand-sculpted solid CP Teak arms & mortise joinery | Kanpur saddle-leather or Kutch wool upholstery | Architectural 4-leg timber or Deccan Charcoal sled base | Felt/PU glides safe for marble & rugs
+RatingNote: Choice of solid teak legs or sleek black steel frame
+Description: A dignified, comfortable armchair sized to sit opposite your executive desk for client meetings, partner discussions, and boardrooms.
+Highlights: Hand-finished solid Indian Teak arms | Soft leather or wool seat upholstery | Choose wooden 4-leg or modern steel sled base | Floor-safe glides for marble and rugs
 
 [MATERIAL:cp-teak]
-Name: Seasoned Nagpur CP Teak
-Origin: Central Provinces / Vidarbha
+Name: Natural Nagpur Teak
+Origin: Central India
 PriceDeltaInr: 0
-Spec: Kiln-seasoned to 8–10% EMC; golden-amber interlocking grain finished in zero-VOC Coorg beeswax oil.
+Spec: Warm golden-brown Indian teak finished in smooth natural beeswax oil.
 
 [MATERIAL:sheesham]
-Name: Jodhpur Kiln-Dried Sheesham
-Origin: Marwar, Rajasthan
+Name: Dark Jodhpur Sheesham
+Origin: Rajasthan
 PriceDeltaInr: 6000
-Spec: Dense Indian rosewood heartwood with deep espresso mineral streaking and high dent resistance.
+Spec: Rich dark brown hardwood with natural grain streaks and high durability.
 
 [MATERIAL:malabar-rosewood]
-Name: Malabar Rosewood Crown
-Origin: South India / Gurjan BWP Core
+Name: Rich Malabar Rosewood
+Origin: South India
 PriceDeltaInr: 18000
-Spec: Book-matched 1.5 mm Malabar rosewood crown bonded with E0 resin over 21-ply IS:710 Gurjan marine ply.
+Spec: Deep chocolate-reddish luxury hardwood crown over a warp-free marine wood core.
 
 [MATERIAL:afx-obsidian]
-Name: Greenlam AFX Obsidian Basalt
-Origin: Behror, Rajasthan
+Name: Matte Black
+Origin: Rajasthan
 PriceDeltaInr: 4000
-Spec: Electron-beam super-matte surface (<2 GU reflectivity), anti-fingerprint oleophobic & thermal micro-scratch healing.
+Spec: Soft-touch ultra-matte black finish that resists fingerprints and glare.
 
 [MATERIAL:afx-chalk]
-Name: Greenlam AFX Ranakpur Chalk
-Origin: Behror, Rajasthan
+Name: Soft Ivory Matte
+Origin: Rajasthan
 PriceDeltaInr: 4000
-Spec: Warm architectural chalk electron-beam nano-matte (<2 GU gloss) over 21-ply Gurjan chamfered core.
+Spec: Calm warm off-white matte surface that resists smudges and brightens smaller rooms.
 
 [MATERIAL:kanpur-tan]
-Name: Kanpur Saddle Leather — Classic Tan
-Origin: Kanpur Saddlery Guild
+Name: Classic Tan Leather
+Origin: Kanpur, India
 PriceDeltaInr: 9500
-Spec: 3.5 mm vegetable-tanned full-grain buffalo/bull hide developing a rich amber executive patina.
+Spec: Soft full-grain vegetable-tanned leather that develops a rich warm sheen over time.
 
 [MATERIAL:kanpur-espresso]
-Name: Kanpur Saddle Leather — Deep Espresso
-Origin: Kanpur Saddlery Guild
+Name: Dark Espresso Leather
+Origin: Kanpur, India
 PriceDeltaInr: 9500
-Spec: Drum-dyed dark roast vegetable-tanned hide with hand-burnished edges and perimeter saddle stitch.
+Spec: Deep dark-brown full-grain saddle leather with fine hand-finished edges.
 
 [MATERIAL:kanpur-obsidian]
-Name: Kanpur Saddle Leather — Sumi Obsidian
-Origin: Kanpur Saddlery Guild
+Name: Matte Black Leather
+Origin: Kanpur, India
 PriceDeltaInr: 9500
-Spec: Matte obsidian full-grain hide finished with natural waxes for high-contrast architectural cabins.
+Spec: Smooth jet-black full-grain leather with natural wax finish.
 
 [MATERIAL:malabar-cane]
-Name: Seasoned Malabar Rattan Cane
+Name: Natural Woven Cane
 Origin: Kerala & Assam
 PriceDeltaInr: 0
-Spec: Double-tensioned octagonal natural cane weave engineered for tropical ventilation and lumbar compliance.
+Spec: Breathable hand-woven natural rattan cane that keeps you cool all day.
 
 [MATERIAL:kutch-wool]
-Name: Kutch & Bhadohi Worsted Wool
-Origin: Gujarat & Uttar Pradesh
+Name: Charcoal Woven Wool
+Origin: Kutch & Bhadohi
 PriceDeltaInr: 4500
-Spec: 100,000-Martindale breathable architectural wool hopsack in Charcoal Salt.
+Spec: Soft, breathable charcoal architectural wool fabric built for daily comfort.
 
 [MATERIAL:makrana-marble]
-Name: Honed Makrana White Marble
-Origin: Makrana / Kishangarh, Rajasthan
+Name: White Makrana Marble
+Origin: Rajasthan
 PriceDeltaInr: 12500
-Spec: 98% pure calcitic marble CNC-waterjet milled to 18 mm (3.0 mm over Qi2 coil) in a folded Tata steel pan.
+Spec: Smooth honed white Rajasthan marble inlay, ideal for built-in wireless phone charging.
 
 [MATERIAL:udaipur-marble]
-Name: Honed Udaipur Green Serpentinite
-Origin: Rishabhdeo / Udaipur, Rajasthan
+Name: Forest Green Marble
+Origin: Udaipur, Rajasthan
 PriceDeltaInr: 12500
-Spec: Deep forest Rajasthan green marble honed to a cool satin sheen for flush Qi2 and valet inlays.
-
-# Group 5 — Bespoke Commissions, Jaipur Karkhana Story, Concierge, Privacy & FAQs
+Spec: Deep forest-green honed Rajasthan marble with a cool satin feel.
 
 [BESPOKE]
-Eyebrow: 02 — BESPOKE DESK & LEADERSHIP FLEET COMMISSIONS
-Title: Custom alcove proportions, L/U-command wings, and 3–50 workstation leadership floors.
-Subtitle: We build exclusively desks, desktop instruments, and executive chairs—never generic residential cabinetry—so every custom commission benefits from dedicated 5-axis desk joinery, integrated BIS 230V/GaN power harnesses, and BIFMA-grade seating.
-Step1Title: 01 · Cabin Dimensions & Workflow Audit
-Step1Body: Share your room width, window orientation, display count, CPU/dock footprint, and floor stone type via our 4-step Commission Wizard.
-Step2Title: 02 · 3D CAD Proof & Itemised 18% GST Quote
-Step2Body: Within 48 hours our Sitapura engineers return a millimeter-dimensioned 3D proof, timber/leather swatch box dispatch, and HSN-itemised B2B proforma.
-Step3Title: 03 · Karkhana 5-Axis CNC & Hand-Finishing
-Step3Body: Your slab and tiles are milled from matched kiln-dried flitches, fitted with Jamnagar brass couplers, and hand-rubbed with Coorg beeswax.
-Step4Title: 04 · White-Glove Cabin Assembly
-Step4Body: Two Karkhana technicians assemble, level, route power, and calibrate chair tilt inside your office across 8 Indian metros.
-FleetNote: Corporate Fleet Tiers: 5% schedule privilege on 3–9 suites · 10% on 10–24 suites · 15% + custom crest embossing on 25–50 suites.
+Eyebrow: CUSTOM DESKS & TEAM OFFICES
+Title: Need a special size, corner layout, or desks for your leadership team?
+Subtitle: Tell us about your room and how you work. Within 48 hours, our Jaipur design team will send you a custom 3D layout, wood samples, and a clear GST quote.
+Step1Title: 01 · Tell Us About Your Room
+Step1Body: Share your room size, how many screens you use, and your preferred wood or color in 2 minutes.
+Step2Title: 02 · Get a Free 3D Preview & Quote
+Step2Body: Within 48 hours we send a custom 3D view, mail real wood & leather swatches, and share an itemised GST quote.
+Step3Title: 03 · Handcrafted in Jaipur
+Step3Body: Your desk is precision-built from seasoned Indian timber, solid brass hardware, and natural oil finishes.
+Step4Title: 04 · Delivered & Set Up for You
+Step4Body: Our team delivers, assembles, levels, and sets up your cables inside your office across 8 Indian cities.
+FleetNote: Team & Office Volume Pricing: 5% off for 3–9 desks · 10% off for 10–24 desks · 15% off + custom company logo embossing for 25+ desks.
 
 [ABOUT]
-Eyebrow: 03 — THE JAIPUR KARKHANA
-Title: A single-discipline Indian house devoted to the executive work surface.
-LeadParagraph: Desk for CEOs was founded in Jaipur on a simple observation: Indian founders, partners, and technologists spend twelve hours a day at imported particle-board desks wired with dangling multi-plug adapters and chairs wrapped in heat-trapping synthetic mesh.
-TimberTitle: Kiln-Seasoned Indian Hardwoods & IS:710 Marine Cores
-TimberBody: Every board of Nagpur Central Provinces Teak and Jodhpur Sheesham is seasoned to 8–10% equilibrium moisture content so monsoon humidity in Mumbai and dry May heat in Delhi NCR leave miters dead-flat. Structural cores use 21-ply IS:710 Andaman/Assam Gurjan BWP hardwood.
-BrassTitle: Jamnagar C36000 Brass, Moradabad Finishing & Bangalore GaN
-BrassBody: Where European systems rely on plastic grommets and cam locks, we machine solid C36000 brass M6 couplers in Jamnagar, hand-brush rotary power lids in Moradabad, and integrate BIS IS:1293 230V sockets with dual 100W GaN USB-C PD modules.
-SaddleryTitle: Kanpur Vegetable-Tanned Saddlery & Kutch Kala Cotton
-SaddleryBody: Our blotters, chair hides, and under-desk cable hammocks are cut from 3.5 mm Kanpur vegetable-tanned full-grain hides paired with hand-loomed Kutch Kala cotton—materials that age with dignity rather than peeling after three summers.
-KarkhanaPromise: Zero veneer-over-particleboard. Zero third-party flat-pack couriers. Every commission carries an individual brass chassis serial plate from Sitapura, Jaipur.
+Eyebrow: OUR WORKSHOP IN JAIPUR
+Title: Dedicated 100% to executive desks and chairs — nothing else.
+LeadParagraph: We started Desk for CEOs in Jaipur after noticing a simple problem: Indian founders and leaders spend 10–12 hours a day at flimsy imported desks with messy wires and hot plastic chairs.
+TimberTitle: Real Seasoned Indian Wood
+TimberBody: We use kiln-dried Nagpur Teak, Jodhpur Sheesham, and Malabar Rosewood seasoned specifically for Indian monsoons and summers — so your desk stays flat and solid for decades.
+BrassTitle: Solid Brass & Built-In Indian Power
+BrassBody: Instead of cheap plastic cable caps, we use solid brushed brass hardware and built-in Indian 3-pin sockets with fast USB-C laptop charging so power bricks stay off your desk.
+SaddleryTitle: Fine Indian Leather & Natural Fabrics
+SaddleryBody: Our desk mats, chair upholstery, and cable trays use genuine Kanpur full-grain leather, breathable natural cane, and Kutch cotton that age gracefully instead of peeling.
+KarkhanaPromise: Zero particleboard. Zero flat-pack hassle. Every desk is built in Jaipur and set up in your office by our own team.
 
 [CONTACT]
-Eyebrow: 05 — STUDIO, KARKHANA & EXECUTIVE CONCIERGE
-Title: Private swatch consultations in Jaipur & virtual 3D cabin walkthroughs nationwide.
-Subtitle: Visit our Tilak Nagar tasting room or schedule a live video walkthrough from our Sitapura 5-axis CNC & saddlery floor.
-AppointmentNote: Private appointments & architect material library dispatches Monday to Saturday, 09:30 – 18:30 IST.
+Eyebrow: VISIT OR TALK TO US
+Title: Visit our Jaipur studio or book a quick video consultation.
+Subtitle: See real wood and leather finishes in person in Jaipur, or schedule a 15-minute video call from anywhere in India.
+AppointmentNote: Studio visits & wood swatch dispatches available Monday to Saturday, 09:30 – 18:30 IST.
 FleetDeskEmail: fleet@deskforceos.in
 PressEmail: atelier@deskforceos.in
 
 [PRIVACY]
-Title: Zero-Cookie Architecture & India DPDP Act 2023 Privacy Notice
+Title: Simple Privacy Policy (No Ad Trackers)
 EffectiveDate: 28 December 2026
-Summary: Desk for CEOs operates without third-party advertising pixels, cross-site tracking cookies, or behavioural profiling brokers.
-ZeroCookieClause: Your 3D desk configurations, cart specifications, and 4-step bespoke cabin briefs are persisted locally in your own browser storage for 30 days. Account sign-in is requested only when you explicitly save a build to your profile, place an order, or access administrative controls.
-DpdpClause: In compliance with the Digital Personal Data Protection (DPDP) Act, 2023 (India), personal and corporate billing details submitted for B2B GST invoicing, white-glove delivery, and concierge callbacks are processed solely to fulfil your workspace commission and statutory tax filings.
-GrievanceOfficer: Data Protection & Grievance Officer · Desk for CEOs Atelier, Shanti Path, Tilak Nagar, Jaipur 302004 · concierge@deskforceos.in
+Summary: Desk for CEOs does not use third-party advertising trackers or sell your browsing data.
+ZeroCookieClause: Your custom 3D desk designs, cart items, and custom requests are saved privately in your own browser for 30 days. You only need to sign in when you save a build to your account or place an order.
+DpdpClause: Under India's Digital Personal Data Protection (DPDP) Act, 2023, your contact, delivery, and company GST details are used strictly to build, invoice, and deliver your order.
+GrievanceOfficer: Privacy Support · Desk for CEOs, Shanti Path, Tilak Nagar, Jaipur 302004 · concierge@deskforceos.in
 
 [FAQ:1]
-Q: Do you issue full B2B GST invoices for Input Tax Credit (ITC)?
-A: Yes. Every purchase and corporate commission receives a compliant GST Tax Invoice from Rajasthan bearing HSN 940330 (Executive Desks & Desktop Instruments, 18% GST) and HSN 940130 (Executive Chairs, 18% GST) with your company GSTIN.
+Q: Will I get a proper GST invoice for my company?
+A: Yes. Every order comes with a full 18% GST Tax Invoice with your company GSTIN so you can claim full Input Tax Credit (ITC).
 
 [FAQ:2]
-Q: Can individual Chatush tiles be swapped or expanded after installation?
-A: Yes. Because every 350 × 350 × 42 mm Chatush tile uses standardized Jamnagar brass M6 couplers and SS316L alignment dowels, you can add an extraVidyu power puck, Urja marble Qi2 tile, or expand from an 8-tile desk to a 12-tile L-wing anytime.
+Q: Can I change tiles or expand my desk later?
+A: Yes! On the Chatush Modular Desk you can swap any tile anytime (for example, adding a wireless charger or power hub). On the Vistara Expandable Desk you can bolt on side wings or an L-corner whenever your office grows.
 
 [FAQ:3]
-Q: Are the Vidyut power pucks certified for Indian 230V plugs and MacBook Pro fast charging?
-A: Every Vidyut rotary puck integrates BIS IS:1293 certified 230V/50Hz 6A/16A brass-terminal Indian 3-pin sockets alongside dual 100W USB-C PD 3.1 GaN ports capable of fast-charging workstations directly without bulky power bricks on deck.
+Q: Do the built-in power hubs work with standard Indian plugs and laptops?
+A: Yes. Every built-in power hub includes a certified Indian 3-pin socket plus two fast 100W USB-C ports that charge MacBooks and Windows laptops directly without a power brick.
 
 [FAQ:4]
-Q: Will Simhasana chair casters scratch honed Makrana marble or oiled hardwood floors?
-A: Never. All Simhasana swivel chairs ship as standard with dual-durometer soft polyurethane whisper casters engineered specifically for Indian marble, Kota stone, terrazzo, and hardwood floors without requiring plastic floor mats.
+Q: Are the chair wheels safe for marble and wooden floors?
+A: Yes. All our rolling chairs come standard with soft quiet wheels designed specifically to roll smoothly on marble, Kota stone, and hardwood floors without leaving scratches.
 
 [FAQ:5]
-Q: How does white-glove delivery and cabin installation work outside Jaipur?
-A: Commissions travel in custom Gurjan-framed flight crates to Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Ahmedabad, Chennai, and Jaipur, where trained technicians assemble, level, dress cables, and remove all packaging.
+Q: Do I have to assemble the desk myself?
+A: Not at all. In Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Ahmedabad, Chennai, and Jaipur, our trained team delivers your desk, assembles it in your cabin, tidies the cables, and takes away all packaging.
 
 [FAQ:6]
-Q: Do you build residential cabinetry, dining tables, or general home interiors?
-A: No. Desk for CEOs and The Jaipur Karkhana focus 100% exclusively on executive desks, desk-integrated instruments, and executive/counsel chairs.
-
-# Group 6 — Phase 2 Telescopic Vistara, Vertical Vyuh, Meru Exoskeleton & Perimeter Ecosystem
+Q: Do you make general home furniture or living-room interiors?
+A: No. We specialize 100% in executive desks, matching desk accessories, and ergonomic office chairs so every detail is perfected.
 
 [PILLAR:vistara]
-Index: 05
-Name: Vistara
-SanskritMeaning: Vistāra — Telescopic expansion & modular span
-Tagline: One telescopic rack. Infinite executive span.
-Summary: Start with a 120 × 75 cm solid-core desk today; bolt on asymmetric 30–60 cm side wings or a reversible 80 × 50 cm L-corner return tomorrow on the exact same laser-slotted Tata Structura telescopic steel frame with zero-seam Jamnagar brass cam-couplers.
+Index: 03
+Name: Vistara — Expandable Desk
+SanskritMeaning: Start compact today, expand with wings or an L-corner anytime
+Tagline: Start at 4 feet today. Expand up to 8 feet or L-shaped anytime.
+Summary: Designed to grow with your office. Begin with a clean 4-foot desk, then easily add left or right side wings — or a reversible L-shaped corner — on the exact same adjustable steel frame whenever you need more space.
 StartingPrice: 124000
 HSN: 940330
-LeadTime: 2–3 Weeks · Jaipur Batch #04 Open
-Highlights: 120–180 cm telescopic Tata steel frame + 30/40/50/60 cm asymmetric wings | Reversible Left/Right 80 × 50 cm L-Corner return with 5th brass-glide leg | 5-level brass detent pin height (70–90 cm) or 2 × 800N electric sit-stand | Prabha 2200K–5000K tilting quartz halo bar & Chashak tuck-under brass ring
+LeadTime: Ready to Dispatch in 2–3 Weeks
+Highlights: Starts at 4 ft (120 cm) and expands up to 8 ft (240 cm) with side wings | Add a Left or Right L-shaped corner anytime | Choose 5-step manual height legs or electric sit-stand | Optional warm-to-cool desk light bar & tuck-away swivel cup holder
 
 [PILLAR:vyuh]
-Index: 06
-Name: Vyuh
-SanskritMeaning: Vyūha — Structured vertical array & compact command
-Tagline: Vertical command without a larger floor footprint.
-Summary: Purpose-built 120 × 60 cm compact urban founder study multiplying capacity above and below deck via a removable laser-cut Deccan-steel & fluted CP Teak Jali pegboard superstructure, 15 kg monitor bridge, and 3-height under-desk UPS / workstation / footrest shelf.
+Index: 04
+Name: Vyuh — Compact Wall-Shelf Desk
+SanskritMeaning: Smart vertical storage for compact city offices
+Tagline: Twice the organization in a compact 4-foot space.
+Summary: Made for smaller rooms and city apartments where floor space is tight. Combines a 4 × 2 ft solid desk with a removable vertical pegboard & top shelf for monitors, books, and brass hooks, plus an adjustable lower shelf for your footrest or UPS/PC.
 StartingPrice: 108000
 HSN: 940330
-LeadTime: 2–3 Weeks · Compact Metro Crate
-Highlights: 120 × 60 cm compact city footprint with removable Jali pegboard bridge | Snap-on Moradabad brass display shelf, pen cup & headphone cradle | Optional acoustic speaker outrigger plinths + flush 15W Qi2 & 10Gbps USB-C hub | 3-position lower bay: angled teak footrest, online-UPS rack, or tower shelf
+LeadTime: Delivered in 2–3 Weeks
+Highlights: Compact 4 × 2 ft footprint fits effortlessly into smaller rooms | Removable vertical pegboard & top shelf holds monitors and books | Snap-on brass shelf, pen cup, headphone holder & cable hooks | Adjustable lower shelf works as a footrest, UPS rack, or storage shelf
 
 [CHAIR:meru]
-Name: Simhasana Meru — 8-Rib Spinal Exoskeleton Tropical Chair
-Subtitle: Articulated spring-steel & CP Teak Meru-Danda spine with zero-foam VayuWeave mesh
-Dimensions: 67 × 66 × 116–128 cm · Seat 44–54 cm (+50 mm depth slide)
+Name: Simhasana Meru — Breathable Spine-Support Chair
+Subtitle: Flexible 8-rib back support with cool airflow mesh & sliding seat
+Dimensions: Seat height 44–54 cm · Adjustable seat depth (+5 cm)
 PriceInr: 98000
 CrateWeightKg: 27
 HSN: 940130
-RatingNote: 8-rib dynamic lumbar exoskeleton · 50 mm seat-pan slide · 60 mm MakhanGlide casters
-Description: External 8-rib spring-steel and steam-bent Nagpur CP Teak spinal exoskeleton flexing across 3 lockable lumbar elevations behind a zero-foam Malabar cane-elastomer suspension engineered for 42°C Indian summers.
-Highlights: 8-rib Meru-Danda articulated external dorsal spine | Zero-foam VayuWeave cane-elastomer seat & backrest airflow | +50 mm sliding seat-pan depth & 2-axis cervical headrest | 60 mm MakhanGlide marble-safe soft PU casters
+RatingNote: Flexible spine support · Sliding seat depth · Marble-safe wheels
+Description: Our coolest, most supportive everyday ergonomic chair. Its flexible 8-rib wooden and steel back moves naturally with your spine, while the breathable woven seat prevents heat buildup all day.
+Highlights: Flexible 8-rib backrest adapts naturally to your posture | Breathable airflow seat & back — stays cool all summer | Sliding seat depth & adjustable headrest for a custom fit | Soft quiet wheels safe for marble & wooden floors
 
 [ACCESSORY:vistara-paksha]
-Name: Vistara-Paksha Modular Side Wing Panel (30–60 cm)
-Subtitle: Flush zero-seam Jamnagar brass cam-coupled expansion wing
-Dimensions: 300 / 400 / 500 / 600 × 750 × 32 mm
+Name: Side Extension Wing (30–60 cm)
+Subtitle: Seamless add-on wing for Vistara desks
+Dimensions: 30 / 40 / 50 / 60 × 75 cm
 PriceInr: 16500
 CrateWeightKg: 8.4
-Description: 32 mm 21-ply Gurjan BWP core wing panel locking flush (<0.1 mm tolerance) onto left or right Vistara telescopic rails via CNC C36000 brass cam-couplers.
+Description: Expands your Vistara desk on the left or right side with a smooth, flush joint using concealed brass locks.
 
 [ACCESSORY:vistara-kona]
-Name: Vistara-Kona Reversible L/R Corner Return Kit
-Subtitle: 80 × 50 cm return slab + 5th brass-foot leg + shear dowels
-Dimensions: 800 × 500 × 32 mm + 700–900 mm column
+Name: L-Corner Return Kit
+Subtitle: Reversible left or right L-shape add-on for Vistara desks
+Dimensions: 80 × 50 cm + matching support leg
 PriceInr: 28500
 CrateWeightKg: 14.5
-Description: Converts any straight Vistara desk into a left- or right-hand L-command station with zero uneven seam and a 5th cylindrical steel/brass support column.
+Description: Turns any straight Vistara desk into a spacious left- or right-hand L-shaped corner desk with a matching leg.
 
 [ACCESSORY:prabha]
-Name: Prabha Tilting CRI 97+ Architectural Halo Bar
-Subtitle: 0°–90° magnetic rear light spine (2200K–5000K) + wireless brass dimmer
-Dimensions: 880 × 28 × 18 mm · Frosted Quartz
+Name: Adjustable Desk Light Bar
+Subtitle: Warm-to-daylight lamp (2200K–5000K) with brass dimmer
+Dimensions: 88 cm wide · Magnetic mount
 PriceInr: 15800
 CrateWeightKg: 1.9
-Description: Bangalore CNC-anodized aluminum and frosted-quartz ambient/task halo bar tunable from 2200K candlelight to 5000K studio daylight via a knurled Moradabad brass rotary puck.
+Description: Glare-free rear desk light bar that tilts up to 90° and shifts from warm evening glow to crisp daylight with a brass dial.
 
 [ACCESSORY:chashak]
-Name: Chashak Tuck-Under Brass & Nilgiri Cork Vessel Ring
-Subtitle: 180° swivel insulated chai/coffee vessel ring + 72 mm 16A plug grommet
-Dimensions: 92 mm inner Nilgiri cork sleeve
+Name: Tuck-Away Cup & Chai Holder
+Subtitle: Swivel brass & cork cup ring + clean cable cap
+Dimensions: Fits mugs, tumblers & chai glasses (9.2 cm wide)
 PriceInr: 7800
 CrateWeightKg: 1.4
-Description: Turned solid Moradabad brass ring lined with Nilgiri natural cork that pivots 180° out from beneath the chamfer and tucks completely invisible when not in use.
+Description: Cork-lined solid brass cup holder that swings out when you have a drink and tucks completely out of sight beneath the desk.
 
 [ACCESSORY:vistar-tray]
-Name: Vistar-Tray 50–95 cm Telescopic Under-Desk Surge Cradle
-Subtitle: Expandable powder-coated Jindal steel power-brick shelf
-Dimensions: 500–950 × 145 × 85 mm
+Name: Expandable Under-Desk Power Tray
+Subtitle: Hidden steel shelf for power strips & adapters
+Dimensions: Expands from 50 to 95 cm wide
 PriceInr: 8900
 CrateWeightKg: 3.6
-Description: Telescopes dynamically alongside your desk span to cradle 6-way BIS 16A surge strips and dual workstation power bricks cleanly off the floor.
+Description: Stretches to match your desk width and keeps bulky power strips and laptop chargers neatly hidden off the floor.
 
 [ACCESSORY:bhadohi-mat]
-Name: Bhadohi Hand-Tufted Worsted Wool & Kerala Rubber Chair Mat
-Subtitle: 120 × 150 cm architectural low-pile caster field
-Dimensions: 1200 × 1500 × 6 mm
+Name: Hand-Tufted Wool Chair Floor Mat
+Subtitle: Quiet, non-slip wool mat for executive chairs
+Dimensions: 4 × 5 ft (120 × 150 cm)
 PriceInr: 16800
 CrateWeightKg: 5.2
-Description: Tight-weave Bhadohi low-pile architectural wool bonded to non-slip Kerala natural plantation rubber for silent caster roll and Makrana marble protection.
+Description: Smooth low-pile Bhadohi wool bonded to natural non-slip rubber — feels warm underfoot and lets chair wheels glide silently.
 
 [MATERIAL:afx-anthracite]
-Name: Greenlam AFX Deccan Anthracite
-Origin: Behror, Rajasthan
+Name: Charcoal Matte
+Origin: Rajasthan
 PriceDeltaInr: 4500
-Spec: Deep slate-anthracite (#252629) electron-beam cured super-matte (<2 GU reflectivity) with anti-fingerprint oleophobic thermal recovery.
+Spec: Deep charcoal grey super-matte finish that resists fingerprints, smudges, and light scratches.
 
 [BATCH_STATUS]
-ActiveBatchLabel: Jaipur Batch #04 · Ready to Dispatch in 10 Days
-NextBatchLabel: Sitapura Telescopic Frame Batch #05 · Reserve Slot
-ModalTitle: Reserve Karkhana Production Slot or Request Restock Alert
-ModalSubtitle: Lock an allocation in our active Sitapura 5-axis CNC & brass-finishing run or receive a priority concierge alert when your chosen timber flitch enters seasoning.
+ActiveBatchLabel: Current Jaipur Batch Open · Ships in 10 Days
+NextBatchLabel: Next Production Batch · Reserve Priority Slot
+ModalTitle: Reserve Your Build Slot or Ask for a Callback
+ModalSubtitle: Reserve a spot in our current Jaipur batch for faster delivery, or ask our team to notify you when your chosen wood finish is ready.

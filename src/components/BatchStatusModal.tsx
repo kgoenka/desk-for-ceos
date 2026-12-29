@@ -86,11 +86,11 @@ export const BatchStatusModal: React.FC<{
           setConfirmedCode(null);
           setOpen(true);
         }}
-        className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#FAF8F3] border border-[#9E7B42]/50 hover:border-[#9E7B42] text-[11px] font-mono-spec text-[var(--ink-primary)] transition cursor-pointer"
+        className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#FAF8F3] border border-[#9E7B42]/50 hover:border-[#9E7B42] text-xs text-[var(--ink-primary)] transition cursor-pointer"
       >
         <span className="w-2 h-2 rounded-full bg-[#137333]" />
         <span>{activeLabel}</span>
-        <span className="text-[#9E7B42] underline ml-1">Reserve / Notify</span>
+        <span className="text-[#9E7B42] font-medium underline ml-1">Reserve Slot</span>
       </button>
 
       {open && (
@@ -98,12 +98,9 @@ export const BatchStatusModal: React.FC<{
           <div className="w-full max-w-md bg-[var(--bg-elevated)] border hairline-border p-6 space-y-5 shadow-2xl">
             <div className="flex items-start justify-between gap-3 border-b hairline-border pb-3">
               <div>
-                <div className="text-[10px] font-mono-spec uppercase tracking-widest text-[#9E7B42]">
-                  {activeLabel}
-                </div>
-                <h3 className="font-display text-2xl">
-                  {cms.batchStatus.ModalTitle ||
-                    'Reserve Karkhana Production Slot or Request Restock Alert'}
+                <div className="text-xs font-medium text-[#9E7B42]">{activeLabel}</div>
+                <h3 className="font-display text-2xl mt-0.5">
+                  {cms.batchStatus.ModalTitle || 'Reserve Your Build Slot or Request Callback'}
                 </h3>
               </div>
               <button
@@ -118,13 +115,12 @@ export const BatchStatusModal: React.FC<{
             {confirmedCode ? (
               <div className="py-6 text-center space-y-3">
                 <CheckCircle2 className="w-10 h-10 text-[#137333] mx-auto" />
-                <div className="font-display text-2xl">Karkhana Batch Docket Logged</div>
-                <div className="font-mono-spec text-xs px-3 py-1.5 bg-[var(--bg-canvas)] border hairline-border inline-block">
+                <div className="font-display text-2xl">Request Received</div>
+                <div className="text-xs px-3 py-1.5 bg-[var(--bg-canvas)] border hairline-border inline-block">
                   Reference: <strong>{confirmedCode}</strong>
                 </div>
                 <p className="text-xs text-[var(--ink-secondary)]">
-                  Our Sitapura production desk has reserved your priority callback for{' '}
-                  <strong>{productName}</strong>.
+                  Our Jaipur team will call you shortly regarding <strong>{productName}</strong>.
                 </p>
               </div>
             ) : (
@@ -136,31 +132,29 @@ export const BatchStatusModal: React.FC<{
                   <button
                     type="button"
                     onClick={() => setIntent('reserve_batch')}
-                    className={`p-2.5 border text-left font-mono-spec cursor-pointer ${
+                    className={`p-2.5 border text-left font-medium cursor-pointer ${
                       intent === 'reserve_batch'
                         ? 'bg-[#181614] text-[#FAF8F3] border-[#181614]'
                         : 'bg-[var(--bg-canvas)] hairline-border'
                     }`}
                   >
-                    Lock Active Batch #04
+                    Reserve Current Batch
                   </button>
                   <button
                     type="button"
                     onClick={() => setIntent('notify_flitch')}
-                    className={`p-2.5 border text-left font-mono-spec cursor-pointer ${
+                    className={`p-2.5 border text-left font-medium cursor-pointer ${
                       intent === 'notify_flitch'
                         ? 'bg-[#181614] text-[#FAF8F3] border-[#181614]'
                         : 'bg-[var(--bg-canvas)] hairline-border'
                     }`}
                   >
-                    Notify Next Timber Batch
+                    Ask for a Callback
                   </button>
                 </div>
 
                 <div>
-                  <label className="block font-mono-spec uppercase text-[10px] mb-1">
-                    Full Name *
-                  </label>
+                  <label className="block text-xs font-medium mb-1">Your Name *</label>
                   <input
                     required
                     value={clientName}
@@ -170,9 +164,7 @@ export const BatchStatusModal: React.FC<{
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block font-mono-spec uppercase text-[10px] mb-1">
-                      Phone / WhatsApp *
-                    </label>
+                    <label className="block text-xs font-medium mb-1">Phone / WhatsApp *</label>
                     <input
                       required
                       value={phone}
@@ -182,9 +174,7 @@ export const BatchStatusModal: React.FC<{
                     />
                   </div>
                   <div>
-                    <label className="block font-mono-spec uppercase text-[10px] mb-1">
-                      Delivery Metro
-                    </label>
+                    <label className="block text-xs font-medium mb-1">Your City</label>
                     <select
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
@@ -202,14 +192,14 @@ export const BatchStatusModal: React.FC<{
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full py-2.5 bg-[#9E7B42] text-white font-mono-spec uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 bg-[#9E7B42] text-white text-xs font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {busy ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
                     <BellRing className="w-3.5 h-3.5" />
                   )}
-                  {user ? 'Confirm Batch Priority' : 'Sign In & Confirm Batch Priority'}
+                  {user ? 'Confirm Reservation' : 'Sign In & Confirm'}
                 </button>
               </form>
             )}

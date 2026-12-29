@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { addDoc, collection } from 'firebase/firestore';
-import { Bookmark, Grid, Plus } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { useSite } from '../context/SiteContext';
 import { useWorkspaceStore } from '../store/useWorkspaceStore';
@@ -8,14 +7,46 @@ import { DESK_SURFACE_MATERIALS } from '../data/catalog';
 import { formatInr } from '../config/brand';
 import { ExecutiveStage } from '../three/stage/ExecutiveStage';
 import { VyuhConfigurator } from '../three/configurators/VyuhConfigurator';
+import {
+  StepCustomizerShell,
+  type ConfiguratorStepDef,
+} from '../components/StepCustomizerShell';
 import { FinishCompareSlider } from '../components/FinishCompareSlider';
 import { BatchStatusModal } from '../components/BatchStatusModal';
 import { TechSpecAndManualBlock } from '../components/TechSpecAndManualBlock';
 import { SeoHead } from '../components/SeoHead';
 
+const STEPS: ConfiguratorStepDef[] = [
+  {
+    id: 'style',
+    shortLabel: 'Style',
+    title: 'With top shelf or clean flat desk?',
+    subtitle: 'Vyuh fits neatly into compact 4 × 2 ft spaces — add the vertical wall-shelf to double your storage.',
+  },
+  {
+    id: 'finish',
+    shortLabel: 'Finish',
+    title: 'Pick your wood or matte finish',
+    subtitle: 'Choose a warm Indian wood or calm matte finish that matches your room.',
+  },
+  {
+    id: 'storage',
+    shortLabel: 'Storage',
+    title: 'Set up your shelves & hooks',
+    subtitle: 'Choose what hangs on your pegboard and how you want to use the lower under-desk shelf.',
+  },
+  {
+    id: 'review',
+    shortLabel: 'Extras & Review',
+    title: 'Optional upgrades & review',
+    subtitle: 'Add speaker stands or built-in wireless charging, then review your final desk.',
+  },
+];
+
 export const ProductVyuh: React.FC = () => {
   const { catalog, user, signIn } = useSite();
   const { includeGst, vyuh, updateVyuh, addToCart } = useWorkspaceStore();
+  const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
 
@@ -36,13 +67,20 @@ export const ProductVyuh: React.FC = () => {
   const estWeightKg =
     42 + (vyuh.hasJaliSuperstructure ? 14 : 0) + (vyuh.hasSpeakerPlinths ? 5 : 0);
 
+  const lowerShelfLabel =
+    vyuh.lowerBayPosition === 'low-footrest'
+      ? 'Angled Footrest'
+      : vyuh.lowerBayPosition === 'mid-ups-bay'
+        ? 'UPS / Inverter Shelf'
+        : 'PC / Storage Shelf';
+
   const handleAddCommission = () => {
     addToCart({
       pillar: 'vyuh',
-      skuCode: `VYH-120X60-${vyuh.hasJaliSuperstructure ? 'JALI' : 'FLAT'}`,
-      name: `Vyuh Compact Vertical Study (120 × 60 cm)`,
+      skuCode: `VYH-120X60-${vyuh.hasJaliSuperstructure ? 'SHELF' : 'FLAT'}`,
+      name: `Vyuh Compact Desk (4 × 2 ft)`,
       subtitle: `${catalog.materials[vyuh.surfaceMaterial]?.name} · ${
-        vyuh.hasJaliSuperstructure ? 'Full Jali Pegboard & 15 kg Bridge' : 'Minimal Flat Mode'
+        vyuh.hasJaliSuperstructure ? 'With Top Shelf & Pegboard' : 'Clean Flat Desk'
       }`,
       dimensions: `120 × 60 × ${vyuh.hasJaliSuperstructure ? '132' : '75'} cm`,
       hsn: '940330',
@@ -50,10 +88,10 @@ export const ProductVyuh: React.FC = () => {
       quantity: 1,
       crateWeightKg: estWeightKg,
       specsSummary: [
-        `Lower Bay: ${vyuh.lowerBayPosition}`,
-        ...(vyuh.hasJaliSuperstructure ? [`${pegCount} Moradabad Brass Jali Attachments`] : []),
-        ...(vyuh.hasSpeakerPlinths ? ['Dual Acoustic Speaker Outrigger Plinths'] : []),
-        ...(vyuh.hasFlushQi2AndUsbHub ? ['15W Qi2 + 3-Port 10Gbps USB-C/A Hub'] : []),
+        `Lower Shelf: ${lowerShelfLabel}`,
+        ...(vyuh.hasJaliSuperstructure ? [`${pegCount} Brass Pegboard Attachments`] : []),
+        ...(vyuh.hasSpeakerPlinths ? ['Side Speaker Stands'] : []),
+        ...(vyuh.hasFlushQi2AndUsbHub ? ['Built-In Wireless Charger & USB Hub'] : []),
       ],
       configPayload: { ...vyuh },
     });
@@ -72,9 +110,9 @@ export const ProductVyuh: React.FC = () => {
         await addDoc(collection(db, 'workspace_builds'), {
           ownerId: activeUser.uid,
           ownerEmail: activeUser.email || '',
-          title: `Vyuh 120×60 cm (${catalog.materials[vyuh.surfaceMaterial]?.name})`,
+          title: `Vyuh Compact Desk (${catalog.materials[vyuh.surfaceMaterial]?.name})`,
           pillar: 'vyuh',
-          summary: `Jali: ${vyuh.hasJaliSuperstructure ? 'Yes' : 'Flat'} · Lower Bay: ${vyuh.lowerBayPosition}`,
+          summary: `${vyuh.hasJaliSuperstructure ? 'With Wall Shelf' : 'Flat Desk'} · Lower: ${lowerShelfLabel}`,
           configJson: JSON.stringify(vyuh),
           subtotalInr: totalExclGst,
           totalInclGstInr: Math.round(totalExclGst * 1.18),
@@ -83,7 +121,7 @@ export const ProductVyuh: React.FC = () => {
       } catch (err) {
         handleFirestoreError(err, OperationType.CREATE, 'workspace_builds');
       }
-      setSavedMsg('Saved to your profile builds (/orders).');
+      setSavedMsg('Design saved! View it anytime under My Orders.');
     } catch {
       // Handled
     } finally {
@@ -92,259 +130,307 @@ export const ProductVyuh: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       <SeoHead
-        titleOverride="Vyuh 120×60 cm Compact Vertical Jali Executive Desk | Desk for CEOs"
-        descriptionOverride="Configure Vyuh 120×60 cm compact urban founder study with removable laser-cut Deccan steel & CP Teak Jali pegboard bridge and 3-height under-desk UPS shelf."
+        titleOverride="Vyuh Compact Wall-Shelf Desk (4×2 ft) | Desk for CEOs"
+        descriptionOverride="Compact 4×2 ft solid wood desk with removable vertical pegboard shelf and adjustable lower footrest or UPS shelf."
       />
 
-      <div className="space-y-4 border-b hairline-border pb-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-[11px] font-mono-spec uppercase tracking-widest text-[#9E7B42]">
-            04 · VYUH COMPACT VERTICAL COMMAND · 120 × 60 CM · HSN 940330
-          </div>
-          <BatchStatusModal productName="Vyuh Vertical Jali Study" />
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b hairline-border pb-6">
+        <div className="space-y-1.5">
+          <div className="text-xs font-medium text-[#9E7B42]">Compact Desk + Wall Shelf · Vyuh</div>
+          <h1 className="font-display text-3xl sm:text-5xl">Design Your Vyuh Compact Desk</h1>
+          <p className="text-sm text-[var(--ink-secondary)] max-w-2xl">
+            Big organization in a neat 4 × 2 ft space — customize your desk in 4 easy steps.
+          </p>
         </div>
-        <h1 className="font-display text-4xl sm:text-6xl">
-          Vyuh — Vertical Command Without a Larger Floor Footprint
-        </h1>
-        <p className="text-sm sm:text-base text-[var(--ink-secondary)] max-w-3xl leading-relaxed">
-          {pillar?.summary}
-        </p>
+        <BatchStatusModal productName="Vyuh Compact Desk" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7">
-          <ExecutiveStage badgeLabel="VYUH 3D VERTICAL JALI & 3-SLOT UPS/FOOTREST BAY">
+        <div className="lg:col-span-7 lg:sticky lg:top-20">
+          <ExecutiveStage badgeLabel="Live 3D Preview · 4 × 2 ft (120 × 60 cm)">
             <VyuhConfigurator />
           </ExecutiveStage>
         </div>
 
-        <div className="lg:col-span-5 p-6 bg-[var(--bg-elevated)] border hairline-border space-y-5">
-          {/* 1. Superstructure Mode */}
-          <div className="space-y-2">
-            <label className="block text-[11px] font-mono-spec uppercase text-[#9E7B42]">
-              01 · Upper Jali Pegboard &amp; 15 kg Bridge Superstructure
-            </label>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <button
-                type="button"
-                onClick={() => updateVyuh({ hasJaliSuperstructure: true })}
-                className={`p-3 text-left border cursor-pointer ${
-                  vyuh.hasJaliSuperstructure
-                    ? 'bg-[#181614] text-[#FAF8F3] border-[#181614]'
-                    : 'bg-[var(--bg-canvas)] hairline-border'
-                }`}
-              >
-                <div className="font-semibold flex items-center gap-1.5">
-                  <Grid className="w-3.5 h-3.5 text-[#C59B57]" /> Full Vertical Jali
-                </div>
-                <div className="text-[10px] font-mono-spec text-[#C59B57]">+₹18,500</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => updateVyuh({ hasJaliSuperstructure: false })}
-                className={`p-3 text-left border cursor-pointer ${
-                  !vyuh.hasJaliSuperstructure
-                    ? 'bg-[#181614] text-[#FAF8F3] border-[#181614]'
-                    : 'bg-[var(--bg-canvas)] hairline-border'
-                }`}
-              >
-                <div className="font-semibold">Minimal Flat Mode</div>
-                <div className="text-[10px] font-mono-spec text-[#C59B57]">120 × 60 cm Deck</div>
-              </button>
-            </div>
-          </div>
-
-          {/* 2. Snap-On Moradabad Brass Pegboard Loadout */}
-          {vyuh.hasJaliSuperstructure && (
-            <div className="p-3.5 bg-[var(--bg-canvas)] border hairline-border space-y-2">
-              <div className="text-[11px] font-mono-spec uppercase text-[#9E7B42]">
-                02 · Snap-On Moradabad Brass Jali Loadout (+₹3,200 each)
-              </div>
-              <div className="grid grid-cols-2 gap-1.5 text-xs">
-                {(
-                  [
-                    ['pegShelf', 'Floating Brass-Lip Shelf', vyuh.pegShelf],
-                    ['pegPenCup', 'Turned Brass Pen Cup', vyuh.pegPenCup],
-                    ['pegHeadphoneCradle', 'Reference Headphone Cradle', vyuh.pegHeadphoneCradle],
-                    ['pegCableHooks', 'Brass Cable Hooks Set', vyuh.pegCableHooks],
-                  ] as const
-                ).map(([k, label, active]) => (
-                  <button
-                    key={k}
-                    type="button"
-                    onClick={() => updateVyuh({ [k]: !active })}
-                    className={`p-2 text-left border cursor-pointer ${
-                      active ? 'border-[#9E7B42] bg-[#FAF8F3] font-medium' : 'hairline-border bg-white'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* 3. Surface Material */}
-          <div className="space-y-1.5">
-            <label className="block text-[11px] font-mono-spec uppercase text-[#9E7B42]">
-              03 · Work Surface Finish
-            </label>
-            <div className="flex flex-wrap gap-1.5">
-              {DESK_SURFACE_MATERIALS.map((mid) => {
-                const mat = catalog.materials[mid];
-                return (
-                  <button
-                    key={mid}
-                    type="button"
-                    onClick={() => updateVyuh({ surfaceMaterial: mid })}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border cursor-pointer ${
-                      vyuh.surfaceMaterial === mid
-                        ? 'border-[#9E7B42] bg-[#FAF8F3] font-semibold'
-                        : 'hairline-border bg-[var(--bg-canvas)]'
-                    }`}
-                  >
-                    <span
-                      className="w-3 h-3 rounded-full border border-black/20"
-                      style={{ backgroundColor: mat.swatchHex }}
-                    />
-                    <span>{mat.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 4. 3-Height Under-Desk Equipment / Online-UPS / Footrest Bay */}
-          <div className="space-y-2">
-            <label className="block text-[11px] font-mono-spec uppercase text-[#9E7B42]">
-              04 · 3-Position Lower Equipment / Online-UPS / Footrest Bay
-            </label>
-            <div className="grid grid-cols-3 gap-1.5 text-xs">
-              {(
-                [
-                  ['low-footrest', 'Pos 1 · Angled Footrest'],
-                  ['mid-ups-bay', 'Pos 2 · Online-UPS Bay'],
-                  ['high-workstation', 'Pos 3 · Compact Studio'],
-                ] as const
-              ).map(([pos, label]) => (
+        <div className="lg:col-span-5">
+          <StepCustomizerShell
+            steps={STEPS}
+            currentStep={step}
+            onStepChange={setStep}
+            totalExclGst={totalExclGst}
+            includeGst={includeGst}
+            addToCartLabel="Add Custom Desk to Cart"
+            onAddToCart={handleAddCommission}
+            onSaveBuild={handleSaveBuild}
+            savingBuild={saving}
+            savedNotice={savedMsg}
+          >
+            {/* STEP 1: STYLE */}
+            {step === 0 && (
+              <div className="grid grid-cols-1 gap-3">
                 <button
-                  key={pos}
                   type="button"
-                  onClick={() => updateVyuh({ lowerBayPosition: pos })}
-                  className={`p-2 text-left border cursor-pointer ${
-                    vyuh.lowerBayPosition === pos
+                  onClick={() => updateVyuh({ hasJaliSuperstructure: true })}
+                  className={`p-4 text-left border flex items-center justify-between gap-3 cursor-pointer ${
+                    vyuh.hasJaliSuperstructure
                       ? 'bg-[#181614] text-[#FAF8F3] border-[#181614]'
-                      : 'bg-[var(--bg-canvas)] hairline-border'
+                      : 'bg-[var(--bg-canvas)] hairline-border hover:border-[#9E7B42]'
                   }`}
                 >
-                  {label}
+                  <div>
+                    <div className="text-sm font-semibold">With Vertical Pegboard &amp; Top Shelf</div>
+                    <div
+                      className={`text-xs mt-0.5 ${
+                        vyuh.hasJaliSuperstructure
+                          ? 'text-[#D0C8BC]'
+                          : 'text-[var(--ink-secondary)]'
+                      }`}
+                    >
+                      Includes removable steel &amp; wood back panel plus a sturdy overhead shelf
+                    </div>
+                  </div>
+                  <span className="text-xs font-semibold text-[#C59B57] shrink-0">+₹18,500</span>
                 </button>
-              ))}
-            </div>
-            <label className="flex items-center gap-2 text-xs cursor-pointer pt-1">
-              <input
-                type="checkbox"
-                checked={vyuh.showUpsScaleBlock}
-                onChange={(e) => updateVyuh({ showUpsScaleBlock: e.target.checked })}
-              />
-              <span>Preview 3D Online-UPS / Compact Workstation Scale Block on Shelf</span>
-            </label>
-          </div>
 
-          {/* 5. Acoustic Speaker Plinths & Embedded Qi2/10Gbps Hub */}
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <button
-              type="button"
-              onClick={() => updateVyuh({ hasSpeakerPlinths: !vyuh.hasSpeakerPlinths })}
-              className={`p-2.5 text-left border cursor-pointer ${
-                vyuh.hasSpeakerPlinths
-                  ? 'border-[#9E7B42] bg-[#FAF8F3] font-medium'
-                  : 'hairline-border bg-[var(--bg-canvas)]'
-              }`}
-            >
-              Acoustic Speaker Plinths (+₹12,400)
-            </button>
-            <button
-              type="button"
-              onClick={() => updateVyuh({ hasFlushQi2AndUsbHub: !vyuh.hasFlushQi2AndUsbHub })}
-              className={`p-2.5 text-left border cursor-pointer ${
-                vyuh.hasFlushQi2AndUsbHub
-                  ? 'border-[#9E7B42] bg-[#FAF8F3] font-medium'
-                  : 'hairline-border bg-[var(--bg-canvas)]'
-              }`}
-            >
-              15W Qi2 + 10Gbps USB-C Hub (+₹14,500)
-            </button>
-          </div>
-
-          {/* Pricing & CTA */}
-          <div className="pt-4 border-t hairline-border space-y-3">
-            <div className="flex items-baseline justify-between">
-              <div>
-                <div className="text-[10px] font-mono-spec uppercase text-[var(--ink-tertiary)]">
-                  Configured Vyuh Specification ({includeGst ? 'Incl. 18% GST' : 'Excl. GST'})
-                </div>
-                <div className="font-mono-spec text-3xl font-semibold">
-                  {formatInr(totalExclGst, includeGst)}
-                </div>
-              </div>
-              <span className="text-[11px] font-mono-spec text-[var(--ink-tertiary)]">
-                HSN 940330 · {estWeightKg} kg
-              </span>
-            </div>
-
-            {savedMsg && (
-              <div className="p-2 bg-[#e6f4ea] text-xs font-mono-spec text-[#137333]">
-                {savedMsg}
+                <button
+                  type="button"
+                  onClick={() => updateVyuh({ hasJaliSuperstructure: false })}
+                  className={`p-4 text-left border flex items-center justify-between gap-3 cursor-pointer ${
+                    !vyuh.hasJaliSuperstructure
+                      ? 'bg-[#181614] text-[#FAF8F3] border-[#181614]'
+                      : 'bg-[var(--bg-canvas)] hairline-border hover:border-[#9E7B42]'
+                  }`}
+                >
+                  <div>
+                    <div className="text-sm font-semibold">Clean Flat Desk Only</div>
+                    <div
+                      className={`text-xs mt-0.5 ${
+                        !vyuh.hasJaliSuperstructure
+                          ? 'text-[#D0C8BC]'
+                          : 'text-[var(--ink-secondary)]'
+                      }`}
+                    >
+                      Minimal 4 × 2 ft solid desk with adjustable lower shelf
+                    </div>
+                  </div>
+                  <span className="text-xs font-semibold text-[#C59B57] shrink-0">Included</span>
+                </button>
               </div>
             )}
 
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={handleAddCommission}
-                className="col-span-2 py-3 px-4 bg-[#181614] text-[#FAF8F3] text-xs font-mono-spec uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Plus className="w-4 h-4 text-[#C59B57]" /> Add to Commission
-              </button>
-              <button
-                type="button"
-                disabled={saving}
-                onClick={handleSaveBuild}
-                className="py-3 px-3 border hairline-border bg-[var(--bg-canvas)] text-xs font-mono-spec uppercase inline-flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <Bookmark className="w-3.5 h-3.5 text-[#9E7B42]" /> Save
-              </button>
-            </div>
-          </div>
+            {/* STEP 2: FINISH */}
+            {step === 1 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {DESK_SURFACE_MATERIALS.map((mid) => {
+                  const mat = catalog.materials[mid];
+                  const active = vyuh.surfaceMaterial === mid;
+                  return (
+                    <button
+                      key={mid}
+                      type="button"
+                      onClick={() => updateVyuh({ surfaceMaterial: mid })}
+                      className={`p-3.5 text-left border flex items-start gap-3 transition cursor-pointer ${
+                        active
+                          ? 'border-[#9E7B42] bg-[#FAF8F3] ring-1 ring-[#9E7B42]'
+                          : 'hairline-border bg-[var(--bg-canvas)] hover:border-[#9E7B42]'
+                      }`}
+                    >
+                      <span
+                        className="w-6 h-6 rounded-full shrink-0 border border-black/20 mt-0.5"
+                        style={{ backgroundColor: mat.swatchHex }}
+                      />
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="text-sm font-semibold">{mat.name}</div>
+                        <div className="text-xs text-[#9E7B42]">
+                          {mat.priceDeltaInr > 0
+                            ? `+${formatInr(mat.priceDeltaInr, includeGst)}`
+                            : 'Included'}
+                        </div>
+                        <p className="text-xs text-[var(--ink-secondary)] leading-snug">
+                          {mat.spec}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* STEP 3: STORAGE & SHELVES */}
+            {step === 2 && (
+              <div className="space-y-5">
+                {vyuh.hasJaliSuperstructure && (
+                  <div className="space-y-2">
+                    <div className="text-xs font-semibold text-[#9E7B42]">
+                      Pegboard Snap-On Accessories (+₹3,200 each)
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-xs">
+                      {(
+                        [
+                          ['pegShelf', 'Brass Display Shelf', vyuh.pegShelf],
+                          ['pegPenCup', 'Brass Pen Cup', vyuh.pegPenCup],
+                          ['pegHeadphoneCradle', 'Headphone Holder', vyuh.pegHeadphoneCradle],
+                          ['pegCableHooks', 'Brass Cable Hooks', vyuh.pegCableHooks],
+                        ] as const
+                      ).map(([k, label, active]) => (
+                        <button
+                          key={k}
+                          type="button"
+                          onClick={() => updateVyuh({ [k]: !active })}
+                          className={`p-3 text-left border cursor-pointer ${
+                            active
+                              ? 'border-[#9E7B42] bg-[#FAF8F3] font-semibold'
+                              : 'hairline-border bg-[var(--bg-canvas)]'
+                          }`}
+                        >
+                          {label} {active ? '✓' : ''}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold text-[#9E7B42]">
+                    How will you use the lower under-desk shelf?
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 text-xs">
+                    {(
+                      [
+                        ['low-footrest', 'Footrest'],
+                        ['mid-ups-bay', 'UPS / Inverter'],
+                        ['high-workstation', 'PC / Books'],
+                      ] as const
+                    ).map(([pos, label]) => (
+                      <button
+                        key={pos}
+                        type="button"
+                        onClick={() => updateVyuh({ lowerBayPosition: pos })}
+                        className={`p-2.5 text-center border font-medium cursor-pointer ${
+                          vyuh.lowerBayPosition === pos
+                            ? 'bg-[#181614] text-[#FAF8F3] border-[#181614]'
+                            : 'bg-[var(--bg-canvas)] hairline-border'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <label className="flex items-center gap-2 text-xs text-[var(--ink-secondary)] cursor-pointer pt-1">
+                    <input
+                      type="checkbox"
+                      checked={vyuh.showUpsScaleBlock}
+                      onChange={(e) => updateVyuh({ showUpsScaleBlock: e.target.checked })}
+                      className="accent-[#9E7B42]"
+                    />
+                    <span>Show sample UPS box on shelf in 3D</span>
+                  </label>
+                </div>
+              </div>
+            )}
+
+            {/* STEP 4: EXTRAS & REVIEW */}
+            {step === 3 && (
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold text-[#9E7B42]">Optional Upgrades</div>
+                  <button
+                    type="button"
+                    onClick={() => updateVyuh({ hasSpeakerPlinths: !vyuh.hasSpeakerPlinths })}
+                    className={`w-full p-3.5 text-left border flex items-center justify-between gap-3 cursor-pointer ${
+                      vyuh.hasSpeakerPlinths
+                        ? 'border-[#9E7B42] bg-[#FAF8F3]'
+                        : 'hairline-border bg-[var(--bg-canvas)]'
+                    }`}
+                  >
+                    <div>
+                      <div className="text-sm font-semibold">Side Speaker Stands (Pair)</div>
+                      <div className="text-xs text-[var(--ink-secondary)]">
+                        Angled side shelves that keep speakers off your main desk space
+                      </div>
+                    </div>
+                    <span className="text-xs font-semibold text-[#9E7B42] shrink-0">
+                      {vyuh.hasSpeakerPlinths ? 'Added ✓' : '+₹12,400'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => updateVyuh({ hasFlushQi2AndUsbHub: !vyuh.hasFlushQi2AndUsbHub })}
+                    className={`w-full p-3.5 text-left border flex items-center justify-between gap-3 cursor-pointer ${
+                      vyuh.hasFlushQi2AndUsbHub
+                        ? 'border-[#9E7B42] bg-[#FAF8F3]'
+                        : 'hairline-border bg-[var(--bg-canvas)]'
+                    }`}
+                  >
+                    <div>
+                      <div className="text-sm font-semibold">Built-In Wireless Charger &amp; USB Hub</div>
+                      <div className="text-xs text-[var(--ink-secondary)]">
+                        Flush phone charger + 3 fast USB ports built into the desktop
+                      </div>
+                    </div>
+                    <span className="text-xs font-semibold text-[#9E7B42] shrink-0">
+                      {vyuh.hasFlushQi2AndUsbHub ? 'Added ✓' : '+₹14,500'}
+                    </span>
+                  </button>
+                </div>
+
+                {/* Summary */}
+                <div className="p-4 bg-[var(--bg-canvas)] border hairline-border space-y-2 text-xs">
+                  <div className="font-semibold text-sm text-[var(--ink-primary)]">
+                    Your Desk Summary
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[var(--ink-secondary)]">Desk Size</span>
+                    <span className="font-medium">4 × 2 ft (120 × 60 cm)</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[var(--ink-secondary)]">Style</span>
+                    <span className="font-medium">
+                      {vyuh.hasJaliSuperstructure ? 'With Top Shelf & Pegboard' : 'Clean Flat Desk'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[var(--ink-secondary)]">Finish</span>
+                    <span className="font-medium">
+                      {catalog.materials[vyuh.surfaceMaterial]?.name}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[var(--ink-secondary)]">Lower Shelf</span>
+                    <span className="font-medium">{lowerShelfLabel}</span>
+                  </div>
+                </div>
+              </div>
+            )}
+          </StepCustomizerShell>
         </div>
       </div>
 
-      <FinishCompareSlider defaultLeft="afx-anthracite" defaultRight="cp-teak" />
+      <div className="space-y-4 pt-4">
+        <FinishCompareSlider defaultLeft="afx-anthracite" defaultRight="cp-teak" />
 
-      <TechSpecAndManualBlock
-        productTitle="Vyuh 120 × 60 cm Compact Vertical Command Study"
-        skuCode={`VYH-120X60-${vyuh.hasJaliSuperstructure ? 'JALI' : 'FLAT'}`}
-        hsn="940330"
-        priceExclGstInr={totalExclGst}
-        specs={[
-          { label: 'Compact Urban Footprint', value: '1200 mm Width × 600 mm Depth' },
-          { label: 'Overall Elevation', value: vyuh.hasJaliSuperstructure ? '1320 mm (750 mm Deck + 570 mm Jali Bridge)' : '750 mm Minimal Flat Deck' },
-          { label: 'Tabletop Core', value: `32 mm 21-Ply IS:710 Gurjan BWP · ${catalog.materials[vyuh.surfaceMaterial]?.name}` },
-          { label: 'Jali Backplane & Bridge', value: 'Laser-Slotted Deccan Charcoal Steel + Fluted CP Teak (15 kg Bridge)' },
-          { label: 'Lower Equipment Bay', value: `3-Position Adjustable (${vyuh.lowerBayPosition} · 35 kg UPS Rated)` },
-          { label: 'Embedded Desktop Tech', value: vyuh.hasFlushQi2AndUsbHub ? '15W Magnetic Qi2 + 3-Port 10Gbps USB-C/A Hub' : 'Passive Cable Drop' },
-          { label: 'Acoustic Outriggers', value: vyuh.hasSpeakerPlinths ? 'Dual 9° Toe-In Teak & Steel Studio Plinths' : 'Optional' },
-          { label: 'HSN & GST Schedule', value: 'HSN 940330 · 18% GST Input Tax Credit' },
-        ]}
-        assemblySteps={[
-          'Bolt the two welded A-frame Deccan-steel leg assemblies to the 3-slot lower equipment bay at Position 1 (Footrest), Position 2 (Online-UPS Bay), or Position 3 (Workstation Shelf).',
-          'Lower the 120 × 60 cm Gurjan slab onto the top rails using the pre-installed Jamnagar brass M6 inserts.',
-          'If equipped with the Jali Superstructure, slide the three vertical uprights into the rear spine pockets, tighten the six M6 collar bolts, and hang your Moradabad brass pegboard shelves and cups.',
-        ]}
-      />
+        <TechSpecAndManualBlock
+          productTitle="Vyuh Compact Desk (4 × 2 ft)"
+          skuCode={`VYH-120X60-${vyuh.hasJaliSuperstructure ? 'SHELF' : 'FLAT'}`}
+          hsn="940330"
+          priceExclGstInr={totalExclGst}
+          specs={[
+            { label: 'Compact Size', value: '120 × 60 cm (4 × 2 ft)' },
+            { label: 'Total Height', value: vyuh.hasJaliSuperstructure ? '132 cm (with top shelf)' : '75 cm (flat desk)' },
+            { label: 'Surface Finish', value: catalog.materials[vyuh.surfaceMaterial]?.name || '' },
+            { label: 'Lower Shelf', value: `${lowerShelfLabel} (holds up to 35 kg)` },
+            { label: 'GST & HSN Code', value: 'HSN 940330 · 18% GST Invoice Included' },
+          ]}
+          assemblySteps={[
+            'Attach the steel A-frame legs and set the lower shelf to your preferred height.',
+            'Secure the solid desktop onto the frame.',
+            'Slide in the vertical pegboard and top shelf, then clip on your brass hooks and pen cup.',
+          ]}
+        />
+      </div>
     </div>
   );
 };
