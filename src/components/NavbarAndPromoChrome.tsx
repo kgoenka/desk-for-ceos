@@ -1,38 +1,28 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, ShoppingBag, X } from 'lucide-react';
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ShoppingBag } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { useSetupStore } from '../store/useSetupStore';
 
 export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
   const { brand, isAdmin } = useSite();
   const { cart, setCartOpen } = useSetupStore();
-  const [mobileMenu, setMobileMenu] = useState(false);
 
   const cartCount = cart.reduce((acc, i) => acc + i.quantity, 0);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenu(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
   const isConfigure = pathname.startsWith('/configure');
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#141413]">
-      {/* Minimalist Light Architectural Header — Strictly 2 Pages */}
-      <header className="no-print sticky top-0 z-40 bg-[#FAF9F6]/90 backdrop-blur-xl border-b border-[#E7E3DC]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <span className="w-8 h-8 rounded-lg bg-[#141413] text-[#FAF9F6] flex items-center justify-center font-display font-bold text-sm">
+      {/* Ultra-Clean Single-Row Header — Always Visible 2-Page Switcher on Mobile & Desktop */}
+      <header className="no-print sticky top-0 z-40 bg-[#FAF9F6]/94 backdrop-blur-xl border-b border-[#E7E3DC]">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+          {/* Brand Mark */}
+          <Link to="/" className="flex items-center gap-2 shrink-0">
+            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#141413] text-[#FAF9F6] flex items-center justify-center font-display font-bold text-xs sm:text-sm">
               V
             </span>
-            <div className="leading-none">
+            <div className="leading-none hidden md:block">
               <div className="font-display text-base font-bold tracking-[0.12em] text-[#141413]">
                 {brand.brandName}
               </div>
@@ -42,13 +32,16 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
             </div>
           </Link>
 
-          {/* 2-Page Primary Navigation */}
-          <nav className="hidden sm:flex items-center gap-1 bg-[#F2EFE9] p-1 rounded-full border border-[#E7E3DC]">
+          {/* Always-Visible 2-Page Pill Switcher (No Hidden Hamburger Menu on Mobile) */}
+          <nav
+            aria-label="Primary navigation"
+            className="flex items-center gap-0.5 sm:gap-1 bg-[#F2EFE9] p-1 rounded-full border border-[#E7E3DC]"
+          >
             <Link
               to="/"
-              className={`px-4 py-1.5 rounded-full text-xs font-medium transition ${
+              className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
                 pathname === '/'
-                  ? 'bg-white text-[#141413] shadow-xs'
+                  ? 'bg-white text-[#141413] shadow-xs font-semibold'
                   : 'text-[#57534E] hover:text-[#141413]'
               }`}
             >
@@ -56,119 +49,49 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
             </Link>
             <Link
               to="/configure"
-              className={`px-4 py-1.5 rounded-full text-xs font-medium transition ${
+              className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
                 isConfigure
-                  ? 'bg-white text-[#141413] shadow-xs'
+                  ? 'bg-white text-[#141413] shadow-xs font-semibold'
                   : 'text-[#57534E] hover:text-[#141413]'
               }`}
             >
-              Customize &amp; Price
+              Customize
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setCartOpen(true)}
-              aria-label="Open cart"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#141413] hover:bg-[#292524] text-[#FAF9F6] text-xs font-semibold transition cursor-pointer"
-            >
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Cart</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-white/15 text-[11px] font-mono-spec">
-                {cartCount}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenu(true)}
-              aria-label="Open menu"
-              className="sm:hidden p-2 rounded-full border border-[#D4CEC4] text-[#141413] cursor-pointer"
-            >
-              <Menu className="w-4 h-4" />
-            </button>
-          </div>
+          {/* Compact Cart Trigger */}
+          <button
+            type="button"
+            onClick={() => setCartOpen(true)}
+            aria-label="Open cart"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#141413] hover:bg-[#292524] text-[#FAF9F6] text-xs font-semibold transition cursor-pointer shrink-0"
+          >
+            <ShoppingBag className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Cart</span>
+            <span className="px-1.5 py-0.5 rounded-full bg-white/15 text-[11px] font-mono-spec leading-none">
+              {cartCount}
+            </span>
+          </button>
         </div>
       </header>
-
-      {/* Mobile Menu Drawer */}
-      {mobileMenu && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-xs"
-          onClick={() => setMobileMenu(false)}
-        >
-          <div
-            className="w-full max-w-xs bg-[#FAF9F6] border-l border-[#E7E3DC] h-full p-6 flex flex-col justify-between"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <span className="font-display font-bold text-base tracking-wider text-[#141413]">
-                  {brand.brandName}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setMobileMenu(false)}
-                  aria-label="Close menu"
-                  className="p-2 rounded-full hover:bg-[#F2EFE9] text-[#57534E] cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-              <div className="space-y-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenu(false);
-                    navigate('/');
-                  }}
-                  className="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-[#141413] hover:bg-[#F2EFE9] cursor-pointer"
-                >
-                  The Desk &amp; Add-Ons
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenu(false);
-                    navigate('/configure');
-                  }}
-                  className="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-[#141413] hover:bg-[#F2EFE9] cursor-pointer"
-                >
-                  Customize &amp; Price Calculator
-                </button>
-              </div>
-            </div>
-
-            <div className="border-t border-[#E7E3DC] pt-4 flex gap-4 text-xs text-[#78716C]">
-              <Link to="/orders" onClick={() => setMobileMenu(false)} className="hover:text-[#141413]">
-                Orders &amp; Invoices
-              </Link>
-              <Link to="/admin" onClick={() => setMobileMenu(false)} className="hover:text-[#141413]">
-                Admin
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Main Content */}
       <main className="flex-1">{children}</main>
 
-      {/* Ultra-Clean Minimalist Single-Bar Footer */}
-      <footer className="no-print border-t border-[#E7E3DC] bg-[#F5F3EE] mt-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#78716C]">
+      {/* Quiet Single-Bar Footer */}
+      <footer className={`no-print border-t border-[#E7E3DC] bg-[#F5F3EE] ${isConfigure ? 'pb-24 lg:pb-0' : ''} mt-14 sm:mt-20`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#78716C]">
           <div className="space-y-1">
             <div className="font-display font-bold tracking-wider text-[#141413]">
               {brand.brandName} · {brand.legalEntity}
             </div>
             <div>
-              {brand.conciergeEmail} · {brand.conciergePhone} · 5-Year Comprehensive Warranty · GSTIN {brand.gstin}
+              {brand.conciergeEmail} · {brand.conciergePhone} · 5-Year Warranty
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-5 text-[#57534E]">
             <Link to="/" className="hover:text-[#141413] transition">The Desk</Link>
-            <Link to="/configure" className="hover:text-[#141413] transition">Customize &amp; Price</Link>
+            <Link to="/configure" className="hover:text-[#141413] transition">Customize</Link>
             <Link to="/orders" className="hover:text-[#141413] transition">Orders</Link>
             <Link to="/admin" className={`transition ${isAdmin ? 'text-[#8A5A36] font-semibold' : 'hover:text-[#141413]'}`}>
               Admin
