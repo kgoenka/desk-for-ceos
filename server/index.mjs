@@ -33,6 +33,21 @@ const adminAuth = getAdminAuth(adminApp);
 const adminDb = getAdminFirestore(adminApp, firebaseConfig.firestoreDatabaseId);
 
 const PRIMARY_OWNER_EMAIL = 'goenka.kshitij@gmail.com';
+const SEEDED_DELEGATED_ADMINS = ['jitendrasuthar7873@gmail.com'];
+
+async function isVerifiedAdminEmail(email) {
+  const normalized = String(email || '').trim().toLowerCase();
+  if (!normalized) return false;
+  if (normalized === PRIMARY_OWNER_EMAIL.toLowerCase()) return true;
+  try {
+    const snap = await adminDb.collection('admins').doc(normalized).get();
+    if (!snap.exists) return false;
+    const data = snap.data();
+    return data?.active === true && data?.role === 'admin';
+  } catch {
+    return false;
+  }
+}
 const DEFAULT_DRIVE_CMS_DOC_ID = '1X7c5Vo476pKXZeaXYBjhHWSPB-ZRA8zclClnXpSnvXE';
 const DEFAULT_DRIVE_CMS_FOLDER_ID = '1_xcLlnBLdnULC0D3IGkvo9aUzt-dS6Ai';
 const CANONICAL_CMS_SEED_SOURCE = 'vantage-v3-minimal-light';
@@ -247,6 +262,21 @@ async function ensureInitialFirestoreSeed() {
     } else {
       await seedVantageCatalogInFirestore(false);
     }
+    // Ensure seeded delegated admins exist in the primary-owner-managed /admins/{email} roster
+    for (const rawAdminEmail of SEEDED_DELEGATED_ADMINS) {
+      const normalizedEmail = rawAdminEmail.trim().toLowerCase();
+      const adminRef = adminDb.collection('admins').doc(normalizedEmail);
+      const adminSnap = await adminRef.get();
+      if (!adminSnap.exists) {
+        await adminRef.set({
+          email: normalizedEmail,
+          role: 'admin',
+          active: true,
+          addedBy: PRIMARY_OWNER_EMAIL,
+          updatedAt: new Date().toISOString(),
+        });
+      }
+    }
   } catch (err) {
     console.warn('Initial seed check skipped:', err?.message || err);
   }
@@ -268,9 +298,9 @@ async function verifyBearerUser(req) {
 
 async function verifyAdminUser(req) {
   const decoded = await verifyBearerUser(req);
-  const email = (decoded.email || '').toLowerCase();
-  if (!decoded.email_verified || email !== PRIMARY_OWNER_EMAIL.toLowerCase()) {
-    const err = new Error('Forbidden: Verified owner privileges required');
+  const authorized = Boolean(decoded.email_verified) && (await isVerifiedAdminEmail(decoded.email));
+  if (!authorized) {
+    const err = new Error('Forbidden: Verified admin privileges required');
     err.status = 403;
     throw err;
   }
@@ -719,7 +749,7 @@ app.post('/api/admin/inventory/restock-low', async (req, res) => {
 app.get('/api/admin/me', async (req, res) => {
   try {
     const decoded = await verifyBearerUser(req);
-    const isAdmin = Boolean(decoded.email_verified) && (decoded.email || '').toLowerCase() === PRIMARY_OWNER_EMAIL.toLowerCase();
+    const isAdmin = Boolean(decoded.email_verified) && (await isVerifiedAdminEmail(decoded.email));
     res.json({ email: decoded.email, isAdmin });
   } catch (err) {
     res.status(err.status || 401).json({ error: err.message });

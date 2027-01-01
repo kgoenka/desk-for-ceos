@@ -14,6 +14,7 @@ rules_version = '2';
 //        seo: map (optional, strict SeoSettings schema, 9 keys, routes <= 20)
 //        checkoutPublic: map (optional, strict CheckoutPublicSettings schema, 13 keys)
 //        featureFlags: map (optional, strict FeatureFlagSettings schema, 5 bool keys)
+//        mediaMigrationVersion: string (optional, <= 64 chars)
 //    - 'cms_content' (CmsSnapshot):
 //        docId: string (required, 1..120 chars)
 //        rawText: string (required, 1..200000 chars)
@@ -189,6 +190,15 @@ rules_version = '2';
 //     Document ID: auto-generated Firestore ID (server-created via Admin SDK)
 //     Fields: email, source, promoUnlocked, createdAt
 //
+// 13. Collection: /admins/{adminEmail}
+//     Document ID: canonical lowercase verified email matching data.email
+//     Fields:
+//       - email: string (required, immutable via == adminEmail && == adminEmail.lower(), valid email <= 200 chars)
+//       - role: string (required, literal 'admin')
+//       - active: bool (required)
+//       - addedBy: string (required, valid email <= 200 chars)
+//       - updatedAt: string (required, ISO-8601 UTC timestamp)
+//
 // ============================================================================
 // Access Matrix
 // ============================================================================
@@ -224,7 +234,8 @@ rules_version = '2';
 //     create, update: admin only (request.resource.data.id == itemId && isValidCatalogItem)
 //     delete: admin only
 // - /admin_integrations/{integrationId}:
-//     get, list: admin only (integrationId in ['payment_gateway', 'zoho_books', 'notifications'])
+//     get: admin only (integrationId in ['payment_gateway', 'zoho_books', 'notifications'])
+//     list: denied (false)
 //     create, update: admin only (integrationId allowlist && updatedByUid == request.auth.uid && isValidAdminIntegration)
 //     delete: denied (false)
 // - /workspace_builds/{buildId}:
@@ -248,6 +259,11 @@ rules_version = '2';
 // - /newsletter_leads/{leadId}:
 //     get, list: admin only
 //     create, update, delete: denied (false — server-written PII lead capture only)
+// - /admins/{adminEmail}:
+//     get: primary owner, or authenticated user with verified email matching adminEmail
+//     list: primary owner only
+//     create, update: primary owner only (isValidAdminUser)
+//     delete: primary owner only
 //
 // ============================================================================
 
@@ -262,10 +278,22 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isAdmin() {
+    function isPrimaryOwner() {
       return isAuthenticated()
         && request.auth.token.get('email_verified', false) == true
-        && request.auth.token.get('email', '') == 'goenka.kshitij@gmail.com';
+        && request.auth.token.get('email', '') is string
+        && request.auth.token.get('email', '').lower() == 'goenka.kshitij@gmail.com';
+    }
+
+    function isAdmin() {
+      return isPrimaryOwner()
+        || (isAuthenticated()
+          && request.auth.token.get('email_verified', false) == true
+          && request.auth.token.get('email', '') is string
+          && isValidEmail(request.auth.token.get('email', ''))
+          && exists(/databases/$(database)/documents/admins/$(request.auth.token.get('email', '').lower()))
+          && get(/databases/$(database)/documents/admins/$(request.auth.token.get('email', '').lower())).data.get('active', false) == true
+          && get(/databases/$(database)/documents/admins/$(request.auth.token.get('email', '').lower())).data.get('role', '') == 'admin');
     }
 
     function areImmutableFieldsUnchanged(fields) {
@@ -598,6 +626,7 @@ service cloud.firestore {
           'seo',
           'checkoutPublic',
           'featureFlags',
+          'mediaMigrationVersion',
           'updatedAt'
         ])
         && data.cmsDocId is string
@@ -610,7 +639,8 @@ service cloud.firestore {
         && (!('theme' in data) || isValidThemeMap(data.theme))
         && (!('seo' in data) || isValidSeoMap(data.seo))
         && (!('checkoutPublic' in data) || isValidCheckoutPublicMap(data.checkoutPublic))
-        && (!('featureFlags' in data) || isValidFeatureFlagsMap(data.featureFlags));
+        && (!('featureFlags' in data) || isValidFeatureFlagsMap(data.featureFlags))
+        && (!('mediaMigrationVersion' in data) || (data.mediaMigrationVersion is string && data.mediaMigrationVersion.size() <= 64));
     }
 
     function isValidCmsSnapshot(data) {
@@ -1141,6 +1171,24 @@ service cloud.firestore {
         && isIsoTimestamp(data.createdAt);
     }
 
+    function isValidAdminUser(data, adminEmail) {
+      return data.keys().hasAll(['email', 'role', 'active', 'addedBy', 'updatedAt'])
+        && data.keys().hasOnly(['email', 'role', 'active', 'addedBy', 'updatedAt'])
+        && adminEmail is string
+        && adminEmail == adminEmail.lower()
+        && isValidEmail(adminEmail)
+        && data.email is string
+        && data.email == adminEmail
+        && data.email == adminEmail.lower()
+        && isValidEmail(data.email)
+        && data.role is string
+        && data.role == 'admin'
+        && data.active is bool
+        && data.addedBy is string
+        && isValidEmail(data.addedBy)
+        && isIsoTimestamp(data.updatedAt);
+    }
+
     // ========================================================================
     // Collection Rules
     // ========================================================================
@@ -1205,8 +1253,9 @@ service cloud.firestore {
     }
 
     match /admin_integrations/{integrationId} {
-      allow get, list: if isAdmin()
+      allow get: if isAdmin()
         && integrationId in ['payment_gateway', 'zoho_books', 'notifications'];
+      allow list: if false;
       allow create, update: if isAdmin()
         && integrationId in ['payment_gateway', 'zoho_books', 'notifications']
         && request.resource.data.updatedByUid == request.auth.uid
@@ -1260,6 +1309,18 @@ service cloud.firestore {
     match /newsletter_leads/{leadId} {
       allow get, list: if isAdmin();
       allow create, update, delete: if false;
+    }
+
+    match /admins/{adminEmail} {
+      allow get: if isPrimaryOwner()
+        || (isAuthenticated()
+          && request.auth.token.get('email_verified', false) == true
+          && request.auth.token.get('email', '') is string
+          && request.auth.token.get('email', '').lower() == adminEmail);
+      allow list: if isPrimaryOwner();
+      allow create, update: if isPrimaryOwner()
+        && isValidAdminUser(request.resource.data, adminEmail);
+      allow delete: if isPrimaryOwner();
     }
   }
 }

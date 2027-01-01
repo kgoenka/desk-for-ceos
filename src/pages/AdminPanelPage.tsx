@@ -252,8 +252,8 @@ export const AdminPanelPage: React.FC = () => {
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#141413]">VANTAGE Admin Console</h1>
           <p className="text-xs sm:text-sm text-[#57534E]">
             {user
-              ? `Signed in as ${user.email}. Owner verification (${PRIMARY_OWNER_EMAIL}) is required to edit inventory, products, pricing, and integrations.`
-              : 'Sign in with Google using the verified owner account to manage inventory, products, pricing, orders, payments, and Zoho GST.'}
+              ? `Signed in as ${user.email}. Verified admin privileges are required to edit inventory, products, pricing, and integrations.`
+              : 'Sign in with Google using an authorized admin account to manage inventory, products, pricing, orders, payments, blueprints, and the schematics simulator.'}
           </p>
           <button
             type="button"

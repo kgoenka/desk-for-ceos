@@ -4,7 +4,7 @@ import { collection, doc, onSnapshot, query, where } from 'firebase/firestore';
 import {
   auth,
   db,
-  PRIMARY_OWNER_EMAIL,
+  isPrimaryOwnerEmail,
   signInWithGooglePopup,
   signOutUser,
 } from '../firebase';
@@ -180,6 +180,7 @@ const SiteContext = createContext<SiteContextValue | null>(null);
 export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [isDelegatedAdmin, setIsDelegatedAdmin] = useState(false);
   const [authErrorHint, setAuthErrorHint] = useState<string | null>(null);
 
   const [siteSettings, setSiteSettings] = useState<PublicSiteSettings>(DEFAULT_PUBLIC_SITE_SETTINGS);
@@ -233,39 +234,77 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     hydrateFromServer();
   }, [hydrateFromServer]);
 
-  // Attach real-time Firestore listeners strictly AFTER auth resolves & user is signed in
+  // Track Firebase Auth state and resolve delegated admin membership from /admins/{email}
   useEffect(() => {
-    let unsubs: Array<() => void> = [];
+    let unsubAdminDoc: (() => void) | null = null;
 
     const unsubAuth = onAuthStateChanged(auth, (nextUser) => {
+      if (unsubAdminDoc) {
+        unsubAdminDoc();
+        unsubAdminDoc = null;
+      }
+
       setUser(nextUser);
-      setAuthReady(true);
 
-      unsubs.forEach((fn) => fn());
-      unsubs = [];
+      if (!nextUser || !nextUser.emailVerified || !nextUser.email) {
+        setIsDelegatedAdmin(false);
+        setAuthReady(true);
+        return;
+      }
 
-      if (!nextUser) return;
+      if (isPrimaryOwnerEmail(nextUser.email)) {
+        setIsDelegatedAdmin(false);
+        setAuthReady(true);
+        return;
+      }
 
-      const adminUser =
-        Boolean(nextUser.emailVerified) &&
-        (nextUser.email || '').toLowerCase() === PRIMARY_OWNER_EMAIL.toLowerCase();
-
-      unsubs.push(
-        onSnapshot(
-          adminUser
-            ? collection(db, 'products')
-            : query(collection(db, 'products'), where('active', '==', true)),
-          (snap) => {
-            if (!snap.empty) {
-              const list = snap.docs
-                .map((d) => ({ ...d.data(), id: d.id }) as VantageProduct)
-                .sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
-              setProducts(list);
-            }
-          },
-          () => {}
-        )
+      const normalizedEmail = nextUser.email.trim().toLowerCase();
+      unsubAdminDoc = onSnapshot(
+        doc(db, 'admins', normalizedEmail),
+        (snap) => {
+          const data = snap.exists() ? snap.data() : null;
+          setIsDelegatedAdmin(Boolean(data && data.active === true && data.role === 'admin'));
+          setAuthReady(true);
+        },
+        () => {
+          setIsDelegatedAdmin(false);
+          setAuthReady(true);
+        }
       );
+    });
+
+    return () => {
+      unsubAuth();
+      if (unsubAdminDoc) unsubAdminDoc();
+    };
+  }, []);
+
+  const isAdmin = Boolean(
+    user && user.emailVerified && (isPrimaryOwnerEmail(user.email) || isDelegatedAdmin)
+  );
+
+  // Attach real-time Firestore listeners strictly AFTER auth resolves & user is signed in
+  useEffect(() => {
+    if (!user) return;
+    const unsubs: Array<() => void> = [];
+    const adminUser = isAdmin;
+
+    unsubs.push(
+      onSnapshot(
+        adminUser
+          ? collection(db, 'products')
+          : query(collection(db, 'products'), where('active', '==', true)),
+        (snap) => {
+          if (!snap.empty) {
+            const list = snap.docs
+              .map((d) => ({ ...d.data(), id: d.id }) as VantageProduct)
+              .sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
+            setProducts(list);
+          }
+        },
+        () => {}
+      )
+    );
 
       unsubs.push(
         onSnapshot(
@@ -335,16 +374,14 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
               setCmsSyncSource(snap.data().syncSource || 'live-sync');
             }
           },
-          () => {}
-        )
-      );
-    });
+        () => {}
+      )
+    );
 
     return () => {
-      unsubAuth();
       unsubs.forEach((fn) => fn());
     };
-  }, []);
+  }, [user, isAdmin]);
 
   // Apply live theme CSS variables
   useEffect(() => {
@@ -397,12 +434,6 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     for (const p of products) map[p.id] = p;
     return map;
   }, [products]);
-
-  const isAdmin = Boolean(
-    user &&
-      user.emailVerified &&
-      (user.email || '').toLowerCase() === PRIMARY_OWNER_EMAIL.toLowerCase()
-  );
 
   const signIn = async (includeDriveReadScope = false) => {
     setAuthErrorHint(null);

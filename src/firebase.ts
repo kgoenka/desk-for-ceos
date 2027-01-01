@@ -15,6 +15,10 @@ export const auth = getAuth(app);
 
 export const PRIMARY_OWNER_EMAIL = 'goenka.kshitij@gmail.com';
 
+export function isPrimaryOwnerEmail(email?: string | null): boolean {
+  return (email || '').trim().toLowerCase() === PRIMARY_OWNER_EMAIL.toLowerCase();
+}
+
 export enum OperationType {
   CREATE = 'create',
   UPDATE = 'update',

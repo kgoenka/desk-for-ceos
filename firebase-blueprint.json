@@ -7,6 +7,7 @@
         "updatedAt": { "type": "string" },
         "cmsDocId": { "type": "string" },
         "cmsFolderId": { "type": "string" },
+        "mediaMigrationVersion": { "type": "string" },
         "theme": { "type": "object" },
         "seo": { "type": "object" },
         "checkoutPublic": { "type": "object" },
@@ -121,6 +122,18 @@
       "title": "Campaign Newsletter Promo Lead",
       "type": "object",
       "required": ["email", "source", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "Primary-Owner-Managed Delegated Admin Roster Entry",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "active": { "type": "boolean" },
+        "addedBy": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["email", "role", "active", "addedBy", "updatedAt"]
     }
   },
   "firestore": {
@@ -131,6 +144,7 @@
     "/promotions/{promoId}": { "schema": "Promotion" },
     "/catalog_items/{itemId}": { "schema": "CatalogItem" },
     "/admin_integrations/{integrationId}": { "schema": "AdminIntegration" },
+    "/admins/{adminEmail}": { "schema": "AdminUser" },
     "/workspace_builds/{buildId}": { "schema": "WorkspaceBuild" },
     "/orders/{orderId}": { "schema": "WorkspaceOrder" },
     "/bespoke_briefs/{briefId}": { "schema": "BespokeBrief" },
