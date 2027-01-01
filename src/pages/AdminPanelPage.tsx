@@ -9,6 +9,7 @@ import {
   updateDoc,
 } from 'firebase/firestore';
 import {
+  Activity,
   AlertTriangle,
   Bell,
   Boxes,
@@ -47,11 +48,13 @@ import {
 } from '../data/vantageTypes';
 import { SeoHead } from '../components/SeoHead';
 import { ProductionBlueprintsTab } from '../components/ProductionBlueprintsTab';
+import { RealWorldSchematicsSimulatorTab } from '../components/RealWorldSchematicsSimulatorTab';
 
 type AdminTab =
   | 'inventory'
   | 'products'
   | 'blueprints'
+  | 'simulator'
   | 'configurator'
   | 'promotions'
   | 'orders'
@@ -59,6 +62,20 @@ type AdminTab =
   | 'zoho'
   | 'notifications'
   | 'seo-cms';
+
+const VALID_ADMIN_TABS: AdminTab[] = [
+  'inventory',
+  'products',
+  'blueprints',
+  'simulator',
+  'configurator',
+  'promotions',
+  'orders',
+  'payments',
+  'zoho',
+  'notifications',
+  'seo-cms',
+];
 
 const FULFILLMENT_STAGES = [
   'order_confirmed',
@@ -88,7 +105,13 @@ export const AdminPanelPage: React.FC = () => {
     refreshPublicData,
   } = useSite();
 
-  const [tab, setTab] = useState<AdminTab>('inventory');
+  const [tab, setTab] = useState<AdminTab>(() => {
+    if (typeof window !== 'undefined') {
+      const q = new URLSearchParams(window.location.search).get('tab') as AdminTab | null;
+      if (q && VALID_ADMIN_TABS.includes(q)) return q;
+    }
+    return 'inventory';
+  });
   const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -477,6 +500,7 @@ export const AdminPanelPage: React.FC = () => {
     { id: 'inventory', label: 'Inventory', icon: <Boxes className="w-3.5 h-3.5" /> },
     { id: 'products', label: 'Products & Pricing', icon: <PackagePlus className="w-3.5 h-3.5" /> },
     { id: 'blueprints', label: 'Blueprints & BOQ', icon: <Compass className="w-3.5 h-3.5" /> },
+    { id: 'simulator', label: 'Schematics Simulator', icon: <Activity className="w-3.5 h-3.5" /> },
     { id: 'configurator', label: 'Configurator', icon: <SlidersHorizontal className="w-3.5 h-3.5" /> },
     { id: 'promotions', label: 'Promotions', icon: <Tag className="w-3.5 h-3.5" /> },
     { id: 'orders', label: 'Orders', icon: <Truck className="w-3.5 h-3.5" /> },
@@ -1047,7 +1071,14 @@ export const AdminPanelPage: React.FC = () => {
       )}
 
       {/* ===================== PRODUCTION BLUEPRINTS & BOQ TAB ===================== */}
-      {tab === 'blueprints' && <ProductionBlueprintsTab onNotify={notify} />}
+      {tab === 'blueprints' && (
+        <ProductionBlueprintsTab onNotify={notify} onOpenSimulator={() => setTab('simulator')} />
+      )}
+
+      {/* ===================== REAL-WORLD SCHEMATICS SIMULATOR TAB ===================== */}
+      {tab === 'simulator' && (
+        <RealWorldSchematicsSimulatorTab onNotify={notify} onJumpToBlueprints={() => setTab('blueprints')} />
+      )}
       </div>
     </div>
   );

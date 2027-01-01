@@ -113,7 +113,8 @@ function formatSize(bytes: number): string {
 
 export const ProductionBlueprintsTab: React.FC<{
   onNotify: (ok: boolean, text: string) => void;
-}> = ({ onNotify }) => {
+  onOpenSimulator?: () => void;
+}> = ({ onNotify, onOpenSimulator }) => {
   const [manifest, setManifest] = useState<BlueprintManifest | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeSheetId, setActiveSheetId] = useState('VNT-BP-01');
@@ -214,19 +215,30 @@ export const ProductionBlueprintsTab: React.FC<{
             </p>
           </div>
 
-          <button
-            type="button"
-            disabled={downloadingFile !== null}
-            onClick={() => downloadProtectedFile(manifest.completeZip.filename)}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-lg shadow-rose-950/50 cursor-pointer disabled:opacity-60 transition"
-          >
-            {downloadingFile === manifest.completeZip.filename ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <FolderArchive className="w-4 h-4" />
+          <div className="flex flex-wrap items-center gap-2">
+            {onOpenSimulator && (
+              <button
+                type="button"
+                onClick={onOpenSimulator}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 text-xs font-bold cursor-pointer transition"
+              >
+                Open Real-World Simulator →
+              </button>
             )}
-            Download Complete Production Pack (.ZIP · {formatSize(manifest.completeZip.sizeBytes)})
-          </button>
+            <button
+              type="button"
+              disabled={downloadingFile !== null}
+              onClick={() => downloadProtectedFile(manifest.completeZip.filename)}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-lg shadow-rose-950/50 cursor-pointer disabled:opacity-60 transition"
+            >
+              {downloadingFile === manifest.completeZip.filename ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <FolderArchive className="w-4 h-4" />
+              )}
+              Download Complete Production Pack (.ZIP · {formatSize(manifest.completeZip.sizeBytes)})
+            </button>
+          </div>
         </div>
 
         {/* 4 Core Production Deliverable Download Cards */}
