@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -38,6 +38,7 @@ export const CartAndCheckoutDrawer: React.FC = () => {
 
   const [step, setStep] = useState<'cart' | 'checkout' | 'done'>('cart');
   const [codeInput, setCodeInput] = useState(promoCode);
+  const [codeFeedback, setCodeFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [errMsg, setErrMsg] = useState<string | null>(null);
   const [orderSummary, setOrderSummary] = useState<{
@@ -57,6 +58,22 @@ export const CartAndCheckoutDrawer: React.FC = () => {
     paymentChoice: 'gateway' as 'gateway' | 'proforma',
   });
 
+  useEffect(() => {
+    setCodeInput(promoCode);
+  }, [promoCode]);
+
+  useEffect(() => {
+    if (!cartOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setCartOpen(false);
+        if (step === 'done') setStep('cart');
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [cartOpen, setCartOpen, step]);
+
   if (!cartOpen) return null;
 
   const rawSubtotal = cart.reduce((acc, i) => acc + i.unitPriceInr * i.quantity, 0);
@@ -71,7 +88,26 @@ export const CartAndCheckoutDrawer: React.FC = () => {
 
   const handleApplyCode = (e: React.FormEvent) => {
     e.preventDefault();
-    setPromoCode(codeInput.trim().toUpperCase());
+    const cleaned = codeInput.trim().toUpperCase();
+    setPromoCode(cleaned);
+    if (!cleaned) {
+      setCodeFeedback(null);
+      return;
+    }
+    const found = promotions.find((p) => p.active && p.code.toUpperCase() === cleaned);
+    if (!found) {
+      setCodeFeedback({ ok: false, text: `Code "${cleaned}" was not recognized.` });
+    } else if (rawSubtotal < found.minSpendInr) {
+      setCodeFeedback({
+        ok: false,
+        text: `${found.code} unlocks at ${formatInr(found.minSpendInr)} subtotal (add ${formatInr(found.minSpendInr - rawSubtotal)} more).`,
+      });
+    } else {
+      setCodeFeedback({
+        ok: true,
+        text: `Code ${found.code} applied — best eligible savings active.`,
+      });
+    }
   };
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
@@ -161,8 +197,17 @@ export const CartAndCheckoutDrawer: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-xs">
-      <div className="w-full max-w-lg bg-[#0E1218] border-l border-white/10 h-full flex flex-col">
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-xs"
+      onClick={() => {
+        setCartOpen(false);
+        if (step === 'done') setStep('cart');
+      }}
+    >
+      <div
+        className="w-full max-w-lg bg-[#0E1218] border-l border-white/10 h-full flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header */}
         <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -378,23 +423,34 @@ export const CartAndCheckoutDrawer: React.FC = () => {
                   )}
 
                   {/* Promo Code Box */}
-                  <form onSubmit={handleApplyCode} className="flex gap-2 pt-2">
-                    <div className="relative flex-1">
-                      <Tag className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-                      <input
-                        value={codeInput}
-                        onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
-                        placeholder="Promo code (e.g. WELCOME2000)"
-                        className="w-full pl-9 pr-3 py-2.5 rounded-full bg-black/40 border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#E11D48]"
-                      />
-                    </div>
-                    <button
-                      type="submit"
-                      className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer"
-                    >
-                      Apply
-                    </button>
-                  </form>
+                  <div className="space-y-1.5 pt-2">
+                    <form onSubmit={handleApplyCode} className="flex gap-2">
+                      <div className="relative flex-1">
+                        <Tag className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <input
+                          value={codeInput}
+                          onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
+                          placeholder="Promo code (e.g. WELCOME2000)"
+                          className="w-full pl-9 pr-3 py-2.5 rounded-full bg-black/40 border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#E11D48]"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer"
+                      >
+                        Apply
+                      </button>
+                    </form>
+                    {codeFeedback && (
+                      <div
+                        className={`text-[11px] px-2 ${
+                          codeFeedback.ok ? 'text-emerald-400' : 'text-amber-300'
+                        }`}
+                      >
+                        {codeFeedback.text}
+                      </div>
+                    )}
+                  </div>
                 </>
               )}
             </>
@@ -493,7 +549,7 @@ export const CartAndCheckoutDrawer: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setForm({ ...form, paymentChoice: 'gateway' })}
-                    className={`p-3 rounded-xl border text-left flex items-center justify-between text-xs cursor-pointer ${
+                    className={`p-3 rounded-xl border text-left space-y-0.5 text-xs cursor-pointer ${
                       form.paymentChoice === 'gateway'
                         ? 'bg-[#E11D48]/12 border-[#E11D48] text-white'
                         : 'bg-[#141923] border-white/10 text-slate-300'
@@ -501,8 +557,13 @@ export const CartAndCheckoutDrawer: React.FC = () => {
                   >
                     <span className="flex items-center gap-2 font-semibold">
                       <CreditCard className="w-4 h-4 text-rose-400" />
-                      UPI / Card / Netbanking ({siteSettings.checkoutPublic.mode === 'live' ? 'Live' : 'Instant Demo'})
+                      UPI / Cards / Netbanking
                     </span>
+                    <div className="text-[11px] text-slate-400 pl-6">
+                      {siteSettings.checkoutPublic.mode === 'live'
+                        ? 'Instant secured checkout with automated GST invoice'
+                        : 'Instant reservation checkout (gateway in test mode)'}
+                    </div>
                   </button>
                   <button
                     type="button"

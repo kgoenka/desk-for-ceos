@@ -13,32 +13,32 @@ Gstin: 08AAHCD4821K1Z5
 LegalEntity: VANTAGE Workspace Engineering Pvt. Ltd.
 
 [CAMPAIGN]
-Headline: New Year Build Sale · Up to ₹12,000 OFF complete setups + free insured shipping
+Headline: Up to ₹12,000 OFF complete setups + free insured shipping
 Subheadline: Save ₹3,000 above ₹65,000 · ₹7,500 above ₹95,000 · ₹12,000 above ₹1,35,000
 
 [HERO]
-Eyebrow: Sit-to-Stand Metal Desk with Magnetic Ecosystem
+Eyebrow: ACT I · THE MAIN TABLE
 Title: VANTAGE APEX Pro
-Subtitle: The most powerful cable management system on a standing desk. Dual brushless motors, Single-Cable Power Column, full-length hinged cable tray, and 100% magnetic SPCC steel chassis.
-PressQuote: "This is the sharpest, cleanest standing desk engineered for demanding creators, engineers, and leadership setups."
-PressSource: TECH HARDWARE REVIEW · EDITORS CHOICE
+Subtitle: One slab of solid matte steel. One hidden wall cord. Designed to look serene completely bare — and transform effortlessly with magnetic accessories as your work grows.
+PressQuote: "An architectural slab of steel that makes every wire disappear — effortlessly refined bare, and endlessly capable when accessorized."
+PressSource: INDUSTRIAL DESIGN REVIEW · EDITORS CHOICE
 
 [HIGHLIGHTS]
-Title: Engineered to keep every cable invisible and every tool within reach.
-H1Title: Millimeter-Precise Lift
-H1Body: From 650mm to 1,250mm at 36mm/s with 3 custom height presets.
-H2Title: Single-Cable Power Column
-H2Body: Power your entire setup with just one wall cord hidden inside the left leg.
-H3Title: Full-Length Cable Tray
-H3Body: Easy top-access hinged steel cover hides bulky surge strips and power bricks.
+Title: Before a single accessory, an extraordinary table.
+H1Title: Whisper-Quiet Dual Lift
+H1Body: Dual synchronized brushless motors glide from 650mm to 1,250mm at 36mm/s below 48 dB with 3 flush memory presets.
+H2Title: Single-Cable Power Column™
+H2Body: Power enters cleanly at the base of the left leg and emerges inside the hidden rear tray — powering your entire desk with one wall cord.
+H3Title: Full-Length Hinged Steel Tray
+H3Body: Soft-damped top-access rear steel lid hides bulky surge strips and power bricks without ever crawling underneath.
 H4Title: Magnetic Add-On Ecosystem
-H4Body: Snap anchors, sheaths, headphone hooks, and diffused RGB anywhere on steel.
-H5Title: FluxPad Magnetic Desk Mats
-H5Body: Swap leatherette, microsuede, or special collector artwork in seconds.
+H4Body: Snap cable anchors, leg sheaths, headphone hooks, and ambient light directly onto solid steel — zero adhesives.
+H5Title: FluxPad™ Magnetic Desk Mats
+H5Body: Dress the steel surface edge-to-edge in signature leatherette, microsuede, or special collector artwork in seconds.
 H6Title: Now in 4 Precision Sizes
-H6Body: From 1200mm Compact studios to 1968mm XXL command rigs.
-H7Title: SPCC Steel Durability
-H7Body: 120 kg load-tested frame built to stay rock-solid at standing height.
+H6Body: From 1200mm Compact studios to 1968mm XXL command rigs, in Obsidian Stealth Black and Arctic Pure White.
+H7Title: Solid Cold-Rolled Steel
+H7Body: Micro-textured matte SPCC steel rated to 120 kg stays rock-solid at standing height and completely magnetic across every inch.
 
 [TESTING]
 Title: Tried and tested. Again and again.
@@ -56,8 +56,8 @@ T3Body: Validated with multi-monitor stacks, full-tower suspended PCs, studio sp
 [FAQ]
 Q1: What is the difference between VANTAGE APEX Pro, CORE Evo, and MONO Metal?
 A1: APEX Pro is our flagship 100% full-metal sit-to-stand desk (650–1250mm) available in 4 sizes and Black/White with Single-Cable Power Column. CORE Evo is a soft-touch hybrid laminate sit-to-stand desk (720–1170mm) with dedicated magnetic zones. MONO Metal is a fixed 735mm full-metal desk supporting the reversible 1.5m L-Wing corner extension.
-Q2: Are FluxPad magnetic desk mats included or interchangeable?
-A2: FluxPad mats snap edge-to-edge on APEX Pro and MONO Metal desktops in seconds using brushed aluminum end sleeves. You can bundle one at a discount in the configurator or swap collector editions anytime.
+Q2: Can I buy just the bare table now and add magnetic accessories later?
+A2: Yes. Every VANTAGE metal desk is designed to look serene completely bare, and every FluxPad mat, OrbitArm monitor arm, VaultMount PC mount, and MagLink accessory can be snapped or clamped on anytime with zero drilling.
 Q3: Can I mount monitor arms without blocking the rear cable tray?
 A3: Yes. Every OrbitArm clamp drops cleanly inside the top opening from above, leaving the rear hinged cover fully operational.
 Q4: Does VaultMount move my PC tower up and down with the desk?
@@ -65,5 +65,5 @@ A4: Yes. VaultMount bolts directly to the left or right motorized leg column, su
 Q5: Is a GST Tax Invoice provided for corporate orders?
 A5: Yes. Every order generates a full 18% GST invoice (CGST+SGST for intra-state Rajasthan orders or IGST for other Indian states) with optional buyer GSTIN input.
 Q6: What is your warranty and delivery coverage?
-A6: All desks and AERO X chairs include a 5-year structural and motor warranty with insured dual-box pan-India delivery across major metros.
+A6: All desks and AERO X chairs include a 5-year structural and motor warranty, a 30-day home studio trial, and insured dual-box pan-India delivery across major metros.
 `;

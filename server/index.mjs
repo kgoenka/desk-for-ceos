@@ -35,7 +35,8 @@ const adminDb = getAdminFirestore(adminApp, firebaseConfig.firestoreDatabaseId);
 const PRIMARY_OWNER_EMAIL = 'goenka.kshitij@gmail.com';
 const DEFAULT_DRIVE_CMS_DOC_ID = '1X7c5Vo476pKXZeaXYBjhHWSPB-ZRA8zclClnXpSnvXE';
 const DEFAULT_DRIVE_CMS_FOLDER_ID = '1_xcLlnBLdnULC0D3IGkvo9aUzt-dS6Ai';
-const CANONICAL_CMS_SEED_SOURCE = 'vantage-v1-seed';
+const CANONICAL_CMS_SEED_SOURCE = 'vantage-v2-editorial';
+const MEDIA_MIGRATION_VERSION = 'v2-editorial';
 
 function loadCanonicalCmsFallback() {
   const backupPath = path.join(ROOT_DIR, 'backups', 'google-drive', 'desk-for-ceos-content.txt');
@@ -153,7 +154,8 @@ async function ensureInitialFirestoreSeed() {
     const isStaleSeed =
       !cmsSnap.exists ||
       existingData?.syncSource === 'initial-drive-seed' ||
-      existingData?.syncSource === 'initial-drive-seed-v2-simplified';
+      existingData?.syncSource === 'initial-drive-seed-v2-simplified' ||
+      existingData?.syncSource === 'vantage-v1-seed';
 
     if (isStaleSeed) {
       const nowIso = new Date().toISOString();
@@ -181,12 +183,38 @@ async function ensureInitialFirestoreSeed() {
 
     const pubRef = adminDb.collection('site_settings').doc('public');
     const pubSnap = await pubRef.get();
-    if (!pubSnap.exists) {
-      await pubRef.set({
-        cmsDocId: DEFAULT_DRIVE_CMS_DOC_ID,
-        cmsFolderId: DEFAULT_DRIVE_CMS_FOLDER_ID,
-        updatedAt: new Date().toISOString(),
-      });
+    const pubData = pubSnap.exists ? pubSnap.data() : null;
+    if (!pubSnap.exists || pubData?.mediaMigrationVersion !== MEDIA_MIGRATION_VERSION) {
+      await pubRef.set(
+        {
+          cmsDocId: DEFAULT_DRIVE_CMS_DOC_ID,
+          cmsFolderId: DEFAULT_DRIVE_CMS_FOLDER_ID,
+          mediaMigrationVersion: MEDIA_MIGRATION_VERSION,
+          theme: {
+            ...(pubData?.theme || {}),
+            showAnnouncementBar: false,
+          },
+          featureFlags: {
+            ...(pubData?.featureFlags || {}),
+            enableWhatsAppConcierge: false,
+          },
+          updatedAt: new Date().toISOString(),
+        },
+        { merge: true }
+      );
+      // Non-destructively update product studio image URLs without overwriting admin pricing/inventory edits
+      const existingProds = await adminDb.collection('products').get();
+      if (!existingProds.empty) {
+        const imgBatch = adminDb.batch();
+        const seedById = Object.fromEntries(SEED_PRODUCTS.map((p) => [p.id, p]));
+        for (const docSnap of existingProds.docs) {
+          const seedProd = seedById[docSnap.id];
+          if (seedProd && docSnap.data()?.image !== seedProd.image) {
+            imgBatch.set(docSnap.ref, { image: seedProd.image }, { merge: true });
+          }
+        }
+        await imgBatch.commit();
+      }
     }
 
     await seedVantageCatalogInFirestore(false);

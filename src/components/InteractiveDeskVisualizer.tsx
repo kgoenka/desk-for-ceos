@@ -88,11 +88,20 @@ export const InteractiveDeskVisualizer: React.FC<Props> = ({
 
   const legCls = isWhite ? 'bg-[#DCE0E6] border-slate-300' : 'bg-[#13171F] border-white/15';
 
-  const studioPhotoUrl = isWhite
-    ? '/images/vantage/apex-pro-white.jpg'
-    : setup.viewMode === 'tray'
+  const hasAnyAddons = Object.keys(setup.addons).length > 0 || Boolean(matProduct);
+
+  const studioPhotoUrl =
+    setup.viewMode === 'tray'
       ? '/images/vantage/cable-tray-cutaway.jpg'
-      : '/images/vantage/hero-apex-pro.jpg';
+      : isWhite
+        ? '/images/vantage/apex-pro-white.jpg'
+        : isEvo
+          ? '/images/vantage/core-evo-desk.jpg'
+          : isMono
+            ? '/images/vantage/mono-metal-lwing.jpg'
+            : hasAnyAddons
+              ? '/images/vantage/transformed-command-setup.jpg'
+              : '/images/vantage/bare-apex-hero.jpg';
 
   return (
     <div className="rounded-3xl border border-white/10 bg-[#0D1117] overflow-hidden shadow-2xl">
@@ -334,7 +343,7 @@ export const InteractiveDeskVisualizer: React.FC<Props> = ({
                   </div>
                 ) : (
                   <div className="h-14 flex items-center text-[11px] font-mono-spec text-slate-500">
-                    Add OrbitArm™ in Step 4 to mount displays
+                    Pure Bare Steel · Ready for Snap-On Modules
                   </div>
                 )}
 
@@ -410,7 +419,7 @@ export const InteractiveDeskVisualizer: React.FC<Props> = ({
               className="relative flex justify-between items-start transition-all duration-300 px-4"
               style={{
                 width: `${Math.max(58, widthPct - 10)}%`,
-                height: `${78 + Math.round(liftPx * 0.65)}px`,
+                height: `${94 + Math.round(liftPx * 0.65)}px`,
               }}
             >
               {/* Left Leg Column (Single-Cable Power Column) */}
@@ -443,10 +452,10 @@ export const InteractiveDeskVisualizer: React.FC<Props> = ({
               {/* Right Leg Column + VaultMount PC Tower */}
               <div className="relative h-full flex flex-col items-center">
                 {hasPcMount && (
-                  <div className="absolute -left-16 top-2 w-14 h-24 rounded-lg bg-gradient-to-b from-[#1D222B] to-[#0E1117] border border-white/20 shadow-2xl flex flex-col items-center justify-between p-1.5">
+                  <div className="absolute -left-14 top-1.5 w-12 h-[72px] rounded-lg bg-gradient-to-b from-[#1D222B] to-[#0E1117] border border-white/20 shadow-2xl flex flex-col items-center justify-between p-1.5">
                     <span className="w-full h-1 rounded-full bg-rose-500/70" />
-                    <span className="text-[8px] font-mono-spec text-slate-400 text-center">PC<br />MOUNT</span>
-                    <span className="w-4 h-4 rounded-full border border-white/20" />
+                    <span className="text-[7px] font-mono-spec text-slate-400 text-center leading-tight">PC<br />MOUNT</span>
+                    <span className="w-3 h-3 rounded-full border border-white/20" />
                   </div>
                 )}
                 <div className={`w-6 sm:w-7 h-full rounded-b border-x ${legCls} flex items-center justify-center`}>

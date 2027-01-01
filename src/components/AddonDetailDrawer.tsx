@@ -5,6 +5,7 @@ import { useSite } from '../context/SiteContext';
 import { useSetupStore } from '../store/useSetupStore';
 import {
   formatInr,
+  getMatPatternStyle,
   parseProductSpecs,
   parseProductVariants,
   resolveSkuStockBadge,
@@ -35,6 +36,15 @@ export const AddonDetailDrawer: React.FC = () => {
     }
   }, [activeDetailProductId]);
 
+  useEffect(() => {
+    if (!activeDetailProductId) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') openProductDetail(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeDetailProductId, openProductDetail]);
+
   if (!product) return null;
 
   const activeVariant = variants.find((v) => v.sku === selectedSku) || variants[0];
@@ -43,6 +53,7 @@ export const AddonDetailDrawer: React.FC = () => {
   const isDesk = product.type === 'desk';
   const isMat = product.type === 'mat';
   const isChair = product.type === 'chair';
+  const matStyle = isMat && activeVariant ? getMatPatternStyle(activeVariant.patternId) : null;
 
   const handleEquipInBuilder = () => {
     if (!activeVariant) return;
@@ -88,15 +99,32 @@ export const AddonDetailDrawer: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-xs">
-      <div className="w-full max-w-lg bg-[#0E1218] border-l border-white/10 h-full overflow-y-auto flex flex-col">
-        {/* Top image banner */}
-        <div className="relative h-64 bg-[#141923] shrink-0">
-          <img
-            src={product.image}
-            alt={product.name}
-            className="w-full h-full object-cover"
-          />
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-xs"
+      onClick={() => openProductDetail(null)}
+    >
+      <div
+        className="w-full max-w-lg bg-[#0E1218] border-l border-white/10 h-full overflow-y-auto flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Top image / material banner */}
+        <div
+          className="relative h-60 bg-[#141923] shrink-0 overflow-hidden"
+          style={isMat && matStyle ? { background: matStyle.background } : undefined}
+        >
+          {!isMat && (
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full h-full object-cover"
+            />
+          )}
+          {isMat && (
+            <>
+              <div className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-white/30 to-transparent" />
+              <div className="absolute inset-y-0 right-0 w-3 bg-gradient-to-l from-white/30 to-transparent" />
+            </>
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#0E1218] via-black/25 to-transparent" />
           <button
             type="button"

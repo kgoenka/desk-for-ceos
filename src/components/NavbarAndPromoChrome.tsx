@@ -6,7 +6,6 @@ import {
   LogIn,
   LogOut,
   Menu,
-  MessageCircle,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
@@ -17,37 +16,11 @@ import { useSite } from '../context/SiteContext';
 import { useSetupStore } from '../store/useSetupStore';
 import { formatInr } from '../data/vantageTypes';
 
-function useCountdown(targetIso?: string) {
-  const [left, setLeft] = useState({ d: '02', h: '20', m: '59', s: '54' });
-  useEffect(() => {
-    const tick = () => {
-      const target = targetIso ? new Date(targetIso).getTime() : Date.now() + 3 * 86400_000;
-      const diff = Math.max(0, target - Date.now());
-      const d = Math.floor(diff / 86400_000);
-      const h = Math.floor((diff % 86400_000) / 3600_000);
-      const m = Math.floor((diff % 3600_000) / 60_000);
-      const s = Math.floor((diff % 60_000) / 1000);
-      setLeft({
-        d: String(d).padStart(2, '0'),
-        h: String(h).padStart(2, '0'),
-        m: String(m).padStart(2, '0'),
-        s: String(s).padStart(2, '0'),
-      });
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, [targetIso]);
-  return left;
-}
-
 export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const {
     brand,
-    cms,
-    siteSettings,
     promotions,
     user,
     isAdmin,
@@ -72,10 +45,18 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
   const [nlStatus, setNlStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const [nlBusy, setNlBusy] = useState(false);
 
-  const activeCampaignPromo = promotions.find((p) => p.active && p.autoApply) || promotions[0];
-  const countdown = useCountdown(activeCampaignPromo?.endsAt);
-
   const cartCount = cart.reduce((acc, i) => acc + i.quantity, 0);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenu(false);
+        setOffersDrawerOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [setOffersDrawerOpen]);
 
   const handleCopyAndApply = (code: string) => {
     setPromoCode(code);
@@ -116,41 +97,12 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
     { label: 'Add-Ons', to: '/accessories' },
     { label: 'AERO X Chair', to: '/chairs' },
     { label: 'Compare', to: '/compare' },
-    { label: 'Orders', to: '/orders' },
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
-      {/* Top Campaign Countdown Bar */}
-      {siteSettings.theme.showAnnouncementBar && (
-        <div className="no-print bg-[#160A0F] border-b border-[#E11D48]/30 text-xs">
-          <div className="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-center sm:justify-between gap-2">
-            <div className="flex flex-wrap items-center justify-center gap-2 text-slate-200">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E11D48] text-white font-semibold text-[11px]">
-                <Sparkles className="w-3 h-3" /> SALE
-              </span>
-              <span className="font-medium">
-                {cms.campaign.Headline || 'Up to ₹12,000 OFF complete desk setups + free insured shipping'}
-              </span>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="font-mono-spec text-[11px] text-rose-300 bg-black/40 px-2.5 py-1 rounded-full border border-[#E11D48]/30">
-                Ends in {countdown.d}d : {countdown.h}h : {countdown.m}m : {countdown.s}s
-              </div>
-              <button
-                type="button"
-                onClick={() => setOffersDrawerOpen(true)}
-                className="text-white underline underline-offset-2 font-semibold hover:text-rose-300 transition cursor-pointer"
-              >
-                View Offers
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Primary Dark Glass Navigation */}
-      <header className="no-print sticky top-0 z-40 bg-[#090B0E]/90 backdrop-blur-xl border-b border-white/10">
+      {/* Clean Single-Row Dark Glass Navigation */}
+      <header className="no-print sticky top-0 z-40 bg-[#090B0E]/92 backdrop-blur-xl border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
             <span className="w-8 h-8 rounded-lg bg-[#E11D48] text-white flex items-center justify-center font-display font-bold text-sm shadow-lg shadow-rose-900/40">
@@ -170,7 +122,7 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
             {navLinks.map((lnk) => {
               const active =
                 lnk.to === '/'
-                  ? pathname === '/'
+                  ? pathname === '/' || pathname === '/pages/vantage-apex-pro'
                   : pathname.startsWith(lnk.to);
               return (
                 <Link
@@ -187,31 +139,35 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
               );
             })}
             <Link
-              to="/admin"
-              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium transition ${
-                pathname.startsWith('/admin')
-                  ? 'bg-[#E11D48]/20 text-rose-300 border border-[#E11D48]/40'
+              to="/orders"
+              className={`px-3.5 py-2 rounded-full text-xs font-medium transition ${
+                pathname.startsWith('/orders')
+                  ? 'bg-white/12 text-white'
                   : 'text-slate-400 hover:text-white hover:bg-white/6'
               }`}
             >
-              <ShieldCheck className="w-3.5 h-3.5" /> Admin
+              Orders
             </Link>
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium transition ${
+                  pathname.startsWith('/admin')
+                    ? 'bg-[#E11D48]/20 text-rose-300 border border-[#E11D48]/40'
+                    : 'text-rose-300/80 hover:text-rose-200 hover:bg-rose-500/10'
+                }`}
+              >
+                <ShieldCheck className="w-3.5 h-3.5" /> Admin
+              </Link>
+            )}
           </nav>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setIncludeGst(!includeGst)}
-              className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full border border-white/12 bg-white/5 text-[11px] font-medium text-slate-200 hover:border-white/25 transition cursor-pointer"
-            >
-              {includeGst ? 'Incl. 18% GST' : 'Excl. GST'}
-            </button>
-
             {user ? (
               <button
                 type="button"
                 onClick={() => signOut()}
-                title={`Signed in as ${user.email}`}
+                title={`Signed in as ${user.email} — click to sign out`}
                 className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/12 bg-white/5 text-xs text-slate-200 hover:bg-white/10 transition cursor-pointer"
               >
                 <span className={`w-2 h-2 rounded-full ${isAdmin ? 'bg-rose-400' : 'bg-emerald-400'}`} />
@@ -222,7 +178,7 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
               <button
                 type="button"
                 onClick={() => signIn().catch(() => {})}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/15 text-xs font-medium text-slate-200 hover:bg-white/10 transition cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/15 text-xs font-medium text-slate-200 hover:bg-white/10 transition cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" /> Sign in
               </button>
@@ -231,6 +187,7 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
             <button
               type="button"
               onClick={() => setCartOpen(true)}
+              aria-label="Open setup cart"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E11D48] hover:bg-[#BE123C] text-white text-xs font-semibold transition shadow-lg shadow-rose-950/50 cursor-pointer"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
@@ -243,7 +200,7 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
             <button
               type="button"
               onClick={() => setMobileMenu(true)}
-              aria-label="Open menu"
+              aria-label="Open navigation menu"
               className="lg:hidden p-2 rounded-full border border-white/15 text-slate-200 hover:bg-white/10 cursor-pointer"
             >
               <Menu className="w-4 h-4" />
@@ -254,14 +211,21 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
 
       {/* Mobile Navigation Drawer */}
       {mobileMenu && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-xs">
-          <div className="w-full max-w-xs bg-[#0E1218] border-l border-white/10 h-full p-6 flex flex-col justify-between">
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-xs"
+          onClick={() => setMobileMenu(false)}
+        >
+          <div
+            className="w-full max-w-xs bg-[#0E1218] border-l border-white/10 h-full p-6 flex flex-col justify-between"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <span className="font-display font-bold text-lg text-white">{brand.brandName}</span>
                 <button
                   type="button"
                   onClick={() => setMobileMenu(false)}
+                  aria-label="Close navigation menu"
                   className="p-2 rounded-full hover:bg-white/10 text-slate-300 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
@@ -285,22 +249,34 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
                   type="button"
                   onClick={() => {
                     setMobileMenu(false);
+                    navigate('/orders');
+                  }}
+                  className="w-full text-left px-4 py-3 rounded-xl text-sm text-slate-300 hover:bg-white/8 cursor-pointer"
+                >
+                  Orders &amp; Saved Builds
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenu(false);
                     navigate('/support');
                   }}
                   className="w-full text-left px-4 py-3 rounded-xl text-sm text-slate-300 hover:bg-white/8 cursor-pointer"
                 >
                   Assembly &amp; Warranty
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenu(false);
-                    navigate('/admin');
-                  }}
-                  className="w-full text-left px-4 py-3 rounded-xl text-sm text-rose-300 hover:bg-rose-500/10 cursor-pointer"
-                >
-                  Admin Panel
-                </button>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenu(false);
+                      navigate('/admin');
+                    }}
+                    className="w-full text-left px-4 py-3 rounded-xl text-sm text-rose-300 hover:bg-rose-500/10 cursor-pointer"
+                  >
+                    Admin Panel
+                  </button>
+                )}
               </div>
             </div>
             <div className="space-y-3 border-t border-white/10 pt-4">
@@ -333,18 +309,25 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
         </div>
       )}
 
-      {/* Slide-Over Offers & Promo Tiers Drawer */}
+      {/* Slide-Over Offers & Bundle Tiers Drawer */}
       {offersDrawerOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-xs">
-          <div className="w-full max-w-md bg-[#0E1218] border-l border-white/10 h-full p-6 overflow-y-auto flex flex-col gap-5">
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-xs"
+          onClick={() => setOffersDrawerOpen(false)}
+        >
+          <div
+            className="w-full max-w-md bg-[#0E1218] border-l border-white/10 h-full p-6 overflow-y-auto flex flex-col gap-5"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center gap-2">
                 <Tag className="w-4 h-4 text-[#E11D48]" />
-                <h2 className="font-display text-lg font-bold text-white">Active Offers &amp; Tiers</h2>
+                <h2 className="font-display text-lg font-bold text-white">Bundle Savings &amp; Codes</h2>
               </div>
               <button
                 type="button"
                 onClick={() => setOffersDrawerOpen(false)}
+                aria-label="Close offers drawer"
                 className="p-2 rounded-full hover:bg-white/10 text-slate-400 cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -354,7 +337,7 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
             <div className="p-4 rounded-2xl bg-[#1A0D13] border border-[#E11D48]/30 space-y-1.5 text-xs">
               <div className="font-semibold text-rose-300">Direct-to-Desk Pricing</div>
               <p className="text-slate-300 leading-relaxed">
-                Buying direct skips up to 25% in retail middlemen markups. Spend-tier discounts apply automatically at checkout and inside the Desk Configurator.
+                Buying direct removes retail distributor markups. Setup spend-tier savings apply automatically inside the Desk Configurator and Cart.
               </p>
             </div>
 
@@ -394,7 +377,7 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
                       >
                         {copiedCode === p.code ? (
                           <>
-                            <Check className="w-3.5 h-3.5 text-emerald-700" /> Applied!
+                            <Check className="w-3.5 h-3.5 text-emerald-700" /> Applied
                           </>
                         ) : (
                           <>
@@ -416,7 +399,7 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
               }}
               className="mt-auto w-full py-3 rounded-full bg-[#E11D48] hover:bg-[#BE123C] text-white text-xs font-semibold cursor-pointer"
             >
-              Build Your Setup &amp; Unlock Savings →
+              Build Your Desk Setup →
             </button>
           </div>
         </div>
@@ -425,20 +408,20 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
       {/* Main Content */}
       <main className="flex-1">{children}</main>
 
-      {/* Dark Industrial Footer + Newsletter Promo Capture */}
-      <footer className="no-print bg-[#06070A] border-t border-white/10 mt-16">
+      {/* Refined Architectural Footer */}
+      <footer className="no-print bg-[#06070A] border-t border-white/10 mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
-          {/* Newsletter band */}
-          <div className="rounded-3xl bg-gradient-to-r from-[#141923] via-[#1B1016] to-[#141923] border border-white/10 p-6 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          {/* Quiet Newsletter Invitation */}
+          <div className="rounded-3xl bg-gradient-to-r from-[#131720] via-[#171219] to-[#131720] border border-white/10 p-6 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-400">
-                <Sparkles className="w-3.5 h-3.5" /> FIRST SETUP PRIVILEGE
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-400">
+                <Sparkles className="w-3.5 h-3.5" /> Studio Dispatch
               </div>
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                Unlock ₹2,000 OFF your first build
+                ₹2,000 off your first VANTAGE setup
               </h3>
               <p className="text-xs sm:text-sm text-slate-400">
-                Get instant access to code <strong className="text-white">WELCOME2000</strong> plus early drops for Special Edition FluxPad™ mats and new magnetic add-ons.
+                Receive code <strong className="text-white">WELCOME2000</strong> plus early access to limited FluxPad™ editions and new magnetic hardware drops.
               </p>
             </div>
             <form onSubmit={handleNewsletter} className="w-full lg:w-auto flex flex-col sm:flex-row gap-2.5">
@@ -455,7 +438,7 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
                 disabled={nlBusy}
                 className="px-6 py-3 rounded-full bg-[#E11D48] hover:bg-[#BE123C] text-white text-xs font-semibold shrink-0 cursor-pointer disabled:opacity-60"
               >
-                {nlBusy ? 'Unlocking...' : 'GET CODE'}
+                {nlBusy ? 'Sending...' : 'Unlock Code'}
               </button>
             </form>
           </div>
@@ -503,7 +486,7 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
             </div>
 
             <div className="lg:col-span-3 space-y-2 text-xs">
-              <div className="font-semibold text-white mb-3">Ecosystem</div>
+              <div className="font-semibold text-white mb-3">Modular Ecosystem</div>
               {[
                 ['FluxPad™ Magnetic Desk Mats', '/accessories?cat=FluxPad'],
                 ['OrbitArm™ Monitor Arms', '/accessories?cat=Monitor'],
@@ -520,15 +503,15 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
             </div>
 
             <div className="lg:col-span-3 space-y-2 text-xs text-slate-400">
-              <div className="font-semibold text-white mb-3">Support &amp; Studio</div>
+              <div className="font-semibold text-white mb-3">Studio &amp; Support</div>
               <div>{brand.studioAddress}</div>
               <div className="text-white font-medium pt-1">{brand.conciergePhone}</div>
               <div>{brand.conciergeEmail}</div>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link to="/support" className="hover:text-white">Assembly &amp; Warranty</Link>
-                <Link to="/orders" className="hover:text-white">Track Orders</Link>
-                <Link to="/privacy" className="hover:text-white">Privacy</Link>
-                <Link to="/admin" className="hover:text-rose-300">Admin</Link>
+                <Link to="/orders" className="hover:text-white">Orders &amp; Invoices</Link>
+                <Link to="/privacy" className="hover:text-white">Privacy &amp; Terms</Link>
+                <Link to="/admin" className="text-slate-500 hover:text-rose-300">Admin</Link>
               </div>
             </div>
           </div>
@@ -537,27 +520,19 @@ export const NavbarAndPromoChrome: React.FC<{ children: React.ReactNode }> = ({ 
             <div>
               © {new Date().getFullYear()} {brand.legalEntity} · GSTIN: {brand.gstin}
             </div>
-            <div>{brand.taxSpec}</div>
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setIncludeGst(!includeGst)}
+                className="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer"
+              >
+                Display prices: {includeGst ? 'Incl. 18% GST' : 'Excl. GST'}
+              </button>
+              <span>{brand.taxSpec}</span>
+            </div>
           </div>
         </div>
       </footer>
-
-      {/* WhatsApp Support Pill */}
-      {siteSettings.featureFlags.enableWhatsAppConcierge && brand.whatsAppNumber && (
-        <a
-          href={`https://wa.me/${brand.whatsAppNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-            'Hi VANTAGE team — I have a question about building my APEX Pro desk setup.'
-          )}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`no-print fixed ${
-            pathname.startsWith('/configure') ? 'bottom-24' : 'bottom-4'
-          } right-4 z-30 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#11151C] border border-white/15 text-white shadow-xl text-xs font-medium hover:border-emerald-400/60 transition`}
-        >
-          <MessageCircle className="w-4 h-4 text-emerald-400" />
-          <span className="hidden sm:inline">Support Chat</span>
-        </a>
-      )}
     </div>
   );
 };

@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { SiteProvider } from './context/SiteContext';
 import { NavbarAndPromoChrome } from './components/NavbarAndPromoChrome';
 import { AddonDetailDrawer } from './components/AddonDetailDrawer';
@@ -12,9 +12,18 @@ import { CompareDesksPage } from './pages/CompareDesksPage';
 import { OrdersPage, PrivacyPage, SupportPage } from './pages/OrdersAndSupportPages';
 import { AdminPanelPage } from './pages/AdminPanelPage';
 
+const ScrollToTop: React.FC = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname]);
+  return null;
+};
+
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <SiteProvider>
         <NavbarAndPromoChrome>
           <Routes>

@@ -139,7 +139,7 @@ export const SEED_PRODUCTS = [
     description:
       'Our flagship dual-motor steel standing desk engineered to eliminate cable mess. Power your desk and every monitor, PC, and charger from one wall cord routed internally through the left leg column. 100% magnetic SPCC steel chassis, rear hinged top-access cable tray, flush backlit height controller with 3 presets, and 120 kg load rating.',
     badge: 'BESTSELLER',
-    image: '/images/vantage/hero-apex-pro.jpg',
+    image: '/images/vantage/bare-apex-hero.jpg',
     basePriceInr: 58900,
     compareAtPriceInr: 70900,
     bundlePriceInr: 58900,
@@ -181,7 +181,7 @@ export const SEED_PRODUCTS = [
     description:
       'Brings our Single-Cable Power Column™ and flush edge control panel to a softer, ultra-matte hybrid two-tone desk. Pairs a fingerprint-resistant soft-touch working surface with a full-length steel rear clamp spine and under-slung cable cavity.',
     badge: 'POPULAR',
-    image: '/images/vantage/hero-apex-pro.jpg',
+    image: '/images/vantage/core-evo-desk.jpg',
     basePriceInr: 49900,
     compareAtPriceInr: 59900,
     bundlePriceInr: 49900,
@@ -215,7 +215,7 @@ export const SEED_PRODUCTS = [
     description:
       'Our original architectural steel desk calibrated to a neutral 735mm posture height with +20mm manual leveling feet. Delivers the exact same 100% magnetic steel deck, full-length rear hinged cable tray, and FluxPad™ ecosystem compatibility — plus supports the reversible L-Wing™ extension.',
     badge: 'VALUE',
-    image: '/images/vantage/cable-tray-cutaway.jpg',
+    image: '/images/vantage/mono-metal-lwing.jpg',
     basePriceInr: 39900,
     compareAtPriceInr: 47900,
     bundlePriceInr: 39900,
@@ -522,7 +522,7 @@ export const SEED_PRODUCTS = [
     description:
       'Installs directly into the rear hinged cable tray opening from above — zero crawling underneath the desk. Concealed cable routing channels inside both joints.',
     badge: 'BESTSELLER',
-    image: '/images/vantage/accessories-ecosystem.jpg',
+    image: '/images/vantage/monitor-arms-studio.jpg',
     basePriceInr: 13900,
     compareAtPriceInr: 16500,
     bundlePriceInr: 12500,
@@ -552,7 +552,7 @@ export const SEED_PRODUCTS = [
     description:
       'Single slim stem holds two 34" monitors flush side-by-side with full swivel, tilt, portrait rotation, and zero collision with the rear hinged cable tray.',
     badge: 'BESTSELLER',
-    image: '/images/vantage/hero-apex-pro.jpg',
+    image: '/images/vantage/monitor-arms-studio.jpg',
     basePriceInr: 23900,
     compareAtPriceInr: 27900,
     bundlePriceInr: 21500,
@@ -581,7 +581,7 @@ export const SEED_PRODUCTS = [
     description:
       'Engineered with a hardened steel tilt head and twin-spring shaft specifically for flagship 49" and 57" curved ultrawide displays without sag.',
     badge: 'NEW',
-    image: '/images/vantage/accessories-ecosystem.jpg',
+    image: '/images/vantage/transformed-command-setup.jpg',
     basePriceInr: 26900,
     compareAtPriceInr: 31500,
     bundlePriceInr: 24500,
@@ -610,7 +610,7 @@ export const SEED_PRODUCTS = [
     description:
       'Rigid vertical extrusion column built for traders, editors, and streamers running stacked dual or quad monitor arrays.',
     badge: '',
-    image: '/images/vantage/hero-apex-pro.jpg',
+    image: '/images/vantage/transformed-command-setup.jpg',
     basePriceInr: 32900,
     compareAtPriceInr: 37900,
     bundlePriceInr: 29900,
@@ -638,7 +638,7 @@ export const SEED_PRODUCTS = [
     description:
       'Floats any 13"–17.3" laptop right next to your main monitor with rubberized bumper stops and full airflow cutouts. Requires OrbitArm™ Single or Dual.',
     badge: '',
-    image: '/images/vantage/apex-pro-white.jpg',
+    image: '/images/vantage/monitor-arms-studio.jpg',
     basePriceInr: 4900,
     compareAtPriceInr: 5900,
     bundlePriceInr: 4200,
@@ -666,7 +666,7 @@ export const SEED_PRODUCTS = [
     description:
       'Precision curved optical lens lights your FluxPad™ workspace with zero screen reflection. Includes weighted wireless rotary puck for brightness and 2700K–6500K color temperature.',
     badge: 'NEW',
-    image: '/images/vantage/accessories-ecosystem.jpg',
+    image: '/images/vantage/monitor-arms-studio.jpg',
     basePriceInr: 9900,
     compareAtPriceInr: 11900,
     bundlePriceInr: 8900,
@@ -695,7 +695,7 @@ export const SEED_PRODUCTS = [
     description:
       'Reclaims prime desktop space underneath for audio interfaces, Stream Decks, tablets, and notebooks while clamping cleanly clear of the hinged cable tray.',
     badge: 'BESTSELLER',
-    image: '/images/vantage/apex-pro-white.jpg',
+    image: '/images/vantage/monitor-arms-studio.jpg',
     basePriceInr: 9900,
     compareAtPriceInr: 12000,
     bundlePriceInr: 8500,
@@ -724,7 +724,7 @@ export const SEED_PRODUCTS = [
     description:
       'Bolts directly onto either motorized leg column so your tower floats off the floor and moves seamlessly during sit-stand transitions — zero cable pulling.',
     badge: 'BESTSELLER',
-    image: '/images/vantage/hero-apex-pro.jpg',
+    image: '/images/vantage/mounts-audio-studio.jpg',
     basePriceInr: 8900,
     compareAtPriceInr: 10900,
     bundlePriceInr: 7900,
@@ -754,7 +754,7 @@ export const SEED_PRODUCTS = [
     description:
       'Hugs below your monitor line-of-sight on camera with silent damped hinges and hidden magnetic cable channel.',
     badge: 'NEW',
-    image: '/images/vantage/accessories-ecosystem.jpg',
+    image: '/images/vantage/mounts-audio-studio.jpg',
     basePriceInr: 10900,
     compareAtPriceInr: 12900,
     bundlePriceInr: 9900,
@@ -782,7 +782,7 @@ export const SEED_PRODUCTS = [
     description:
       'Decouples studio bookshelf monitors from the desk chassis with silicone damping pads and adjustable toe-in angle.',
     badge: 'NEW',
-    image: '/images/vantage/accessories-ecosystem.jpg',
+    image: '/images/vantage/mounts-audio-studio.jpg',
     basePriceInr: 10900,
     compareAtPriceInr: 12900,
     bundlePriceInr: 9900,
@@ -810,7 +810,7 @@ export const SEED_PRODUCTS = [
     description:
       'Seamlessly bolts onto either side of the VANTAGE MONO Metal desk to create an expansive L-shaped command cockpit for consoles, displays, or workbooks.',
     badge: '',
-    image: '/images/vantage/cable-tray-cutaway.jpg',
+    image: '/images/vantage/mono-metal-lwing.jpg',
     basePriceInr: 34900,
     compareAtPriceInr: 39900,
     bundlePriceInr: 31900,
@@ -838,7 +838,7 @@ export const SEED_PRODUCTS = [
     description:
       'Padded silicone-lined steel cradle snaps firmly beneath the front lip or side frame of any magnetic VANTAGE desk. Supports heavy planar-magnetic headsets.',
     badge: 'BESTSELLER',
-    image: '/images/vantage/accessories-ecosystem.jpg',
+    image: '/images/vantage/mounts-audio-studio.jpg',
     basePriceInr: 2490,
     compareAtPriceInr: 3200,
     bundlePriceInr: 1990,
@@ -975,7 +975,7 @@ export const SEED_PRODUCTS = [
     description:
       'Zero adhesive tape required. 123 addressable diffused LEDs inside a magnetic silicone track deliver velvety bias lighting synced across Matter, Wi-Fi, or onboard touch presets.',
     badge: 'POPULAR',
-    image: '/images/vantage/accessories-ecosystem.jpg',
+    image: '/images/vantage/transformed-command-setup.jpg',
     basePriceInr: 6990,
     compareAtPriceInr: 8490,
     bundlePriceInr: 5990,

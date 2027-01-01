@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { addDoc, collection } from 'firebase/firestore';
 import {
   AlertTriangle,
@@ -60,13 +60,13 @@ export const ConfigureDeskPage: React.FC = () => {
   } = useSetupStore();
 
   const [savingBuild, setSavingBuild] = useState(false);
-  const [saveToast, setSaveToast] = useState<string | null>(null);
+  const [saveToast, setSaveToast] = useState<{ text: string; saved?: boolean } | null>(null);
 
   useEffect(() => {
     if (routeDeskId && productsById[routeDeskId]?.type === 'desk') {
       updateSetup({ deskId: routeDeskId });
     }
-  }, [routeDeskId]);
+  }, [routeDeskId, productsById, updateSetup]);
 
   const steps = useMemo(() => parseCustomizationSteps(customizationConfig), [customizationConfig]);
   const rules = useMemo(() => parseCompatibilityRules(customizationConfig), [customizationConfig]);
@@ -246,9 +246,9 @@ export const ConfigureDeskPage: React.FC = () => {
         totalInclGstInr: Math.round(pricing.netAfterPromo * 1.18),
         createdAt: new Date().toISOString(),
       });
-      setSaveToast('Saved to My Orders & Saved Builds!');
+      setSaveToast({ text: 'Saved to your Orders & Saved Setups.', saved: true });
     } catch (err: any) {
-      setSaveToast(err?.message || 'Sign in to save your setup.');
+      setSaveToast({ text: err?.message || 'Sign in with Google to save your setup.' });
     } finally {
       setSavingBuild(false);
     }
@@ -265,6 +265,64 @@ export const ConfigureDeskPage: React.FC = () => {
 
   const activeStepMeta = steps.find((s) => s.step === setup.step) || steps[0];
 
+  const applyStarterPreset = (preset: 'pure' | 'executive' | 'creator' | 'command') => {
+    if (preset === 'pure') {
+      updateSetup({
+        deskId: 'vantage-apex-pro',
+        sizeId: 'xl',
+        colorId: 'black',
+        matProductId: null,
+        addons: {},
+        chairEnabled: false,
+        step: 1,
+      });
+    } else if (preset === 'executive') {
+      updateSetup({
+        deskId: 'vantage-apex-pro',
+        sizeId: 'xl',
+        colorId: 'black',
+        matProductId: 'fluxpad-obsidian-leatherette',
+        addons: {
+          'orbitarm-dual': { productId: 'orbitarm-dual', sku: 'ORB-2-BLK', qty: 1 },
+          'elevatedeck-riser': { productId: 'elevatedeck-riser', sku: 'ELV-RISER-BLK', qty: 1 },
+          'lumaarc-light-bar': { productId: 'lumaarc-light-bar', sku: 'LUM-BAR', qty: 1 },
+          'maglink-bundle-xl': { productId: 'maglink-bundle-xl', sku: 'MGL-XL-BLK', qty: 1 },
+        },
+        chairEnabled: false,
+      });
+    } else if (preset === 'creator') {
+      updateSetup({
+        deskId: 'vantage-apex-pro',
+        sizeId: 'xl',
+        colorId: 'black',
+        matProductId: 'fluxpad-forged-carbon',
+        addons: {
+          'orbitarm-heavy-duty': { productId: 'orbitarm-heavy-duty', sku: 'ORB-HD-BLK', qty: 1 },
+          'voxarm-boom': { productId: 'voxarm-boom', sku: 'VOX-MIC', qty: 1 },
+          'acoustimount-speakers': { productId: 'acoustimount-speakers', sku: 'ACO-SPK', qty: 1 },
+          'chromastrip-rgb': { productId: 'chromastrip-rgb', sku: 'CHR-RGB', qty: 1 },
+        },
+        chairEnabled: false,
+      });
+    } else {
+      updateSetup({
+        deskId: 'vantage-apex-pro',
+        sizeId: 'xl',
+        colorId: 'black',
+        matProductId: 'fluxpad-obsidian-leatherette',
+        addons: {
+          'orbitarm-dual': { productId: 'orbitarm-dual', sku: 'ORB-2-BLK', qty: 1 },
+          'elevatedeck-riser': { productId: 'elevatedeck-riser', sku: 'ELV-RISER-BLK', qty: 1 },
+          'lumaarc-light-bar': { productId: 'lumaarc-light-bar', sku: 'LUM-BAR', qty: 1 },
+          'vaultmount-pc-mount': { productId: 'vaultmount-pc-mount', sku: 'VLT-PC', qty: 1 },
+          'maghook-headphone': { productId: 'maghook-headphone', sku: 'MHK-HP-BLK', qty: 1 },
+          'chromastrip-rgb': { productId: 'chromastrip-rgb', sku: 'CHR-RGB', qty: 1 },
+        },
+        chairEnabled: true,
+      });
+    }
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-32 space-y-6">
       <SeoHead />
@@ -278,6 +336,9 @@ export const ConfigureDeskPage: React.FC = () => {
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
             Build Your {deskProduct?.name || 'VANTAGE Setup'}
           </h1>
+          <p className="text-xs text-slate-400 mt-1">
+            Begin with the pure steel table, then snap on only the modular accessories you need.
+          </p>
         </div>
         <div className="flex items-center gap-2 text-xs">
           <button
@@ -292,14 +353,41 @@ export const ConfigureDeskPage: React.FC = () => {
             onClick={resetSetup}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/15 text-slate-400 hover:text-white cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" /> Reset
+            <RotateCcw className="w-3.5 h-3.5" /> Start Bare
           </button>
         </div>
       </div>
 
+      {/* Quick Starter Presets */}
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-slate-500 mr-1">Quick Presets:</span>
+        {(
+          [
+            ['pure', '01 · Pure Table'],
+            ['executive', '02 · Executive Focus'],
+            ['creator', '03 · Creator Studio'],
+            ['command', '04 · Ultimate Command'],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => applyStarterPreset(id)}
+            className="px-3 py-1.5 rounded-full bg-[#11151C] border border-white/12 text-slate-300 hover:text-white hover:border-[#E11D48]/60 transition cursor-pointer"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       {saveToast && (
-        <div className="px-4 py-2.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-300 font-medium">
-          {saveToast}
+        <div className="px-4 py-2.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-300 font-medium flex flex-wrap items-center justify-between gap-2">
+          <span>{saveToast.text}</span>
+          {saveToast.saved && (
+            <Link to="/orders" className="underline font-semibold text-white">
+              View Saved Setups →
+            </Link>
+          )}
         </div>
       )}
 
@@ -663,7 +751,7 @@ export const ConfigureDeskPage: React.FC = () => {
                             >
                               {variants.map((v) => (
                                 <option key={v.sku} value={v.sku}>
-                                  {v.label.split(' ')[0]}
+                                  {v.label.replace('Obsidian Stealth ', '').replace('Arctic Pure ', '')}
                                 </option>
                               ))}
                             </select>

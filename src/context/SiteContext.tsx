@@ -101,16 +101,16 @@ export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
     accentBrass: '#E11D48',
     displayFont: 'Space Grotesk',
     defaultIncludeGst: false,
-    showAnnouncementBar: true,
+    showAnnouncementBar: false,
   },
   seo: {
     siteTitle: 'VANTAGE — APEX Pro Sit-to-Stand Metal Desk & Magnetic Ecosystem',
     siteDescription:
-      'Dual-motor SPCC steel standing desk with Single-Cable Power Column, full-length hinged cable tray, FluxPad magnetic desk mats, and modular magnetic add-ons.',
+      'Sculpted from solid SPCC steel with a concealed single-cable power column, whisper-quiet dual lift, and a modular magnetic ecosystem built to evolve with you.',
     keywords:
-      'standing desk India, metal gaming desk, magnetic desk mat, monitor arm, sit stand desk, cable management desk, ergonomic chair India',
+      'standing desk India, metal desk, magnetic desk mat, monitor arm, sit stand desk, cable management desk, ergonomic chair India',
     canonicalBaseUrl: 'https://deskforceos.cloud.run',
-    ogImageUrl: '/images/vantage/hero-apex-pro.jpg',
+    ogImageUrl: '/images/vantage/bare-apex-hero.jpg',
     robotsPolicy: 'index, follow',
     googleSiteVerification: '',
     enableJsonLdSchema: true,
@@ -118,12 +118,12 @@ export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
       '/': {
         title: 'VANTAGE APEX Pro | Sit-to-Stand Metal Desk & Magnetic Ecosystem',
         description:
-          'Millimeter-precise 650–1,250mm standing desk with Single-Cable Power Column, full-length hinged tray, and 18+ modular magnetic accessories.',
+          'One slab of solid steel. Zero visible wires. Start with the pure VANTAGE APEX Pro standing desk, then evolve it with snap-on magnetic accessories.',
       },
       '/configure': {
         title: 'Build Your Desk Setup | VANTAGE Configurator',
         description:
-          'Customize your VANTAGE desk size, color, FluxPad magnetic desk mat, monitor arms, PC mount, smart RGB lighting, and AERO X ergonomic chair.',
+          'Start with your pure VANTAGE metal desk, then customize size, finish, FluxPad magnetic mat, monitor arms, PC mount, and ergonomic chair.',
       },
       '/accessories': {
         title: 'Magnetic Add-Ons & FluxPad™ Desk Mats | VANTAGE Store',
@@ -160,7 +160,7 @@ export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
   featureFlags: {
     enableDirectCheckout: true,
     enableAiErgonomicAudit: true,
-    enableWhatsAppConcierge: true,
+    enableWhatsAppConcierge: false,
     enable3dSnapshotInBom: false,
     enableMarqueeAutoScroll: true,
   },

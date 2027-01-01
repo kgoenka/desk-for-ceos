@@ -37,9 +37,19 @@ export const ChairsPage: React.FC = () => {
   const stockBadge = resolveSkuStockBadge(activeVariant ? inventoryBySku[activeVariant.sku] : undefined);
 
   const handleApplyRecommendation = () => {
-    const match = variants.find((v) => v.sizeId === recommendedSize);
+    const matchSameFinish = variants.find(
+      (v) => v.sizeId === recommendedSize && activeVariant && v.colorId === activeVariant.colorId
+    );
+    const match = matchSameFinish || variants.find((v) => v.sizeId === recommendedSize);
     if (match) setSelectedSku(match.sku);
   };
+
+  const sizeGuideLabel =
+    recommendedSize === 'small'
+      ? 'Small (≤169 cm · <90 kg)'
+      : recommendedSize === 'xl'
+        ? 'XL (186–205 cm · up to 160 kg)'
+        : 'Regular (170–185 cm · <105 kg)';
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
@@ -67,6 +77,31 @@ export const ChairsPage: React.FC = () => {
               </div>
             ))}
           </div>
+
+          {/* 3-Size Ergonomic Fit Guide */}
+          <div className="surface-dark rounded-2xl p-5 space-y-3">
+            <div className="text-xs font-semibold text-white">AERO X Size Guide</div>
+            <div className="grid grid-cols-3 gap-2.5 text-[11px]">
+              {[
+                ['small', 'Small', '≤ 169 cm', '< 90 kg'],
+                ['regular', 'Regular', '170 – 185 cm', '< 105 kg'],
+                ['xl', 'XL', '186 – 205 cm', 'Up to 160 kg'],
+              ].map(([sid, title, h, w]) => (
+                <div
+                  key={sid}
+                  className={`p-3 rounded-xl border ${
+                    recommendedSize === sid
+                      ? 'bg-[#E11D48]/12 border-[#E11D48]/60 text-white'
+                      : 'bg-black/30 border-white/8 text-slate-400'
+                  }`}
+                >
+                  <div className="font-bold text-white">{title}</div>
+                  <div className="font-mono-spec mt-1">{h}</div>
+                  <div className="text-[10px] opacity-80">{w}</div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="lg:col-span-6 space-y-6">
@@ -80,12 +115,12 @@ export const ChairsPage: React.FC = () => {
 
           {/* Interactive Size Recommender */}
           <div className="p-5 rounded-2xl bg-[#11151C] border border-white/10 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-white">
                 <Ruler className="w-4 h-4 text-rose-400" /> Find Your Chair Size
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold uppercase">
-                Recommended: {recommendedSize}
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">
+                Recommended: {sizeGuideLabel}
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">

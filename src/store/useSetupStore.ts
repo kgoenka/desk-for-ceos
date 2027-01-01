@@ -73,13 +73,8 @@ const DEFAULT_SETUP: SetupConfigState = {
   deskId: 'vantage-apex-pro',
   sizeId: 'xl',
   colorId: 'black',
-  matProductId: 'fluxpad-obsidian-leatherette',
-  addons: {
-    'orbitarm-dual': { productId: 'orbitarm-dual', sku: 'ORB-2-BLK', qty: 1 },
-    'vaultmount-pc-mount': { productId: 'vaultmount-pc-mount', sku: 'VLT-PC', qty: 1 },
-    'maghook-headphone': { productId: 'maghook-headphone', sku: 'MHK-HP-BLK', qty: 1 },
-    'chromastrip-rgb': { productId: 'chromastrip-rgb', sku: 'CHR-RGB', qty: 1 },
-  },
+  matProductId: null,
+  addons: {},
   chairEnabled: false,
   chairSku: 'ARX-R-NEO-BLK',
   heightMm: 750,
@@ -213,7 +208,7 @@ export const useSetupStore = create<SetupStoreState>()(
       clearCart: () => set({ cart: [] }),
     }),
     {
-      name: 'vantage-workspace-store-v1',
+      name: 'vantage-workspace-store-v2',
       partialize: (state) => ({
         persistedAt: state.persistedAt,
         includeGst: state.includeGst,
