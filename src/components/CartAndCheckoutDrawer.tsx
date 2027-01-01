@@ -513,6 +513,10 @@ export const CartAndCheckoutDrawer: React.FC = () => {
               </div>
             </div>
 
+            <div className="text-[11px] text-[#78716C] text-center">
+              Free insured pan-India delivery · 5-year warranty · 18% GST invoice included
+            </div>
+
             {step === 'cart' ? (
               <button
                 type="button"

@@ -214,7 +214,7 @@ export const SEED_PRODUCTS = [
     description:
       'Bolts directly into the under-desk steel rail so your desktop PC tower stays completely off the floor, safe from dust, and moves up and down in unison with your desk — zero pulled cables.',
     badge: 'ESSENTIAL',
-    image: '/images/desk/addon-cpu-file.jpg',
+    image: '/images/desk/addon-cpu-rack.jpg',
     basePriceInr: 6900,
     compareAtPriceInr: 7900,
     bundlePriceInr: 5900,
@@ -314,7 +314,7 @@ export const SEED_PRODUCTS = [
     description:
       'Keep A4 folders, client briefs, leather notebooks, and tablets within arm’s reach while keeping your desktop completely clear. Powder-coated matte steel with removable vertical dividers and soft felt base.',
     badge: 'ORGANIZATION',
-    image: '/images/desk/addon-cpu-file.jpg',
+    image: '/images/desk/addon-file-rack.jpg',
     basePriceInr: 5400,
     compareAtPriceInr: 6400,
     bundlePriceInr: 4600,
@@ -400,7 +400,7 @@ export const SEED_PRODUCTS = [
     description:
       'Mounts flush beneath the front desktop without intruding on knee clearance. Smooth telescopic ball-bearing slides reveal organized felt-lined compartments for pens, SSDs, adapters, and eyewear.',
     badge: 'ESSENTIAL',
-    image: '/images/desk/addon-full-setup.jpg',
+    image: '/images/desk/addon-utility-drawer.jpg',
     basePriceInr: 6400,
     compareAtPriceInr: 7400,
     bundlePriceInr: 5500,

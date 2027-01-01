@@ -157,11 +157,11 @@ export function parseCustomizationSteps(cfg: CustomizationConfig): Customization
 
 export function parseCompatibilityRules(cfg: CustomizationConfig): CompatibilityRules {
   const defaults: CompatibilityRules = {
-    fluxpadAllowedDesks: ['vantage-apex-pro', 'vantage-mono-metal'],
-    whiteChassisAllowedDesks: ['vantage-apex-pro'],
-    laptopMountRequiresAnyArm: ['orbitarm-single', 'orbitarm-dual'],
-    lWingAllowedDesks: ['vantage-mono-metal'],
-    maxMonitorArmsBySize: { compact: 1, regular: 2, xl: 3, xxl: 3 },
+    fluxpadAllowedDesks: [],
+    whiteChassisAllowedDesks: [],
+    laptopMountRequiresAnyArm: [],
+    lWingAllowedDesks: [],
+    maxMonitorArmsBySize: { regular: 2, xl: 3 },
   };
   try {
     const parsed = JSON.parse(cfg.compatibilityRulesJson);
@@ -295,56 +295,6 @@ export function evaluateBestPromo(
     nextTier,
     amountToNextTier: nextTier ? Math.max(0, nextTier.minSpendInr - subtotalInr) : 0,
   };
-}
-
-export function getMatPatternStyle(patternId: string): {
-  background: string;
-  accentLine?: string;
-} {
-  switch (patternId) {
-    case 'arctic-ash':
-      return { background: 'linear-gradient(135deg, #D8DCE2 0%, #C7CDD6 100%)' };
-    case 'microsuede':
-      return { background: 'linear-gradient(135deg, #323842 0%, #242931 100%)' };
-    case 'espresso':
-      return { background: 'linear-gradient(135deg, #5B3D2E 0%, #3E281D 100%)' };
-    case 'carbon':
-      return {
-        background:
-          'repeating-linear-gradient(45deg, #1E222A 0px, #1E222A 4px, #2B303A 4px, #2B303A 8px)',
-      };
-    case 'cyber':
-      return {
-        background:
-          'linear-gradient(125deg, #17131E 0%, #23192D 60%, #3B1221 100%)',
-        accentLine: '#E11D48',
-      };
-    case 'sumie':
-      return {
-        background:
-          'radial-gradient(circle at 75% 45%, rgba(225,29,72,0.55), transparent 55%), linear-gradient(135deg, #1E191B 0%, #32151B 100%)',
-        accentLine: '#F43F5E',
-      };
-    case 'orbital':
-      return {
-        background:
-          'radial-gradient(circle at 30% 35%, rgba(96,165,250,0.35), transparent 55%), linear-gradient(135deg, #0E172A 0%, #172542 100%)',
-        accentLine: '#60A5FA',
-      };
-    case 'topo':
-      return {
-        background:
-          'repeating-radial-gradient(circle at 40% 60%, #1D2129 0px, #1D2129 10px, #292F3A 11px, #1D2129 12px)',
-      };
-    case 'solaris':
-      return {
-        background:
-          'linear-gradient(135deg, #171614 0%, #2B2416 65%, #4A391A 100%)',
-        accentLine: '#F59E0B',
-      };
-    default:
-      return { background: 'linear-gradient(135deg, #1A1D24 0%, #121419 100%)' };
-  }
 }
 
 export const INDIAN_STATES = [

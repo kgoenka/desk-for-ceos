@@ -13,7 +13,6 @@ import { useSetupStore } from '../store/useSetupStore';
 import {
   DESK_FINISHES,
   formatInr,
-  getDeskPhotoForConfig,
   parseProductVariants,
   type DeskFinishId,
   type DeskShapeId,
@@ -26,7 +25,6 @@ export const HomePage: React.FC = () => {
   const { includeGst, updateSetup, openProductDetail } = useSetupStore();
 
   const [activeFinish, setActiveFinish] = useState<DeskFinishId>('walnut');
-  const [heroShape, setHeroShape] = useState<DeskShapeId>('standard');
 
   const finishObj = DESK_FINISHES.find((f) => f.id === activeFinish) || DESK_FINISHES[0];
   const standardDesk = productsById['desk-standard'];
@@ -59,48 +57,60 @@ export const HomePage: React.FC = () => {
       <SeoHead />
 
       {/* ================================================================= */}
-      {/* 1. CLEAN ARCHITECTURAL HERO — INTRODUCING THE BASE DESK           */}
+      {/* 1. ABOVE-THE-FOLD ARCHITECTURAL HERO — INTRODUCING THE BASE DESK  */}
       {/* ================================================================= */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24 space-y-10">
-        <div className="max-w-3xl space-y-5">
-          <div className="text-xs font-mono-spec uppercase tracking-[0.2em] text-[#8A5A36]">
-            {cms.hero.Eyebrow || 'The Base Desk'}
-          </div>
-          <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-[#141413] leading-[1.06]">
-            {cms.hero.Title || 'Solid natural surfaces. Precision motion beneath.'}
-          </h1>
-          <p className="text-base sm:text-lg text-[#57534E] leading-relaxed max-w-2xl">
-            {cms.hero.Subtitle ||
-              'Start with a timeless sit-to-stand desk crafted in solid hardwood, sustainable bamboo, matte Fenix, or honed sintered stone — then add only the modular accessories your work calls for.'}
-          </p>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 lg:pt-12 lg:pb-16 space-y-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-5 space-y-5">
+            <div className="text-xs font-mono-spec uppercase tracking-[0.2em] text-[#8A5A36]">
+              {cms.hero.Eyebrow || 'The Base Desk'}
+            </div>
+            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#141413] leading-[1.06]">
+              {cms.hero.Title || 'Solid natural surfaces. Precision motion beneath.'}
+            </h1>
+            <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
+              {cms.hero.Subtitle ||
+                'Start with a timeless sit-to-stand desk crafted in solid hardwood, sustainable bamboo, matte Fenix, or honed sintered stone — then add only the modular accessories your work calls for.'}
+            </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link
-              to="/configure"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#141413] hover:bg-[#292524] text-[#FAF9F6] text-sm font-semibold transition"
-            >
-              Customize &amp; Calculate Price <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
-              href="#finishes"
-              className="px-6 py-3.5 rounded-full border border-[#D4CEC4] bg-white hover:bg-[#F2EFE9] text-[#141413] text-sm font-medium transition"
-            >
-              Explore Finishes
-            </a>
-          </div>
-        </div>
+            <div className="text-xs text-[#57534E] flex flex-wrap items-center gap-3">
+              <span>
+                From <strong className="text-[#141413]">{formatInr(standardDesk?.basePriceInr || 54900, includeGst)}</strong>
+              </span>
+              <span className="text-[#D4CEC4]">·</span>
+              <span>Free Insured Pan-India Delivery</span>
+              <span className="text-[#D4CEC4]">·</span>
+              <span>5-Year Warranty</span>
+            </div>
 
-        {/* Hero Realistic Studio Photo */}
-        <div className="rounded-3xl overflow-hidden border border-[#E7E3DC] bg-[#EAE6DF] shadow-sm">
-          <img
-            src="/images/desk/standard-walnut.jpg"
-            alt="VANTAGE Base Desk in solid American Black Walnut"
-            className="w-full aspect-[16/9] object-cover"
-          />
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                to="/configure"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#141413] hover:bg-[#292524] text-[#FAF9F6] text-xs sm:text-sm font-semibold transition"
+              >
+                Customize &amp; Calculate Price <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href="#finishes"
+                className="px-5 py-3.5 rounded-full border border-[#D4CEC4] bg-white hover:bg-[#F2EFE9] text-[#141413] text-xs sm:text-sm font-medium transition"
+              >
+                Explore Finishes
+              </a>
+            </div>
+          </div>
+
+          {/* Full Unobstructed Studio Desk Photo Above the Fold */}
+          <div className="lg:col-span-7 rounded-3xl overflow-hidden border border-[#E7E3DC] bg-[#EAE6DF] shadow-sm">
+            <img
+              src="/images/desk/standard-walnut.jpg"
+              alt="VANTAGE Base Desk in solid American Black Walnut"
+              className="w-full aspect-[16/10] object-cover"
+            />
+          </div>
         </div>
 
         {/* Concise Spec Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
           {[
             ['5 Finishes', 'Walnut, Bamboo, Oak, Fenix & Stone'],
             ['2 Shapes', 'Standard & L-Shaped Executive'],
@@ -108,7 +118,7 @@ export const HomePage: React.FC = () => {
             ['5-Year Warranty', 'Frame, Hydraulic Lift & Electronics'],
           ].map(([title, sub]) => (
             <div key={title} className="p-4 rounded-2xl bg-white border border-[#E7E3DC]">
-              <div className="font-display text-lg font-bold text-[#141413]">{title}</div>
+              <div className="font-display text-base sm:text-lg font-bold text-[#141413]">{title}</div>
               <div className="text-xs text-[#78716C] mt-0.5">{sub}</div>
             </div>
           ))}
@@ -116,42 +126,17 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ================================================================= */}
-      {/* 2. PREMIUM TABLETOP FINISHES (CORE MATERIAL SHOWCASE)             */}
+      {/* 2. PREMIUM TABLETOP FINISHES (PURE MATERIAL & TEXTURE SHOWCASE)   */}
       {/* ================================================================= */}
       <section id="finishes" className="border-y border-[#E7E3DC] bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <div className="text-xs font-mono-spec uppercase tracking-[0.2em] text-[#8A5A36]">
-                Materials &amp; Finishes
-              </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#141413] leading-tight">
-                Five architectural tabletops. Choose the surface you want to touch every day.
-              </h2>
+          <div className="max-w-2xl space-y-3">
+            <div className="text-xs font-mono-spec uppercase tracking-[0.2em] text-[#8A5A36]">
+              Materials &amp; Finishes
             </div>
-
-            {/* Shape preview toggle inside finishes */}
-            <div className="inline-flex p-1 rounded-full bg-[#F2EFE9] border border-[#E7E3DC] text-xs self-start">
-              {(
-                [
-                  ['standard', 'Standard Desk'],
-                  ['lshape', 'L-Shaped Desk'],
-                ] as const
-              ).map(([sid, lbl]) => (
-                <button
-                  key={sid}
-                  type="button"
-                  onClick={() => setHeroShape(sid)}
-                  className={`px-4 py-2 rounded-full font-medium transition cursor-pointer ${
-                    heroShape === sid
-                      ? 'bg-white text-[#141413] shadow-xs'
-                      : 'text-[#57534E] hover:text-[#141413]'
-                  }`}
-                >
-                  {lbl}
-                </button>
-              ))}
-            </div>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#141413] leading-tight">
+              Five architectural tabletops. Choose the surface you want to touch every day.
+            </h2>
           </div>
 
           {/* Interactive Finish Swatch Tabs */}
@@ -188,8 +173,8 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 rounded-3xl overflow-hidden border border-[#E7E3DC] bg-[#EAE6DF]">
               <img
-                src={getDeskPhotoForConfig(heroShape, activeFinish)}
-                alt={`VANTAGE ${heroShape === 'lshape' ? 'L-Shaped' : 'Standard'} Desk in ${finishObj.name}`}
+                src={finishObj.standardImage}
+                alt={`VANTAGE Base Desk in ${finishObj.name}`}
                 className="w-full aspect-[16/9] object-cover transition duration-300"
               />
             </div>
@@ -225,19 +210,14 @@ export const HomePage: React.FC = () => {
                 <div className="px-4 py-3 flex justify-between gap-3">
                   <span className="text-[#78716C]">Base Desk From</span>
                   <span className="font-bold text-[#141413]">
-                    {formatInr(
-                      (heroShape === 'lshape'
-                        ? lshapeDesk?.basePriceInr || 79900
-                        : standardDesk?.basePriceInr || 54900) + finishObj.priceDeltaInr,
-                      includeGst
-                    )}
+                    {formatInr((standardDesk?.basePriceInr || 54900) + finishObj.priceDeltaInr, includeGst)}
                   </span>
                 </div>
               </div>
 
               <button
                 type="button"
-                onClick={() => handleConfigureWith({ shapeId: heroShape, finishId: activeFinish })}
+                onClick={() => handleConfigureWith({ shapeId: 'standard', finishId: activeFinish })}
                 className="w-full py-3.5 rounded-full bg-[#141413] hover:bg-[#292524] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition"
               >
                 Customize in {finishObj.shortName} <ArrowRight className="w-3.5 h-3.5" />
@@ -252,14 +232,14 @@ export const HomePage: React.FC = () => {
                 key={fin.id}
                 type="button"
                 onClick={() => setActiveFinish(fin.id)}
-                className={`group rounded-2xl overflow-hidden border text-left transition cursor-pointer bg-[#FAF9F6] ${
+                className={`rounded-2xl overflow-hidden border text-left transition cursor-pointer bg-[#FAF9F6] ${
                   fin.id === activeFinish
                     ? 'border-[#141413] ring-1 ring-[#141413]'
                     : 'border-[#E7E3DC] hover:border-[#A8A29E]'
                 }`}
               >
                 <img
-                  src={heroShape === 'lshape' ? fin.lshapeImage : fin.standardImage}
+                  src={fin.standardImage}
                   alt={fin.name}
                   className="w-full aspect-[16/10] object-cover"
                 />
@@ -287,7 +267,7 @@ export const HomePage: React.FC = () => {
             Standard or L-Shaped. Same precision frame.
           </h2>
           <p className="text-sm sm:text-base text-[#57534E]">
-            Both shapes are available in every finish above, shown here in {finishObj.name}.
+            Both shapes are crafted in all five finishes — shown below in <strong className="text-[#141413]">{finishObj.name}</strong>.
           </p>
         </div>
 
@@ -414,18 +394,16 @@ export const HomePage: React.FC = () => {
       {/* 5. MODULAR ADD-ONS — WHAT YOUR BASE DESK CAN BECOME               */}
       {/* ================================================================= */}
       <section id="addons" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 space-y-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-2xl space-y-3">
-            <div className="text-xs font-mono-spec uppercase tracking-[0.2em] text-[#8A5A36]">
-              Modular Add-Ons
-            </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#141413]">
-              Keep it minimal — or expand cleanly underneath and above.
-            </h2>
-            <p className="text-sm sm:text-base text-[#57534E]">
-              Every module bolts into pre-threaded underside steel rails or clamps cleanly to the rear edge — zero permanent drilling into your wood or stone surface.
-            </p>
+        <div className="max-w-2xl space-y-3">
+          <div className="text-xs font-mono-spec uppercase tracking-[0.2em] text-[#8A5A36]">
+            Modular Add-Ons
           </div>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#141413]">
+            Keep it minimal — or expand cleanly underneath and above.
+          </h2>
+          <p className="text-sm sm:text-base text-[#57534E]">
+            Every module bolts into pre-threaded underside steel rails or clamps cleanly to the rear edge — zero permanent drilling into your wood or stone surface.
+          </p>
         </div>
 
         {/* Full Equipped Transformation Hero Photo */}
@@ -445,7 +423,7 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* The 5 Modular Add-Ons Grid */}
+        {/* The 5 Modular Add-Ons Grid (Each With Dedicated Close-Up Photo) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {modularAddons.map((addon, idx) => {
             const firstVar = parseProductVariants(addon)[0];

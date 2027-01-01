@@ -483,7 +483,7 @@ export const AdminPanelPage: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[#0B0E14] text-[#F3F4F6] min-h-[82vh]">
+    <div className="admin-console bg-[#0B0E14] text-[#F3F4F6] min-h-[82vh]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
         <SeoHead titleOverride="Admin OS | VANTAGE" />
 
@@ -674,7 +674,7 @@ export const AdminPanelPage: React.FC = () => {
                   bundlePriceInr: 3990,
                   gstPercent: 18,
                   hsn: '830250',
-                  compatibleDesks: ['vantage-apex-pro', 'vantage-core-evo', 'vantage-mono-metal'],
+                  compatibleDesks: ['desk-standard', 'desk-lshape'],
                   variantsJson: '[{"sku":"NEW-BLK","label":"Obsidian Stealth Black","sizeId":"universal","colorId":"black","priceInr":4990,"bundlePriceInr":3990,"dimensionsMetric":"Universal","dimensionsImperial":"Universal","weightKg":1,"swatchHex":"#181B22","patternId":"black"}]',
                   specsJson: '{"Material":"SPCC Steel"}',
                   sortOrder: 90,
@@ -770,7 +770,7 @@ export const AdminPanelPage: React.FC = () => {
             <div>
               <h2 className="font-display text-2xl font-bold text-white">Configurator Rules &amp; Bundle Engine</h2>
               <p className="text-xs text-slate-400">
-                Active steps: {parseCustomizationSteps(customizationConfig).length} · Chair combo discount: {formatInr(parseBundleDiscounts(customizationConfig).chairComboExtraDiscountInr)} · FluxPad desks: {parseCompatibilityRules(customizationConfig).fluxpadAllowedDesks.join(', ')}
+                Active steps: {parseCustomizationSteps(customizationConfig).length} · Configurator bundle pricing: {parseBundleDiscounts(customizationConfig).useBundlePriceInConfigurator ? 'Enabled' : 'Disabled'} · Max monitor arms (XL): {parseCompatibilityRules(customizationConfig).maxMonitorArmsBySize?.xl ?? 3}
               </p>
             </div>
             <button type="button" disabled={busy} onClick={handleSaveConfigurator} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E11D48] text-white text-xs font-bold cursor-pointer">

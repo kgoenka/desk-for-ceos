@@ -52,7 +52,7 @@ export const ConfigureDeskPage: React.FC = () => {
     openProductDetail,
   } = useSetupStore();
 
-  // Photo stage view mode: 'desk' shows exact Shape x Finish photo; 'equipped' shows full accessorized setup; or specific add-on productId
+  // Photo stage view mode: 'desk' shows exact Shape x Finish photo; 'equipped' shows sample full setup; or specific add-on productId
   const [stageView, setStageView] = useState<'desk' | 'equipped' | string>('desk');
   const [savingBuild, setSavingBuild] = useState(false);
   const [saveToast, setSaveToast] = useState<{ text: string; saved?: boolean } | null>(null);
@@ -94,7 +94,7 @@ export const ConfigureDeskPage: React.FC = () => {
 
   const activeStageCaption = useMemo(() => {
     if (stageView === 'equipped') {
-      return 'Full Modular Setup Preview — Monitor Mounts, CPU Rack, File Rack, Sliding Drawer & Ambient RGB';
+      return 'Example Modular Layout (shown in Walnut) — Monitor Mounts, CPU Rack, File Rack, Drawer & RGB';
     }
     if (stageView !== 'desk' && productsById[stageView]) {
       return `${productsById[stageView].name} — ${productsById[stageView].tagline}`;
@@ -214,8 +214,16 @@ export const ConfigureDeskPage: React.FC = () => {
     addCartBatch(pricing.items);
   };
 
+  const handleRemoveAddon = (productId: string) => {
+    const entry = setup.addons[productId];
+    if (entry) {
+      toggleAddon(productId, entry.sku);
+      if (stageView === productId) setStageView('desk');
+    }
+  };
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 pb-28 lg:pb-14 space-y-8">
       <SeoHead />
 
       {/* Clean Header */}
@@ -293,7 +301,7 @@ export const ConfigureDeskPage: React.FC = () => {
                 </span>
               </div>
 
-              {/* Photo View Selector Pills (Realistic Images Only) */}
+              {/* Primary Photo Switcher */}
               <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                 <button
                   type="button"
@@ -304,7 +312,7 @@ export const ConfigureDeskPage: React.FC = () => {
                       : 'bg-[#FAF9F6] border-[#E7E3DC] text-[#57534E] hover:text-[#141413]'
                   }`}
                 >
-                  Base Desk ({activeFinish.shortName})
+                  Your Desk ({activeFinish.shortName})
                 </button>
                 <button
                   type="button"
@@ -315,29 +323,48 @@ export const ConfigureDeskPage: React.FC = () => {
                       : 'bg-[#FAF9F6] border-[#E7E3DC] text-[#57534E] hover:text-[#141413]'
                   }`}
                 >
-                  Equipped Setup View
+                  Example Modular Layout (Walnut)
                 </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Equipped Add-Ons Realistic Thumbnail Strip */}
+          {selectedAddonIds.length > 0 && (
+            <div className="p-4 rounded-2xl bg-white border border-[#E7E3DC] space-y-2.5">
+              <div className="text-[11px] font-mono-spec uppercase tracking-wider text-[#8A5A36]">
+                Equipped Add-Ons ({selectedAddonIds.length}) — Click to Inspect
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {selectedAddonIds.map((aid) => {
                   const p = productsById[aid];
                   if (!p) return null;
+                  const active = stageView === aid;
                   return (
                     <button
                       key={aid}
                       type="button"
-                      onClick={() => setStageView(aid)}
-                      className={`px-3 py-1.5 rounded-full border font-medium transition cursor-pointer ${
-                        stageView === aid
-                          ? 'bg-[#8A5A36] border-[#8A5A36] text-white'
-                          : 'bg-[#FAF9F6] border-[#E7E3DC] text-[#57534E] hover:text-[#141413]'
+                      onClick={() => setStageView(active ? 'desk' : aid)}
+                      className={`flex items-center gap-2.5 p-2 rounded-xl border text-left transition cursor-pointer ${
+                        active
+                          ? 'bg-[#141413] border-[#141413] text-white'
+                          : 'bg-[#FAF9F6] border-[#E7E3DC] text-[#141413] hover:border-[#A8A29E]'
                       }`}
                     >
-                      {p.name.replace('Under-Desk ', '').replace('Single & Dual ', '')}
+                      <img
+                        src={p.image}
+                        alt={p.name}
+                        className="w-11 h-9 rounded-lg object-cover shrink-0 bg-[#EAE6DF]"
+                      />
+                      <span className="text-[11px] font-semibold leading-tight line-clamp-2">
+                        {p.name.replace('Under-Desk ', '').replace('Single & Dual ', '')}
+                      </span>
                     </button>
                   );
                 })}
               </div>
             </div>
-          </div>
+          )}
 
           {/* Clean Spec Summary Row */}
           <div className="grid grid-cols-3 gap-3 text-xs">
@@ -506,6 +533,7 @@ export const ConfigureDeskPage: React.FC = () => {
               {modularAddons.map((addon) => {
                 const variants = parseProductVariants(addon);
                 const selectedEntry = setup.addons[addon.id];
+                const isMultiVariant = variants.length > 1;
                 const currentVar = selectedEntry
                   ? variants.find((v) => v.sku === selectedEntry.sku) || variants[0]
                   : variants[0];
@@ -539,35 +567,60 @@ export const ConfigureDeskPage: React.FC = () => {
                       </button>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-xs font-bold text-[#141413]">
-                          +{formatInr(price, includeGst)}
-                        </span>
-                        {price < currentVar.priceInr && (
-                          <span className="text-[10px] text-[#78716C] line-through">
-                            {formatInr(currentVar.priceInr, includeGst)}
-                          </span>
-                        )}
+                    {isMultiVariant ? (
+                      /* Clean 3-state segmented pills for Single / Dual Monitor Mounts (Zero ambiguity!) */
+                      <div className="grid grid-cols-3 gap-1.5 pt-0.5">
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveAddon(addon.id)}
+                          className={`py-2 px-2 rounded-xl border text-[11px] font-semibold transition cursor-pointer ${
+                            !selectedEntry
+                              ? 'bg-[#141413] border-[#141413] text-white'
+                              : 'bg-white border-[#D4CEC4] text-[#57534E] hover:text-[#141413]'
+                          }`}
+                        >
+                          None
+                        </button>
+                        {variants.map((v) => {
+                          const vPrice = discounts.useBundlePriceInConfigurator
+                            ? v.bundlePriceInr
+                            : v.priceInr;
+                          const isSelected = selectedEntry?.sku === v.sku;
+                          return (
+                            <button
+                              key={v.sku}
+                              type="button"
+                              onClick={() => {
+                                setAddonSku(addon.id, v.sku);
+                                setStageView(addon.id);
+                              }}
+                              className={`py-2 px-2 rounded-xl border text-[11px] font-semibold transition cursor-pointer leading-tight ${
+                                isSelected
+                                  ? 'bg-[#141413] border-[#141413] text-white'
+                                  : 'bg-white border-[#D4CEC4] text-[#141413] hover:border-[#141413]'
+                              }`}
+                            >
+                              <div>{v.sizeId === 'dual' ? 'Dual Arm' : 'Single Arm'}</div>
+                              <div className={`text-[10px] font-normal ${isSelected ? 'text-white/75' : 'text-[#78716C]'}`}>
+                                +{formatInr(vPrice, includeGst)}
+                              </div>
+                            </button>
+                          );
+                        })}
                       </div>
+                    ) : (
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-xs font-bold text-[#141413]">
+                            +{formatInr(price, includeGst)}
+                          </span>
+                          {price < currentVar.priceInr && (
+                            <span className="text-[10px] text-[#78716C] line-through">
+                              {formatInr(currentVar.priceInr, includeGst)}
+                            </span>
+                          )}
+                        </div>
 
-                      <div className="flex items-center gap-2">
-                        {variants.length > 1 && (
-                          <select
-                            value={currentVar.sku}
-                            onChange={(e) => {
-                              setAddonSku(addon.id, e.target.value);
-                              setStageView(addon.id);
-                            }}
-                            className="px-2.5 py-1 rounded-full bg-white border border-[#D4CEC4] text-[11px] text-[#141413]"
-                          >
-                            {variants.map((v) => (
-                              <option key={v.sku} value={v.sku}>
-                                {v.sizeId === 'dual' ? 'Dual Arm' : 'Single Arm'}
-                              </option>
-                            ))}
-                          </select>
-                        )}
                         <button
                           type="button"
                           onClick={() => {
@@ -591,7 +644,7 @@ export const ConfigureDeskPage: React.FC = () => {
                           )}
                         </button>
                       </div>
-                    </div>
+                    )}
                   </div>
                 );
               })}
@@ -618,6 +671,14 @@ export const ConfigureDeskPage: React.FC = () => {
                 </div>
               ))}
             </div>
+
+            {/* Quiet Bundle-Tier Progress Hint */}
+            {pricing.promoEval.nextTier && (
+              <div className="px-3.5 py-2.5 rounded-xl bg-white/6 border border-white/10 text-[11px] text-[#E6C9A8]">
+                Add <strong>{formatInr(pricing.promoEval.amountToNextTier)}</strong> more to unlock{' '}
+                <strong>{formatInr(pricing.promoEval.nextTier.discountValue)} off</strong> ({pricing.promoEval.nextTier.code})
+              </div>
+            )}
 
             <div className="border-t border-white/12 pt-3 space-y-1.5 text-xs">
               {pricing.bundleSavings > 0 && (
@@ -668,6 +729,25 @@ export const ConfigureDeskPage: React.FC = () => {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Slim Mobile-Only Sticky Price Bar */}
+      <div className="no-print lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#FAF9F6]/95 backdrop-blur-xl border-t border-[#E7E3DC] px-4 py-3 flex items-center justify-between gap-3">
+        <div>
+          <div className="text-[10px] text-[#78716C]">
+            {pricing.items.length} item(s) · Incl. 18% GST
+          </div>
+          <div className="font-display text-lg font-bold text-[#141413]">
+            {formatInr(pricing.grandTotalInclGst)}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          className="px-5 py-2.5 rounded-full bg-[#141413] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <ShoppingBag className="w-3.5 h-3.5" /> Add to Cart
+        </button>
       </div>
     </div>
   );

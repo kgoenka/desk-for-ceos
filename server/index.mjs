@@ -36,7 +36,7 @@ const PRIMARY_OWNER_EMAIL = 'goenka.kshitij@gmail.com';
 const DEFAULT_DRIVE_CMS_DOC_ID = '1X7c5Vo476pKXZeaXYBjhHWSPB-ZRA8zclClnXpSnvXE';
 const DEFAULT_DRIVE_CMS_FOLDER_ID = '1_xcLlnBLdnULC0D3IGkvo9aUzt-dS6Ai';
 const CANONICAL_CMS_SEED_SOURCE = 'vantage-v3-minimal-light';
-const MEDIA_MIGRATION_VERSION = 'v3-minimal-light';
+const MEDIA_MIGRATION_VERSION = 'v3.1-polish';
 
 function loadCanonicalCmsFallback() {
   const backupPath = path.join(ROOT_DIR, 'backups', 'google-drive', 'desk-for-ceos-content.txt');

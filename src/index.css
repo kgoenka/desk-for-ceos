@@ -53,10 +53,11 @@ body {
   box-shadow: 0 16px 36px -22px rgba(20, 20, 19, 0.16);
 }
 
-/* Backwards-compatible dark surface class for Admin console if needed */
-.surface-dark {
-  background-color: #ffffff;
-  border: 1px solid var(--border-subtle);
+/* Dark console surfaces scoped cleanly to /admin */
+.admin-console .surface-dark {
+  background: linear-gradient(180deg, #131822 0%, #0f131a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f3f4f6;
 }
 
 .no-scrollbar::-webkit-scrollbar {
