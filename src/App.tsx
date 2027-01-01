@@ -6,10 +6,7 @@ import { AddonDetailDrawer } from './components/AddonDetailDrawer';
 import { CartAndCheckoutDrawer } from './components/CartAndCheckoutDrawer';
 import { HomePage } from './pages/HomePage';
 import { ConfigureDeskPage } from './pages/ConfigureDeskPage';
-import { AccessoriesStorePage } from './pages/AccessoriesStorePage';
-import { ChairsPage } from './pages/ChairsPage';
-import { CompareDesksPage } from './pages/CompareDesksPage';
-import { OrdersPage, PrivacyPage, SupportPage } from './pages/OrdersAndSupportPages';
+import { OrdersPage } from './pages/OrdersAndSupportPages';
 import { AdminPanelPage } from './pages/AdminPanelPage';
 
 const ScrollToTop: React.FC = () => {
@@ -27,16 +24,13 @@ export const App: React.FC = () => {
       <SiteProvider>
         <NavbarAndPromoChrome>
           <Routes>
+            {/* Page 1: Base Desk, Materials, Engineering & Modular Add-Ons */}
             <Route path="/" element={<HomePage />} />
-            <Route path="/pages/vantage-apex-pro" element={<HomePage />} />
+            {/* Page 2: Realistic Visual Customizer & Pricing Calculator */}
             <Route path="/configure" element={<ConfigureDeskPage />} />
             <Route path="/configure/:deskId" element={<ConfigureDeskPage />} />
-            <Route path="/accessories" element={<AccessoriesStorePage />} />
-            <Route path="/chairs" element={<ChairsPage />} />
-            <Route path="/compare" element={<CompareDesksPage />} />
+            {/* Utility / Owner routes (kept quiet in footer) */}
             <Route path="/orders" element={<OrdersPage />} />
-            <Route path="/support" element={<SupportPage />} />
-            <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/admin" element={<AdminPanelPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

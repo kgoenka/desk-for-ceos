@@ -1,13 +1,23 @@
 import {
+  DESK_FINISHES,
   SEED_CUSTOMIZATION_CONFIG,
   SEED_INVENTORY,
   SEED_PRODUCTS,
   SEED_PROMOTIONS,
+  type DeskFinishMeta,
 } from '../../shared/vantageSeedData.mjs';
 
+export { DESK_FINISHES, type DeskFinishMeta };
 export type ProductType = 'desk' | 'mat' | 'accessory' | 'chair';
+export type DeskShapeId = 'standard' | 'lshape';
 export type DeskSizeId = 'compact' | 'regular' | 'xl' | 'xxl';
-export type ChassisColorId = 'black' | 'white';
+export type DeskFinishId = 'walnut' | 'bamboo' | 'oak' | 'obsidian' | 'stone';
+export type ChassisColorId = 'black' | 'white' | DeskFinishId;
+
+export function getDeskPhotoForConfig(shapeId: DeskShapeId, finishId: DeskFinishId): string {
+  const fin = DESK_FINISHES.find((f) => f.id === finishId) || DESK_FINISHES[0];
+  return shapeId === 'lshape' ? fin.lshapeImage : fin.standardImage;
+}
 
 export interface ProductVariant {
   sku: string;
@@ -179,8 +189,8 @@ export function resolveSkuStockBadge(inv?: InventoryRecord | null): StockBadgeIn
   if (!inv) {
     return {
       status: 'in_stock',
-      label: 'In Stock · Ships in 24–48 hrs',
-      colorClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+      label: 'In Stock · Ships in 2–4 days',
+      colorClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
       canAddToCart: true,
       availableQty: 15,
     };
@@ -189,8 +199,8 @@ export function resolveSkuStockBadge(inv?: InventoryRecord | null): StockBadgeIn
     if (inv.allowBackorder) {
       return {
         status: 'preorder',
-        label: inv.leadTimeLabel || 'Pre-Order · Wave 2',
-        colorClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        label: inv.leadTimeLabel || 'Crafted to Order · 7–10 days',
+        colorClass: 'bg-amber-50 text-amber-800 border-amber-200',
         canAddToCart: true,
         availableQty: 0,
       };
@@ -198,7 +208,7 @@ export function resolveSkuStockBadge(inv?: InventoryRecord | null): StockBadgeIn
     return {
       status: 'out_of_stock',
       label: 'Sold Out',
-      colorClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+      colorClass: 'bg-rose-50 text-rose-800 border-rose-200',
       canAddToCart: false,
       availableQty: 0,
     };
@@ -206,16 +216,16 @@ export function resolveSkuStockBadge(inv?: InventoryRecord | null): StockBadgeIn
   if (inv.stockOnHand <= inv.reorderPoint) {
     return {
       status: 'low_stock',
-      label: `Low Stock · Only ${inv.stockOnHand} left`,
-      colorClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+      label: `Limited Stock · ${inv.stockOnHand} left`,
+      colorClass: 'bg-amber-50 text-amber-800 border-amber-200',
       canAddToCart: true,
       availableQty: inv.stockOnHand,
     };
   }
   return {
     status: 'in_stock',
-    label: inv.leadTimeLabel || 'In Stock · Ships in 24–48 hrs',
-    colorClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    label: inv.leadTimeLabel || 'In Stock · Ships in 2–4 days',
+    colorClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     canAddToCart: true,
     availableQty: inv.stockOnHand,
   };

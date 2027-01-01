@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { ChassisColorId, DeskSizeId } from '../data/vantageTypes';
+import type { DeskFinishId, DeskShapeId, DeskSizeId } from '../data/vantageTypes';
 
 export interface SelectedAddonEntry {
   productId: string;
@@ -25,18 +25,12 @@ export interface CartItem {
 }
 
 export interface SetupConfigState {
+  shapeId: DeskShapeId;
   deskId: string;
   sizeId: DeskSizeId;
-  colorId: ChassisColorId;
-  matProductId: string | null;
+  finishId: DeskFinishId;
+  lReturnSide: 'left' | 'right';
   addons: Record<string, SelectedAddonEntry>;
-  chairEnabled: boolean;
-  chairSku: string;
-  heightMm: number;
-  trayOpen: boolean;
-  rgbColor: string;
-  viewMode: 'live' | 'photo' | 'tray' | 'dimensions';
-  step: 1 | 2 | 3 | 4 | 5 | 6;
 }
 
 interface SetupStoreState {
@@ -45,8 +39,6 @@ interface SetupStoreState {
   setIncludeGst: (v: boolean) => void;
   cartOpen: boolean;
   setCartOpen: (v: boolean) => void;
-  offersDrawerOpen: boolean;
-  setOffersDrawerOpen: (v: boolean) => void;
   activeDetailProductId: string | null;
   openProductDetail: (id: string | null) => void;
 
@@ -56,7 +48,6 @@ interface SetupStoreState {
   setup: SetupConfigState;
   updateSetup: (patch: Partial<SetupConfigState>) => void;
   toggleAddon: (productId: string, sku: string) => void;
-  setAddonQty: (productId: string, sku: string, qty: number) => void;
   setAddonSku: (productId: string, sku: string) => void;
   resetSetup: () => void;
   loadSavedSetup: (config: Partial<SetupConfigState>) => void;
@@ -70,18 +61,12 @@ interface SetupStoreState {
 }
 
 const DEFAULT_SETUP: SetupConfigState = {
-  deskId: 'vantage-apex-pro',
-  sizeId: 'xl',
-  colorId: 'black',
-  matProductId: null,
+  shapeId: 'standard',
+  deskId: 'desk-standard',
+  sizeId: 'regular',
+  finishId: 'walnut',
+  lReturnSide: 'right',
   addons: {},
-  chairEnabled: false,
-  chairSku: 'ARX-R-NEO-BLK',
-  heightMm: 750,
-  trayOpen: false,
-  rgbColor: '#E11D48',
-  viewMode: 'live',
-  step: 1,
 };
 
 export const useSetupStore = create<SetupStoreState>()(
@@ -92,8 +77,6 @@ export const useSetupStore = create<SetupStoreState>()(
       setIncludeGst: (includeGst) => set({ includeGst }),
       cartOpen: false,
       setCartOpen: (cartOpen) => set({ cartOpen }),
-      offersDrawerOpen: false,
-      setOffersDrawerOpen: (offersDrawerOpen) => set({ offersDrawerOpen }),
       activeDetailProductId: null,
       openProductDetail: (activeDetailProductId) => set({ activeDetailProductId }),
       promoCode: '',
@@ -103,18 +86,16 @@ export const useSetupStore = create<SetupStoreState>()(
       updateSetup: (patch) =>
         set((state) => {
           const next = { ...state.setup, ...patch };
-          // Enforce desk-level compatibility rules instantaneously
-          if (patch.deskId && patch.deskId !== 'vantage-apex-pro') {
-            next.colorId = 'black';
+          if (patch.shapeId === 'lshape') {
+            next.deskId = 'desk-lshape';
+          } else if (patch.shapeId === 'standard') {
+            next.deskId = 'desk-standard';
+          } else if (patch.deskId === 'desk-lshape') {
+            next.shapeId = 'lshape';
+          } else if (patch.deskId === 'desk-standard') {
+            next.shapeId = 'standard';
           }
-          if (patch.deskId === 'vantage-core-evo') {
-            next.matProductId = null;
-          }
-          if (patch.deskId === 'vantage-mono-metal') {
-            next.sizeId = 'regular';
-            next.heightMm = 735;
-          }
-          if (patch.deskId === 'vantage-core-evo' && !['regular', 'xl'].includes(next.sizeId)) {
+          if (!['regular', 'xl'].includes(next.sizeId)) {
             next.sizeId = 'regular';
           }
           return { setup: next };
@@ -131,25 +112,10 @@ export const useSetupStore = create<SetupStoreState>()(
           return { setup: { ...state.setup, addons: nextAddons } };
         }),
 
-      setAddonQty: (productId, sku, qty) =>
-        set((state) => {
-          const nextAddons = { ...state.setup.addons };
-          if (qty <= 0) {
-            delete nextAddons[productId];
-          } else {
-            nextAddons[productId] = { productId, sku, qty: Math.min(8, qty) };
-          }
-          return { setup: { ...state.setup, addons: nextAddons } };
-        }),
-
       setAddonSku: (productId, sku) =>
         set((state) => {
           const nextAddons = { ...state.setup.addons };
-          if (nextAddons[productId]) {
-            nextAddons[productId] = { ...nextAddons[productId], sku };
-          } else {
-            nextAddons[productId] = { productId, sku, qty: 1 };
-          }
+          nextAddons[productId] = { productId, sku, qty: 1 };
           return { setup: { ...state.setup, addons: nextAddons } };
         }),
 
@@ -208,7 +174,7 @@ export const useSetupStore = create<SetupStoreState>()(
       clearCart: () => set({ cart: [] }),
     }),
     {
-      name: 'vantage-workspace-store-v2',
+      name: 'vantage-workspace-store-v3',
       partialize: (state) => ({
         persistedAt: state.persistedAt,
         includeGst: state.includeGst,

@@ -35,8 +35,8 @@ const adminDb = getAdminFirestore(adminApp, firebaseConfig.firestoreDatabaseId);
 const PRIMARY_OWNER_EMAIL = 'goenka.kshitij@gmail.com';
 const DEFAULT_DRIVE_CMS_DOC_ID = '1X7c5Vo476pKXZeaXYBjhHWSPB-ZRA8zclClnXpSnvXE';
 const DEFAULT_DRIVE_CMS_FOLDER_ID = '1_xcLlnBLdnULC0D3IGkvo9aUzt-dS6Ai';
-const CANONICAL_CMS_SEED_SOURCE = 'vantage-v2-editorial';
-const MEDIA_MIGRATION_VERSION = 'v2-editorial';
+const CANONICAL_CMS_SEED_SOURCE = 'vantage-v3-minimal-light';
+const MEDIA_MIGRATION_VERSION = 'v3-minimal-light';
 
 function loadCanonicalCmsFallback() {
   const backupPath = path.join(ROOT_DIR, 'backups', 'google-drive', 'desk-for-ceos-content.txt');
@@ -106,9 +106,43 @@ async function tryFetchGoogleDocTxtExport(docId) {
 }
 
 async function seedVantageCatalogInFirestore(force = false) {
-  const checkSnap = await adminDb.collection('products').doc('vantage-apex-pro').get();
+  const checkSnap = await adminDb.collection('products').doc('desk-standard').get();
   if (checkSnap.exists && !force) {
     return { seeded: false };
+  }
+
+  // Clean obsolete legacy docs from earlier catalog iterations before seeding the crisp 7-product catalog
+  const validProdIds = new Set(SEED_PRODUCTS.map((p) => p.id));
+  const validSkus = new Set(SEED_INVENTORY.map((i) => i.sku));
+  const validPromoIds = new Set(SEED_PROMOTIONS.map((p) => p.id));
+
+  const [oldProds, oldInv, oldPromos] = await Promise.all([
+    adminDb.collection('products').get(),
+    adminDb.collection('inventory').get(),
+    adminDb.collection('promotions').get(),
+  ]);
+  const delBatch = adminDb.batch();
+  let delCount = 0;
+  for (const d of oldProds.docs) {
+    if (!validProdIds.has(d.id)) {
+      delBatch.delete(d.ref);
+      delCount++;
+    }
+  }
+  for (const d of oldInv.docs) {
+    if (!validSkus.has(d.id)) {
+      delBatch.delete(d.ref);
+      delCount++;
+    }
+  }
+  for (const d of oldPromos.docs) {
+    if (!validPromoIds.has(d.id)) {
+      delBatch.delete(d.ref);
+      delCount++;
+    }
+  }
+  if (delCount > 0) {
+    await delBatch.commit();
   }
 
   const batch1 = adminDb.batch();
@@ -130,7 +164,6 @@ async function seedVantageCatalogInFirestore(force = false) {
   });
   await batch1.commit();
 
-  // Commit inventory SKUs in batches (<= 450 ops per batch)
   const chunkSize = 400;
   for (let i = 0; i < SEED_INVENTORY.length; i += chunkSize) {
     const batchInv = adminDb.batch();
@@ -155,7 +188,8 @@ async function ensureInitialFirestoreSeed() {
       !cmsSnap.exists ||
       existingData?.syncSource === 'initial-drive-seed' ||
       existingData?.syncSource === 'initial-drive-seed-v2-simplified' ||
-      existingData?.syncSource === 'vantage-v1-seed';
+      existingData?.syncSource === 'vantage-v1-seed' ||
+      existingData?.syncSource === 'vantage-v2-editorial';
 
     if (isStaleSeed) {
       const nowIso = new Date().toISOString();
@@ -192,6 +226,13 @@ async function ensureInitialFirestoreSeed() {
           mediaMigrationVersion: MEDIA_MIGRATION_VERSION,
           theme: {
             ...(pubData?.theme || {}),
+            bgCanvas: '#FAF9F6',
+            bgSurface: '#FFFFFF',
+            bgElevated: '#F2EFE9',
+            inkPrimary: '#141413',
+            inkSecondary: '#57534E',
+            inkTertiary: '#78716C',
+            accentBrass: '#8A5A36',
             showAnnouncementBar: false,
           },
           featureFlags: {
@@ -202,22 +243,10 @@ async function ensureInitialFirestoreSeed() {
         },
         { merge: true }
       );
-      // Non-destructively update product studio image URLs without overwriting admin pricing/inventory edits
-      const existingProds = await adminDb.collection('products').get();
-      if (!existingProds.empty) {
-        const imgBatch = adminDb.batch();
-        const seedById = Object.fromEntries(SEED_PRODUCTS.map((p) => [p.id, p]));
-        for (const docSnap of existingProds.docs) {
-          const seedProd = seedById[docSnap.id];
-          if (seedProd && docSnap.data()?.image !== seedProd.image) {
-            imgBatch.set(docSnap.ref, { image: seedProd.image }, { merge: true });
-          }
-        }
-        await imgBatch.commit();
-      }
+      await seedVantageCatalogInFirestore(true);
+    } else {
+      await seedVantageCatalogInFirestore(false);
     }
-
-    await seedVantageCatalogInFirestore(false);
   } catch (err) {
     console.warn('Initial seed check skipped:', err?.message || err);
   }

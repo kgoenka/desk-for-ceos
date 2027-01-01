@@ -91,54 +91,39 @@ export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
   cmsDocId: DRIVE_CMS_DOC_ID,
   cmsFolderId: DRIVE_CMS_FOLDER_ID,
   theme: {
-    bgCanvas: '#090B0E',
-    bgSurface: '#11151C',
-    bgElevated: '#171C26',
-    bgObsidian: '#06070A',
-    inkPrimary: '#F3F4F6',
-    inkSecondary: '#9CA3AF',
-    inkTertiary: '#6B7280',
-    accentBrass: '#E11D48',
+    bgCanvas: '#FAF9F6',
+    bgSurface: '#FFFFFF',
+    bgElevated: '#F2EFE9',
+    bgObsidian: '#141413',
+    inkPrimary: '#141413',
+    inkSecondary: '#57534E',
+    inkTertiary: '#78716C',
+    accentBrass: '#8A5A36',
     displayFont: 'Space Grotesk',
     defaultIncludeGst: false,
     showAnnouncementBar: false,
   },
   seo: {
-    siteTitle: 'VANTAGE — APEX Pro Sit-to-Stand Metal Desk & Magnetic Ecosystem',
+    siteTitle: 'VANTAGE — Architectural Standing Desks & Modular Add-Ons',
     siteDescription:
-      'Sculpted from solid SPCC steel with a concealed single-cable power column, whisper-quiet dual lift, and a modular magnetic ecosystem built to evolve with you.',
+      'Sit-to-stand desks in American Black Walnut, Natural Moso Bamboo, Smoked European Oak, Matte Obsidian, and Sintered Stone — paired with modular under-desk accessories.',
     keywords:
-      'standing desk India, metal desk, magnetic desk mat, monitor arm, sit stand desk, cable management desk, ergonomic chair India',
+      'standing desk India, walnut standing desk, bamboo desk, L shaped standing desk, under desk CPU rack, monitor arm, cable management desk',
     canonicalBaseUrl: 'https://deskforceos.cloud.run',
-    ogImageUrl: '/images/vantage/bare-apex-hero.jpg',
+    ogImageUrl: '/images/desk/standard-walnut.jpg',
     robotsPolicy: 'index, follow',
     googleSiteVerification: '',
     enableJsonLdSchema: true,
     routes: {
       '/': {
-        title: 'VANTAGE APEX Pro | Sit-to-Stand Metal Desk & Magnetic Ecosystem',
+        title: 'VANTAGE — Architectural Standing Desk & Modular Add-Ons',
         description:
-          'One slab of solid steel. Zero visible wires. Start with the pure VANTAGE APEX Pro standing desk, then evolve it with snap-on magnetic accessories.',
+          'Explore the VANTAGE Base Desk in 5 natural & architectural finishes, 2 shapes (Standard & L-Shaped), precision lift, concealed cable management, and 5 modular add-ons.',
       },
       '/configure': {
-        title: 'Build Your Desk Setup | VANTAGE Configurator',
+        title: 'Customize & Calculate Price | VANTAGE Standing Desk',
         description:
-          'Start with your pure VANTAGE metal desk, then customize size, finish, FluxPad magnetic mat, monitor arms, PC mount, and ergonomic chair.',
-      },
-      '/accessories': {
-        title: 'Magnetic Add-Ons & FluxPad™ Desk Mats | VANTAGE Store',
-        description:
-          'Shop OrbitArm monitor arms, VaultMount PC mounts, ElevateDeck risers, LumaArc light bars, ChromaStrip RGB, and MagLink cable management.',
-      },
-      '/chairs': {
-        title: 'VANTAGE AERO X Ergonomic Chair | Size Finder & Configurator',
-        description:
-          'Cold-cure foam ergonomic chair with sculpted shoulder wings, pebble seat base, 4-way lumbar, and magnetic cooling head pillow.',
-      },
-      '/compare': {
-        title: 'Compare VANTAGE Desks — APEX Pro vs CORE Evo vs MONO Metal',
-        description:
-          'Side-by-side comparison of height range, magnetic coverage, sizes, colors, cable trays, and accessory compatibility.',
+          'Realistic visual customizer and live pricing calculator for your VANTAGE standing desk and modular under-desk accessories.',
       },
     },
   },

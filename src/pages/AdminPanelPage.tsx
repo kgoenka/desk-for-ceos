@@ -217,24 +217,26 @@ export const AdminPanelPage: React.FC = () => {
 
   if (!user || !isAdmin) {
     return (
-      <div className="max-w-lg mx-auto px-4 py-24 text-center space-y-5">
+      <div className="max-w-lg mx-auto px-4 py-20 text-center space-y-5">
         <SeoHead titleOverride="Admin Console | VANTAGE" />
-        <div className="w-12 h-12 rounded-2xl bg-[#E11D48]/15 border border-[#E11D48]/30 flex items-center justify-center mx-auto">
-          <Lock className="w-6 h-6 text-rose-400" />
+        <div className="p-8 rounded-3xl bg-white border border-[#E7E3DC] shadow-sm space-y-5">
+          <div className="w-12 h-12 rounded-2xl bg-[#F2EFE9] border border-[#E7E3DC] flex items-center justify-center mx-auto">
+            <Lock className="w-5 h-5 text-[#141413]" />
+          </div>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#141413]">VANTAGE Admin Console</h1>
+          <p className="text-xs sm:text-sm text-[#57534E]">
+            {user
+              ? `Signed in as ${user.email}. Owner verification (${PRIMARY_OWNER_EMAIL}) is required to edit inventory, products, pricing, and integrations.`
+              : 'Sign in with Google using the verified owner account to manage inventory, products, pricing, orders, payments, and Zoho GST.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => signIn(true).catch(() => {})}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#141413] hover:bg-[#292524] text-white text-xs font-semibold cursor-pointer"
+          >
+            <LogIn className="w-4 h-4" /> Sign in with Google
+          </button>
         </div>
-        <h1 className="font-display text-3xl font-bold text-white">VANTAGE Admin Console</h1>
-        <p className="text-xs sm:text-sm text-slate-400">
-          {user
-            ? `Signed in as ${user.email}. Owner verification (${PRIMARY_OWNER_EMAIL}) is required to edit inventory, products, pricing, and integrations.`
-            : 'Sign in with Google using the verified owner account to manage inventory, products, pricing, customization rules, promotions, and orders.'}
-        </p>
-        <button
-          type="button"
-          onClick={() => signIn(true).catch(() => {})}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E11D48] hover:bg-[#BE123C] text-white text-xs font-bold cursor-pointer"
-        >
-          <LogIn className="w-4 h-4" /> Sign in with Google
-        </button>
       </div>
     );
   }
@@ -481,8 +483,9 @@ export const AdminPanelPage: React.FC = () => {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      <SeoHead titleOverride="Admin OS | VANTAGE" />
+    <div className="bg-[#0B0E14] text-[#F3F4F6] min-h-[82vh]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+        <SeoHead titleOverride="Admin OS | VANTAGE" />
 
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5">
@@ -1038,6 +1041,7 @@ export const AdminPanelPage: React.FC = () => {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 };
