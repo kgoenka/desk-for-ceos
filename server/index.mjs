@@ -1160,6 +1160,51 @@ app.post('/api/notifications/send', async (req, res) => {
   }
 });
 
+/* ---------------- PRODUCTION BLUEPRINTS & BOQ (ADMIN ONLY) ---------------- */
+const BLUEPRINTS_DIR = path.join(ROOT_DIR, 'production_blueprints');
+const BLUEPRINTS_MANIFEST_PATH = path.join(BLUEPRINTS_DIR, 'manifest.json');
+
+function readBlueprintsManifest() {
+  if (!fs.existsSync(BLUEPRINTS_MANIFEST_PATH)) return null;
+  return JSON.parse(fs.readFileSync(BLUEPRINTS_MANIFEST_PATH, 'utf8'));
+}
+
+app.get('/api/admin/blueprints/manifest', async (req, res) => {
+  try {
+    await verifyAdminUser(req);
+    const manifest = readBlueprintsManifest();
+    if (!manifest) {
+      return res.status(404).json({ ok: false, message: 'Production blueprints manifest not found' });
+    }
+    const { fileRegistry: _omit, ...publicManifest } = manifest;
+    res.json({ ok: true, manifest: publicManifest });
+  } catch (err) {
+    res.status(err.status || 500).json({ ok: false, message: err.message });
+  }
+});
+
+app.get('/api/admin/blueprints/file/:filename', async (req, res) => {
+  try {
+    await verifyAdminUser(req);
+    const manifest = readBlueprintsManifest();
+    const fname = path.basename(String(req.params.filename || ''));
+    const entry = manifest?.fileRegistry?.[fname];
+    if (!entry) {
+      return res.status(404).json({ ok: false, message: 'Requested blueprint file not found' });
+    }
+    const absPath = path.resolve(BLUEPRINTS_DIR, entry.rel);
+    if (!absPath.startsWith(BLUEPRINTS_DIR + path.sep) || !fs.existsSync(absPath)) {
+      return res.status(404).json({ ok: false, message: 'Blueprint artifact missing on disk' });
+    }
+    res.setHeader('Content-Type', entry.mime || 'application/octet-stream');
+    res.setHeader('Content-Disposition', `attachment; filename="${fname}"`);
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.sendFile(absPath);
+  } catch (err) {
+    res.status(err.status || 500).json({ ok: false, message: err.message });
+  }
+});
+
 // Static hashed assets & SPA fallback
 if (fs.existsSync(DIST_DIR)) {
   app.use('/assets', express.static(path.join(DIST_DIR, 'assets'), { maxAge: '1y', immutable: true }));

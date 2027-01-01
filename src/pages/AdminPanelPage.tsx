@@ -13,6 +13,7 @@ import {
   Bell,
   Boxes,
   CheckCircle2,
+  Compass,
   CreditCard,
   Download,
   ExternalLink,
@@ -45,10 +46,12 @@ import {
   type VantageProduct,
 } from '../data/vantageTypes';
 import { SeoHead } from '../components/SeoHead';
+import { ProductionBlueprintsTab } from '../components/ProductionBlueprintsTab';
 
 type AdminTab =
   | 'inventory'
   | 'products'
+  | 'blueprints'
   | 'configurator'
   | 'promotions'
   | 'orders'
@@ -473,6 +476,7 @@ export const AdminPanelPage: React.FC = () => {
   const tabs: Array<{ id: AdminTab; label: string; icon: React.ReactNode }> = [
     { id: 'inventory', label: 'Inventory', icon: <Boxes className="w-3.5 h-3.5" /> },
     { id: 'products', label: 'Products & Pricing', icon: <PackagePlus className="w-3.5 h-3.5" /> },
+    { id: 'blueprints', label: 'Blueprints & BOQ', icon: <Compass className="w-3.5 h-3.5" /> },
     { id: 'configurator', label: 'Configurator', icon: <SlidersHorizontal className="w-3.5 h-3.5" /> },
     { id: 'promotions', label: 'Promotions', icon: <Tag className="w-3.5 h-3.5" /> },
     { id: 'orders', label: 'Orders', icon: <Truck className="w-3.5 h-3.5" /> },
@@ -1041,6 +1045,9 @@ export const AdminPanelPage: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* ===================== PRODUCTION BLUEPRINTS & BOQ TAB ===================== */}
+      {tab === 'blueprints' && <ProductionBlueprintsTab onNotify={notify} />}
       </div>
     </div>
   );

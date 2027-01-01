@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
+<rect x="0" y="0" width="1680.0" height="1188.0" fill="#FFFFFF"/>
+<defs><pattern id="cadgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="0.7"/></pattern><pattern id="hatchSteel" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.2"/></pattern><pattern id="hatchWood" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q6 1 12 3" fill="none" stroke="#B4845C" stroke-width="0.7" opacity="0.55"/></pattern></defs>
+<rect x="28" y="28" width="1624.0" height="1132.0" fill="url(#cadgrid)" stroke="#0F172A" stroke-width="2.2"/>
+<rect x="18" y="18" width="1644.0" height="1152.0" fill="none" stroke="#0F172A" stroke-width="0.9"/>
+<text x="163.3" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">1</text>
+<text x="163.3" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">1</text>
+<text x="434.0" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">2</text>
+<text x="434.0" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">2</text>
+<text x="704.7" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">3</text>
+<text x="704.7" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">3</text>
+<text x="975.3" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">4</text>
+<text x="975.3" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">4</text>
+<text x="1246.0" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">5</text>
+<text x="1246.0" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">5</text>
+<text x="1516.7" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">6</text>
+<text x="1516.7" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">6</text>
+<text x="23" y="169.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">A</text>
+<text x="1657.0" y="169.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">A</text>
+<text x="23" y="452.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">B</text>
+<text x="1657.0" y="452.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">B</text>
+<text x="23" y="735.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">C</text>
+<text x="1657.0" y="735.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">C</text>
+<text x="23" y="1018.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">D</text>
+<text x="1657.0" y="1018.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">D</text>
+<rect x="992.0" y="1052.0" width="660" height="108" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>
+<rect x="992.0" y="1052.0" width="660" height="26" fill="#0F172A"/>
+<text x="1004.0" y="1069.0" font-family="monospace" font-size="11" font-weight="700" fill="#FFFFFF">VANTAGE ARCHITECTURAL WORKSPACES · PRODUCTION ENGINEERING DRAWING</text>
+<line x1="992.0" y1="1124.0" x2="1652.0" y2="1124.0" stroke="#0F172A" stroke-width="1.0"/>
+<line x1="1472.0" y1="1078.0" x2="1472.0" y2="1160.0" stroke="#0F172A" stroke-width="1.0"/>
+<line x1="1212.0" y1="1124.0" x2="1212.0" y2="1160.0" stroke="#0F172A" stroke-width="1.0"/>
+<line x1="1572.0" y1="1124.0" x2="1572.0" y2="1160.0" stroke="#0F172A" stroke-width="1.0"/>
+<text x="1004.0" y="1098.0" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Hydraulic-Smooth Lift, Sync Wiring &amp; QC Audit</text>
+<text x="1004.0" y="1115.0" font-family="sans-serif" font-size="8.6" fill="#475569">3-Stage Telescoping Cutaway · 2/3-Leg Hall Sync · Verification Certificate</text>
+<text x="1482.0" y="1096.0" font-family="monospace" font-size="9" fill="#475569">DRAWING NO.</text>
+<text x="1482.0" y="1115.0" font-family="monospace" font-size="13.5" font-weight="700" fill="#1D4ED8">VNT-BP-07</text>
+<text x="1004.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">UNITS / TOLERANCE</text>
+<text x="1004.0" y="1152.0" font-family="monospace" font-size="9.5" font-weight="700" fill="#0F172A">MM · ISO 2768-m / WOOD ±0.5</text>
+<text x="1222.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">PROJECTION &amp; SCALE</text>
+<text x="1222.0" y="1152.0" font-family="monospace" font-size="9.2" font-weight="700" fill="#0F172A">3RD ANGLE · SCHEMATIC / NTS (A3)</text>
+<text x="1482.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">REV / DATE</text>
+<text x="1482.0" y="1152.0" font-family="monospace" font-size="8.8" font-weight="700" fill="#0F172A">R1.0 · 2027-01-01</text>
+<text x="1580.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">SHEET</text>
+<text x="1580.0" y="1152.0" font-family="monospace" font-size="10.5" font-weight="700" fill="#0F172A">07 / 09</text>
+<text x="65.00" y="62.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">VIEW A — 3-STAGE LIFT COLUMN (650–1,250 MM)</text>
+<text x="65.00" y="78.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#475569" text-anchor="start">Stack: 30 + 555 + 35 + 30 = 650 · 600 Stroke</text>
+<line x1="65.00" y1="84.00" x2="355.00" y2="84.00" stroke="#1D4ED8" stroke-width="1.4"/>
+<rect x="65.00" y="115.00" width="420.00" height="620.00" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" rx="5"/>
+<line x1="95.00" y1="695.00" x2="455.00" y2="695.00" stroke="#0F172A" stroke-width="2.0"/>
+<rect x="148.00" y="683.00" width="84.00" height="12.00" fill="#334155" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="172.00" y="461.00" width="36.00" height="222.00" fill="#94A3B8" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="174.00" y="461.00" width="32.00" height="26.00" fill="#1E293B" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="160.00" y="447.00" width="60.00" height="14.00" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="135.00" y="435.00" width="110.00" height="12.00" fill="#F5EFE6" stroke="#7C4A22" stroke-width="1.6"/>
+<line x1="190.00" y1="683.00" x2="190.00" y2="461.00" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4,2"/>
+<line x1="131.00" y1="435.00" x2="109.00" y2="435.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="131.00" y1="695.00" x2="109.00" y2="695.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="115.00" y1="435.00" x2="115.00" y2="695.00" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="115.00,435.00 112.40,442.00 117.60,442.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="115.00,695.00 112.40,688.00 117.60,688.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="107.00" y="537.60" width="16.00" height="54.80" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="118.50" y="565.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" transform="rotate(-90 118.50 565.00)">650 MIN</text>
+<text x="190.00" y="711.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#0F172A" text-anchor="middle">RETRACTED</text>
+<rect x="318.00" y="683.00" width="84.00" height="12.00" fill="#334155" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="346.00" y="487.00" width="28.00" height="196.00" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.3"/>
+<rect x="343.50" y="367.00" width="33.00" height="196.00" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="341.00" y="247.00" width="38.00" height="196.00" fill="#64748B" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="341.00" y="221.00" width="38.00" height="26.00" fill="#1E293B" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="330.00" y="207.00" width="60.00" height="14.00" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="305.00" y="195.00" width="110.00" height="12.00" fill="#F5EFE6" stroke="#7C4A22" stroke-width="1.6"/>
+<rect x="345.00" y="487.00" width="30.00" height="76.00" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="3,2"/>
+<rect x="343.00" y="367.00" width="34.00" height="76.00" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="3,2"/>
+<line x1="360.00" y1="683.00" x2="360.00" y2="221.00" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4,2"/>
+<line x1="419.00" y1="195.00" x2="444.00" y2="195.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="419.00" y1="695.00" x2="444.00" y2="695.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="438.00" y1="195.00" x2="438.00" y2="695.00" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="438.00,195.00 435.40,202.00 440.60,202.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="438.00,695.00 435.40,688.00 440.60,688.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="430.00" y="411.20" width="16.00" height="67.60" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="441.50" y="445.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" transform="rotate(-90 441.50 445.00)">1,250 MAX</text>
+<text x="360.00" y="711.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#047857" text-anchor="middle">EXTENDED (190 OVERLAP)</text>
+<text x="515.00" y="62.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">VIEW B — 2-LEG &amp; 3-LEG CLOSED-LOOP SYNCHRONIZATION &amp; POWER SCHEMATIC</text>
+<text x="515.00" y="78.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#475569" text-anchor="start">Brushless Spindle + POM Fluid-Glide (Zero Oil Leaks, ±0.5 mm Sync, Zero Drift @ 160 kg)</text>
+<line x1="515.00" y1="84.00" x2="805.00" y2="84.00" stroke="#1D4ED8" stroke-width="1.4"/>
+<rect x="515.00" y="115.00" width="1110.00" height="325.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" rx="5"/>
+<rect x="540.00" y="145.00" width="165.00" height="64.00" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6" rx="5"/>
+<text x="622.50" y="173.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#DC2626" text-anchor="middle">WALL MAINS</text>
+<text x="622.50" y="189.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="500" fill="#475569" text-anchor="middle">230V AC 50Hz (1 Cord)</text>
+<rect x="750.00" y="138.00" width="210.00" height="80.00" fill="#F1F5F9" stroke="#334155" stroke-width="1.6" rx="5"/>
+<text x="855.00" y="174.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#0F172A" text-anchor="middle">CABLE TRAY SURGE STRIP</text>
+<text x="855.00" y="190.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="500" fill="#475569" text-anchor="middle">6-Socket + USB-C (Hidden)</text>
+<rect x="1010.00" y="136.00" width="250.00" height="96.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.6" rx="5"/>
+<text x="1135.00" y="160.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">CENTRAL SMPS CONTROL BOX</text>
+<text x="1135.00" y="178.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="500" fill="#CBD5E1" text-anchor="middle">300W (2-Leg) · 420W (3-Leg L)</text>
+<text x="1135.00" y="195.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="500" fill="#93C5FD" text-anchor="middle">24V DC PWM Soft-Start / Soft-Stop</text>
+<text x="1135.00" y="212.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="500" fill="#6EE7B7" text-anchor="middle">3-Axis MEMS Gyro Anti-Collision</text>
+<rect x="1335.00" y="145.00" width="260.00" height="70.00" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" rx="5"/>
+<text x="1465.00" y="176.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#1D4ED8" text-anchor="middle">FLUSH EDGE OLED KEYPAD</text>
+<text x="1465.00" y="192.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="500" fill="#475569" text-anchor="middle">RJ45 Bus · 0.1 cm · 4 Presets</text>
+<rect x="750.00" y="305.00" width="210.00" height="64.00" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6" rx="5"/>
+<text x="855.00" y="333.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#B45309" text-anchor="middle">DIFFUSED RGB BAR</text>
+<text x="855.00" y="349.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="500" fill="#475569" text-anchor="middle">5V/2A USB-C Tap (In Tray)</text>
+<rect x="1010.00" y="295.00" width="175.00" height="80.00" fill="#ECFDF5" stroke="#047857" stroke-width="1.6" rx="5"/>
+<text x="1097.50" y="331.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">MOTOR M1 (LEFT)</text>
+<text x="1097.50" y="347.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="500" fill="#475569" text-anchor="middle">24V DC + Dual Hall Sync</text>
+<rect x="1210.00" y="295.00" width="175.00" height="80.00" fill="#ECFDF5" stroke="#047857" stroke-width="1.6" rx="5"/>
+<text x="1297.50" y="331.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">MOTOR M2 (RIGHT)</text>
+<text x="1297.50" y="347.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="500" fill="#475569" text-anchor="middle">24V DC + Dual Hall Sync</text>
+<rect x="1410.00" y="295.00" width="185.00" height="80.00" fill="#F8FAFC" stroke="#475569" stroke-width="1.6" rx="5"/>
+<text x="1502.50" y="331.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">MOTOR M3 (L-RETURN)</text>
+<text x="1502.50" y="347.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="500" fill="#475569" text-anchor="middle">L-Desk Only (2.2 m Lead)</text>
+<line x1="705.00" y1="178.00" x2="750.00" y2="178.00" stroke="#DC2626" stroke-width="2.2"/>
+<line x1="960.00" y1="178.00" x2="1010.00" y2="178.00" stroke="#DC2626" stroke-width="2.2"/>
+<line x1="855.00" y1="218.00" x2="855.00" y2="305.00" stroke="#B45309" stroke-width="1.8"/>
+<line x1="1260.00" y1="180.00" x2="1335.00" y2="180.00" stroke="#1D4ED8" stroke-width="2.0"/>
+<line x1="1095.00" y1="232.00" x2="1095.00" y2="295.00" stroke="#047857" stroke-width="2.0"/>
+<line x1="1135.00" y1="232.00" x2="1135.00" y2="265.00" stroke="#047857" stroke-width="2.0"/>
+<line x1="1135.00" y1="265.00" x2="1297.00" y2="265.00" stroke="#047857" stroke-width="2.0"/>
+<line x1="1297.00" y1="265.00" x2="1297.00" y2="295.00" stroke="#047857" stroke-width="2.0"/>
+<line x1="1297.00" y1="265.00" x2="1502.00" y2="265.00" stroke="#475569" stroke-width="1.6" stroke-dasharray="5,3"/>
+<line x1="1502.00" y1="265.00" x2="1502.00" y2="295.00" stroke="#475569" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="539.00" y="406.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#0F172A" text-anchor="start">MECHANICAL NOTE: Sealed brushless spindle columns w/ POM oil-impregnated glides &amp; PWM soft-ramp deliver silent (&lt;45 dB) hydraulic-smooth motion</text>
+<text x="539.00" y="422.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.2" font-weight="500" fill="#475569" text-anchor="start">with ZERO oil leakage, ZERO drift under 160 kg static load (self-locking worm gear), and ±0.5 mm closed-loop multi-leg synchronization.</text>
+<text x="515.00" y="475.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">VIEW C — AUTOMATED ENGINEERING VERIFICATION CERTIFICATE (12/12 PASSED)</text>
+<text x="515.00" y="491.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#475569" text-anchor="start">Machine-Checked Dimensional, Structural, Ergonomic &amp; Collision Proof (Zero Discrepancies)</text>
+<line x1="515.00" y1="497.00" x2="805.00" y2="497.00" stroke="#1D4ED8" stroke-width="1.4"/>
+<rect x="515.00" y="517.00" width="1110.00" height="28.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+<text x="525.00" y="535.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" text-anchor="start">CODE</text>
+<text x="660.00" y="535.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" text-anchor="start">VERIFICATION CHECK</text>
+<text x="1055.00" y="535.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" text-anchor="start">MEASURED / COMPUTED</text>
+<text x="1335.00" y="535.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" text-anchor="start">REQUIREMENT</text>
+<text x="1560.00" y="535.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" text-anchor="start">STATUS</text>
+<rect x="515.00" y="545.00" width="1110.00" height="29.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="525.00" y="563.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#1D4ED8" text-anchor="start">CHK-01</text>
+<text x="660.00" y="563.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="600" fill="#0F172A" text-anchor="start">Vertical Height Stack-Up (Min &amp; Max)</text>
+<text x="1055.00" y="563.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="500" fill="#0F172A" text-anchor="start">650.0 mm – 1250.0 mm</text>
+<text x="1335.00" y="563.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.2" font-weight="500" fill="#475569" text-anchor="start">Exact 650.0 – 1250.0 mm</text>
+<rect x="1555.00" y="550.00" width="58.00" height="18.00" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.0" rx="3"/>
+<text x="1584.00" y="562.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">PASS</text>
+<rect x="515.00" y="574.00" width="1110.00" height="29.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="525.00" y="592.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#1D4ED8" text-anchor="start">CHK-02</text>
+<text x="660.00" y="592.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="600" fill="#0F172A" text-anchor="start">Lift Column Tube Overlap at 1,250 mm Max Height</text>
+<text x="1055.00" y="592.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="500" fill="#0F172A" text-anchor="start">190.0 mm per joint</text>
+<text x="1335.00" y="592.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.2" font-weight="500" fill="#475569" text-anchor="start">&gt;= 150.0 mm (BIFMA rigidity)</text>
+<rect x="1555.00" y="579.00" width="58.00" height="18.00" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.0" rx="3"/>
+<text x="1584.00" y="591.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">PASS</text>
+<rect x="515.00" y="603.00" width="1110.00" height="29.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="525.00" y="621.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#1D4ED8" text-anchor="start">CHK-03</text>
+<text x="660.00" y="621.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="600" fill="#0F172A" text-anchor="start">Solid Wood Blind-Hole Cover Above M6 Brass Inserts</text>
+<text x="1055.00" y="621.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="500" fill="#0F172A" text-anchor="start">13.0 mm solid cover</text>
+<text x="1335.00" y="621.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.2" font-weight="500" fill="#475569" text-anchor="start">&gt;= 12.0 mm (zero dimpling)</text>
+<rect x="1555.00" y="608.00" width="58.00" height="18.00" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.0" rx="3"/>
+<text x="1584.00" y="620.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">PASS</text>
+<rect x="515.00" y="632.00" width="1110.00" height="29.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="525.00" y="650.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#1D4ED8" text-anchor="start">CHK-04</text>
+<text x="660.00" y="650.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="600" fill="#0F172A" text-anchor="start">Full-Tower CPU Rack Floor Clearance at 650 mm Min He</text>
+<text x="1055.00" y="650.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="500" fill="#0F172A" text-anchor="start">38.0 mm clear above floor</text>
+<text x="1335.00" y="650.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.2" font-weight="500" fill="#475569" text-anchor="start">&gt;= 25.0 mm (zero floor crash)</text>
+<rect x="1555.00" y="637.00" width="58.00" height="18.00" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.0" rx="3"/>
+<text x="1584.00" y="649.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">PASS</text>
+<rect x="515.00" y="661.00" width="1110.00" height="29.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="525.00" y="679.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#1D4ED8" text-anchor="start">CHK-05</text>
+<text x="660.00" y="679.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="600" fill="#0F172A" text-anchor="start">Seated Knee Clearance Beneath Sliding Utility Drawer</text>
+<text x="1055.00" y="679.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="500" fill="#0F172A" text-anchor="start">623.0 mm clear height</text>
+<text x="1335.00" y="679.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.2" font-weight="500" fill="#475569" text-anchor="start">&gt;= 600.0 mm (EN 527 min)</text>
+<rect x="1555.00" y="666.00" width="58.00" height="18.00" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.0" rx="3"/>
+<text x="1584.00" y="678.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">PASS</text>
+<rect x="515.00" y="690.00" width="1110.00" height="29.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="525.00" y="708.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#1D4ED8" text-anchor="start">CHK-06</text>
+<text x="660.00" y="708.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="600" fill="#0F172A" text-anchor="start">Rail-Mounted File Rack Fit (A4 / Foolscap / 16&quot; Lapt</text>
+<text x="1055.00" y="708.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="500" fill="#0F172A" text-anchor="start">360 × 310 mm int.</text>
+<text x="1335.00" y="708.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.2" font-weight="500" fill="#475569" text-anchor="start">&gt;= 358 × 305 mm clear</text>
+<rect x="1555.00" y="695.00" width="58.00" height="18.00" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.0" rx="3"/>
+<text x="1584.00" y="707.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">PASS</text>
+<rect x="515.00" y="719.00" width="1110.00" height="29.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="525.00" y="737.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#1D4ED8" text-anchor="start">CHK-07</text>
+<text x="660.00" y="737.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="600" fill="#0F172A" text-anchor="start">Twin Steel Rail Yield Safety Factor (1800 XL @ 140 k</text>
+<text x="1055.00" y="737.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="500" fill="#0F172A" text-anchor="start">σ = 31.3 MPa (SF = 8.0×)</text>
+<text x="1335.00" y="737.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.2" font-weight="500" fill="#475569" text-anchor="start">Safety Factor &gt;= 5.0×</text>
+<rect x="1555.00" y="724.00" width="58.00" height="18.00" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.0" rx="3"/>
+<text x="1584.00" y="736.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">PASS</text>
+<rect x="515.00" y="748.00" width="1110.00" height="29.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="525.00" y="766.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#1D4ED8" text-anchor="start">CHK-08</text>
+<text x="660.00" y="766.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="600" fill="#0F172A" text-anchor="start">Twin Steel Rail Mid-Span Deflection (1800 XL @ 140 k</text>
+<text x="1055.00" y="766.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="500" fill="#0F172A" text-anchor="start">1.89 mm (L/771)</text>
+<text x="1335.00" y="766.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.2" font-weight="500" fill="#475569" text-anchor="start">&lt;= 4.06 mm (BIFMA L/360)</text>
+<rect x="1555.00" y="753.00" width="58.00" height="18.00" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.0" rx="3"/>
+<text x="1584.00" y="765.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">PASS</text>
+<rect x="515.00" y="777.00" width="1110.00" height="29.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="525.00" y="795.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#1D4ED8" text-anchor="start">CHK-STD-REGULAR-FIT</text>
+<text x="660.00" y="795.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="600" fill="#0F172A" text-anchor="start">VANTAGE Standard Desk — Regular: Simultaneous Add-On</text>
+<text x="1055.00" y="795.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="500" fill="#0F172A" text-anchor="start">Pitch 365 · Knee 610 · Clamp 135</text>
+<text x="1335.00" y="795.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.2" font-weight="500" fill="#475569" text-anchor="start">Pitch=365, Knee&gt;=600, Clamp&gt;=75</text>
+<rect x="1555.00" y="782.00" width="58.00" height="18.00" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.0" rx="3"/>
+<text x="1584.00" y="794.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">PASS</text>
+<rect x="515.00" y="806.00" width="1110.00" height="29.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="525.00" y="824.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#1D4ED8" text-anchor="start">CHK-STD-XL-FIT</text>
+<text x="660.00" y="824.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="600" fill="#0F172A" text-anchor="start">VANTAGE Standard Desk — Executive XL: Simultaneous A</text>
+<text x="1055.00" y="824.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="500" fill="#0F172A" text-anchor="start">Pitch 365 · Knee 910 · Clamp 185</text>
+<text x="1335.00" y="824.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.2" font-weight="500" fill="#475569" text-anchor="start">Pitch=365, Knee&gt;=600, Clamp&gt;=75</text>
+<rect x="1555.00" y="811.00" width="58.00" height="18.00" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.0" rx="3"/>
+<text x="1584.00" y="823.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">PASS</text>
+<rect x="515.00" y="835.00" width="1110.00" height="29.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="525.00" y="853.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#1D4ED8" text-anchor="start">CHK-LSHAPE-STUDIO-LGEO</text>
+<text x="660.00" y="853.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="600" fill="#0F172A" text-anchor="start">VANTAGE L-Shaped Desk — Studio L (Reversible): Dual-</text>
+<text x="1055.00" y="853.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="500" fill="#0F172A" text-anchor="start">Total 1400 · Pitch 365/365 · Stable=True</text>
+<text x="1335.00" y="853.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.2" font-weight="500" fill="#475569" text-anchor="start">Total=1400, Clamp&gt;=75, Stable</text>
+<rect x="1555.00" y="840.00" width="58.00" height="18.00" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.0" rx="3"/>
+<text x="1584.00" y="852.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">PASS</text>
+<rect x="515.00" y="864.00" width="1110.00" height="29.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="525.00" y="882.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#1D4ED8" text-anchor="start">CHK-LSHAPE-XL-LGEO</text>
+<text x="660.00" y="882.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.8" font-weight="600" fill="#0F172A" text-anchor="start">VANTAGE L-Shaped Desk — Executive L (Reversible): Du</text>
+<text x="1055.00" y="882.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="500" fill="#0F172A" text-anchor="start">Total 1600 · Pitch 365/365 · Stable=True</text>
+<text x="1335.00" y="882.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="8.2" font-weight="500" fill="#475569" text-anchor="start">Total=1600, Clamp&gt;=75, Stable</text>
+<rect x="1555.00" y="869.00" width="58.00" height="18.00" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.0" rx="3"/>
+<text x="1584.00" y="881.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">PASS</text>
+<rect x="65.00" y="765.00" width="420.00" height="192.50" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1" rx="4"/>
+<rect x="65.00" y="765.00" width="420.00" height="24.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.0" rx="3"/>
+<text x="77.00" y="781.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">WORKSHOP QC &amp; TEST PROTOCOL</text>
+<text x="77.00" y="805.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">1. STEEL: ISO 2768-m (±0.5 mm cut, ±0.2 mm laser slots).</text>
+<text x="77.00" y="821.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">   Powder coat 70–90 µm, adhesion ASTM D3359 5B.</text>
+<text x="77.00" y="838.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">2. TIMBER: Kiln 8–10% MC; flatness &lt;= 0.5 mm over 1800 mm;</text>
+<text x="77.00" y="854.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">   All M6 brass inserts flush-recessed 0.5 mm below underside.</text>
+<text x="77.00" y="871.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">3. MODULAR RAIL FIT TEST: CPU Rack, File Rack &amp; Drawer</text>
+<text x="77.00" y="887.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">   hook, slide smoothly &amp; hand-lock on BOTH rails in &lt;30 sec.</text>
+<text x="77.00" y="904.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">4. LIFT CYCLING: 10× full 650–1,250 mm cycles under 100%</text>
+<text x="77.00" y="920.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">   dynamic load; &lt;= 45 dB @ 1 m &amp; gyro stop &lt;= 120 N.</text>
+<text x="77.00" y="937.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">5. COMPLETE BOQ: Refer Sheets 08 &amp; 09 + CSV Spreadsheets.</text>
+</svg>

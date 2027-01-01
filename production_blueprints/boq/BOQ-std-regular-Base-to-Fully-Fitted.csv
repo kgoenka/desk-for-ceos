@@ -1,0 +1,37 @@
+Build Stage,Part Code,Trade,Component Description,Material & Dimensions Spec,Qty,Unit,Unit Wt (kg),Ext. Wt (kg)
+0 · Base Desk,TOP-STD-1500,Carpentry,Finished Desktop Slab (1500×750×30 mm · 45°×4 mm front chamfer · CNC bored),Area 1.125 m² · Edge 4.5 m · OLED pocket 122×28×18D,1,nos,21.5,21.5
+0 · Base Desk,FRM-CCH-500,Carpentry/Steel,Recessed Anti-Warp Steel C-Channels (Solid Walnut & Oak tops only),38×12×3.0 CRCA · L=500 mm · Flush 12.5 mm rout,2,nos,0.95,1.9
+0 · Base Desk,FRM-RL-1320,Sheet Metal,Twin Modular Quick-Release Steel Under-Frame Rails (365.0 mm Pitch),45W×35H×3.0 CRCA · L=1320 mm · 15 mm slot · Ø10 @ 50 mm,2,nos,3.83,7.66
+0 · Base Desk,FRM-WNG-500,Sheet Metal,Welded Gusseted Side Wing Brackets (Ties Front & Rear Rails to Columns),4.0 mm CRCA · 500 × 84 × 35 mm · Matte Black PC,2,nos,1.85,3.7
+0 · Base Desk,FRM-TRY-1060,Sheet Metal,Concealed Hinged Steel Cable Tray (45° Drop-Access) + 2× Latch Hinges,1.5 mm CRCA · 1060 × 115 × 105 mm,1,set,3.29,3.29
+0 · Base Desk,LFT-COL-2X,Actuator,3-Stage Inverted Telescoping Lifting Columns (70/65/60 mm · 600 mm Stroke),24V BLDC · Dual Hall Sync ±0.5 mm · POM Glides · 140 kg,2,nos,7.6,15.2
+0 · Base Desk,LFT-FT-640,Sheet Metal,Heavy-Gauge Steel Base Feet (640×70×20 mm) + 4× M10 Leveling Glides,5.0 mm Welded Steel + Rubber Non-Slip Pads,1,pair,4.4,4.4
+0 · Base Desk,ELC-CTL-300W,Electrical,"Dual-Channel 300W SMPS Control Box (3-Axis Gyro Anti-Collision, <0.1W Stby)",100–240V AC -> 24V DC · PWM Soft-Start/Stop · 2× 1.2 m Leads,1,set,1.15,1.15
+0 · Base Desk,ELC-KPD-OLED,Electrical,"Flush Edge-Mounted OLED Height Controller (0.1 cm Readout, 4 Presets, RJ45)",122 × 28 × 18 mm Anodized Bezel + 1.4 m Data Cable,1,nos,0.18,0.18
+0 · Base Desk,ELC-PWR-SPN,Electrical,2.5 m IEC C13 Mains Cord + Magnetic Leg Cable Spine + 8× Clip-On Wire Clips,Single Clean Cord Drop to Wall,1,set,0.65,0.65
+0 · Base Desk,HDW-INS-M6,Fasteners,Hex-Drive Brass Threaded Inserts + M6×20 SS304 + Ø18 EPDM Fender Washers,10× Frame (Slotted Y-Move) + C-Channel Set (Ø8.8×17 Blind),20,set,0.02,0.4
+0 · Base Desk,HDW-BLT-M8,Fasteners,Grade 10.9 M8 Structural Knockdown Bolts (8 Col + 16 Rail + 8 Foot) + Washers,Black Oxide ISO 4762 SHCS + Serrated Lock Washers,32,nos,0.025,0.8
+0 · Base Desk,PKG-BOX-2X,Packaging,Dual-Box Drop-Tested 7-Ply Corrugated Cartons + High-Density EPE Corner Foam,Box 1: Desktop Slab · Box 2: Frame & Lift Kit,1,set,0.0,0.0
++1 · CPU Rack (MOD-CPU-BLK),CPU-CAR-395,Sheet Metal,Universal Quick-Release Bridge Carrier Plate (Rear Captive J-Hook),3.0 mm CRCA · 260 × 395 mm · Matte Black PC,1,nos,1.35,1.35
++1 · CPU Rack (MOD-CPU-BLK),CPU-SLD-240,Sheet Metal,Adjustable Width Top Slide Bar + 2× Telescopic Suspension Straps + Base Cradle,2.5 mm CRCA · W 120–240 × H 300–540 mm,1,set,2.45,2.45
++1 · CPU Rack (MOD-CPU-BLK),HDW-KNB-M8,Hardware,Ø36 mm Anodized Knurled M8×25 Hand-Knob + Captive Steel T-Shoe + Ø8 Index Pin,Al 6061-T6 / SS304 / EN8 Steel,2,set,0.14,0.28
++1 · CPU Rack (MOD-CPU-BLK),CPU-PAD-SIL,Elastomer,Silicone Anti-Scratch & Vibration Damping Pads (Rail + PC Contact Faces),3.0 mm Shore-60A Black Silicone,6,nos,0.03,0.18
++1 · CPU Rack (MOD-CPU-BLK),HDW-THM-M6,Hardware,M6×16 mm Tool-Free Thumb-Lock Screws (Height/Width Adjustment),SS304 Black Oxide,4,nos,0.035,0.14
++2 · File Rack (MOD-FILE-BLK),CPU-CAR-395,Sheet Metal,Universal Quick-Release Bridge Carrier Plate (Shared Tooling w/ CPU Rack),3.0 mm CRCA · 260 × 395 mm · Matte Black PC,1,nos,1.35,1.35
++2 · File Rack (MOD-FILE-BLK),FIL-BSK-366,Sheet Metal,Welded 3-Slot Vertical Organizer U-Basket (360 mm Clear Internal Depth),2.0 mm CRCA · 260 W × 366 D × 310 H mm,1,nos,1.45,1.45
++2 · File Rack (MOD-FILE-BLK),FIL-DIV-300,Sheet Metal,Removable Slotted Vertical Steel Dividers (Forms 3× 82 mm Compartments),1.5 mm CRCA · 355 × 280 mm,2,nos,0.21,0.42
++2 · File Rack (MOD-FILE-BLK),FIL-FLT-360,Soft Trim,Die-Cut Charcoal Acoustic Felt Base Liner,3.0 mm High-Density PET Felt · 256 × 360 mm,1,nos,0.1,0.1
++2 · File Rack (MOD-FILE-BLK),HDW-KNB-M8,Hardware,Ø36 mm Anodized Knurled M8×25 Hand-Knob + Captive Steel T-Shoe + Ø8 Index Pin,Al 6061-T6 / SS304 / EN8 Steel,2,set,0.14,0.28
++3 · Utility Drawer (MOD-DRW-BLK),DRW-BRK-365,Sheet Metal,Quick-Release Under-Rail Hanging Brackets (365 mm Universal Pitch),3.0 mm CRCA · Left & Right Pair,1,pair,0.9,0.9
++3 · Utility Drawer (MOD-DRW-BLK),DRW-TRY-540,Sheet Metal,Folded Ultra-Slim Steel Drawer Box w/ Chamfered Finger Pull,1.5 mm CRCA · 540 W × 310 D × 52 H mm,1,nos,2.05,2.05
++3 · Utility Drawer (MOD-DRW-BLK),DRW-SLD-220,Hardware,Full-Extension Telescopic Ball-Bearing Drawer Slides (220 mm Travel),Zinc-Plated Steel · 35 mm Compact Side-Mount,1,pair,0.72,0.72
++3 · Utility Drawer (MOD-DRW-BLK),DRW-FLT-530,Soft Trim,Removable Molded 3-Zone Charcoal Acoustic Felt Organizer Tray,3.0 mm PET Felt · 530 × 300 mm,1,nos,0.15,0.15
++3 · Utility Drawer (MOD-DRW-BLK),HDW-KNB-M8,Hardware,Ø36 mm Anodized Knurled M8×25 Hand-Knob + Captive Steel T-Shoe,Al 6061-T6 / SS304,2,set,0.14,0.28
++4 · Monitor Arms (MOD-MON-DUAL),MON-CLM-75,Cast Alloy,"Reinforced Rear Edge C-Clamp Base (15–55 mm Slab Grip, <=75 mm Foot Depth)",ADC12 Die-Cast Aluminum + EVA Protection Pads,1,nos,1.35,1.35
++4 · Monitor Arms (MOD-MON-DUAL),MON-ARM-GS,Cast Alloy,Counterbalanced Gas-Spring Articulated Arm w/ Snap-In Internal Wire Covers,"Anodized Matte Black Al · 2–10 kg / Up to 34""",2,nos,2.15,4.3
++4 · Monitor Arms (MOD-MON-DUAL),MON-VSA-100,Hardware,Quick-Release VESA 75×75 / 100×100 Head Plate + 8× M4×12 Thumbscrews + Hex Key,2.5 mm CRCA Steel + SS304 Fasteners,2,set,0.225,0.45
++5 · Ambient RGB (MOD-RGB-BAR),RGB-TRK-1400,Extrusion,30° Angled Magnetic Aluminum Diffuser Channel (Snaps to Cable Tray Rear),Al 6063 + Neodymium Strip · 1400 × 15 × 14 mm,1,nos,0.38,0.38
++5 · Ambient RGB (MOD-RGB-BAR),RGB-COB-1400,Electrical,Dot-Free Milky Optical Silicone Diffuser + High-Density 2700K-6500K RGBW COB Strip,5V DC / 10W · CRI > 90 · 1400 mm,1,nos,0.18,0.18
++5 · Ambient RGB (MOD-RGB-BAR),RGB-CTL-USBC,Electrical,Inline Rotary Dimmer + BLE/Wi-Fi Controller + 1.2 m Braided USB-C Lead,5V / 2A USB-C Plug into Cable Tray Strip,1,set,0.14,0.14
+SUMMARY,BASE-TOTAL,All Trades,VANTAGE Standard Desk — Regular — BASE DESK ONLY,1500 × 750 × 30 mm,1,desk,60.8,60.8
+SUMMARY,FULL-TOTAL,All Trades,VANTAGE Standard Desk — Regular — FULLY FITTED (Base + All 5 Add-Ons),1500 × 750 × 30 mm + CPU + File + Drawer + Dual Arm + RGB,1,desk,79.7,79.7

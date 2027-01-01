@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
+<rect x="0" y="0" width="1680.0" height="1188.0" fill="#FFFFFF"/>
+<defs><pattern id="cadgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="0.7"/></pattern><pattern id="hatchSteel" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.2"/></pattern><pattern id="hatchWood" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q6 1 12 3" fill="none" stroke="#B4845C" stroke-width="0.7" opacity="0.55"/></pattern></defs>
+<rect x="28" y="28" width="1624.0" height="1132.0" fill="url(#cadgrid)" stroke="#0F172A" stroke-width="2.2"/>
+<rect x="18" y="18" width="1644.0" height="1152.0" fill="none" stroke="#0F172A" stroke-width="0.9"/>
+<text x="163.3" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">1</text>
+<text x="163.3" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">1</text>
+<text x="434.0" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">2</text>
+<text x="434.0" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">2</text>
+<text x="704.7" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">3</text>
+<text x="704.7" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">3</text>
+<text x="975.3" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">4</text>
+<text x="975.3" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">4</text>
+<text x="1246.0" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">5</text>
+<text x="1246.0" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">5</text>
+<text x="1516.7" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">6</text>
+<text x="1516.7" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">6</text>
+<text x="23" y="169.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">A</text>
+<text x="1657.0" y="169.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">A</text>
+<text x="23" y="452.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">B</text>
+<text x="1657.0" y="452.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">B</text>
+<text x="23" y="735.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">C</text>
+<text x="1657.0" y="735.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">C</text>
+<text x="23" y="1018.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">D</text>
+<text x="1657.0" y="1018.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">D</text>
+<rect x="992.0" y="1052.0" width="660" height="108" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>
+<rect x="992.0" y="1052.0" width="660" height="26" fill="#0F172A"/>
+<text x="1004.0" y="1069.0" font-family="monospace" font-size="11" font-weight="700" fill="#FFFFFF">VANTAGE ARCHITECTURAL WORKSPACES · PRODUCTION ENGINEERING DRAWING</text>
+<line x1="992.0" y1="1124.0" x2="1652.0" y2="1124.0" stroke="#0F172A" stroke-width="1.0"/>
+<line x1="1472.0" y1="1078.0" x2="1472.0" y2="1160.0" stroke="#0F172A" stroke-width="1.0"/>
+<line x1="1212.0" y1="1124.0" x2="1212.0" y2="1160.0" stroke="#0F172A" stroke-width="1.0"/>
+<line x1="1572.0" y1="1124.0" x2="1572.0" y2="1160.0" stroke="#0F172A" stroke-width="1.0"/>
+<text x="1004.0" y="1098.0" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Modular Add-Ons Production Schematics (All 5 Modules)</text>
+<text x="1004.0" y="1115.0" font-family="sans-serif" font-size="8.6" fill="#475569">CPU Rack · Rail-Mounted File Organizer · Sliding Drawer · Monitor Arms · Diffused RG</text>
+<text x="1482.0" y="1096.0" font-family="monospace" font-size="9" fill="#475569">DRAWING NO.</text>
+<text x="1482.0" y="1115.0" font-family="monospace" font-size="13.5" font-weight="700" fill="#1D4ED8">VNT-BP-06</text>
+<text x="1004.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">UNITS / TOLERANCE</text>
+<text x="1004.0" y="1152.0" font-family="monospace" font-size="9.5" font-weight="700" fill="#0F172A">MM · ISO 2768-m / WOOD ±0.5</text>
+<text x="1222.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">PROJECTION &amp; SCALE</text>
+<text x="1222.0" y="1152.0" font-family="monospace" font-size="9.2" font-weight="700" fill="#0F172A">3RD ANGLE · 1:4 / 1:5 (A3)</text>
+<text x="1482.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">REV / DATE</text>
+<text x="1482.0" y="1152.0" font-family="monospace" font-size="8.8" font-weight="700" fill="#0F172A">R1.0 · 2027-01-01</text>
+<text x="1580.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">SHEET</text>
+<text x="1580.0" y="1152.0" font-family="monospace" font-size="10.5" font-weight="700" fill="#0F172A">06 / 09</text>
+<rect x="65.00" y="80.00" width="495.00" height="515.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" rx="5"/>
+<rect x="65.00" y="80.00" width="495.00" height="30.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.0" rx="4"/>
+<text x="77.00" y="99.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">01 · UNDER-DESK CPU RACK (MOD-CPU-BLK · 25 kg RATED)</text>
+<rect x="145.00" y="165.00" width="154.80" height="14.00" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="160.00" y="179.00" width="124.80" height="10.00" fill="#475569" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="160.00" y="189.00" width="10.00" height="259.20" fill="#64748B" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="274.80" y="189.00" width="10.00" height="259.20" fill="#64748B" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="160.00" y="436.20" width="124.80" height="12.00" fill="#475569" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="174.00" y="205.00" width="111.36" height="237.60" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="222.40" y="310.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#B45309" text-anchor="middle">PC TOWER</text>
+<text x="222.40" y="325.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="500" fill="#B45309" text-anchor="middle">W: 120–240 mm</text>
+<text x="222.40" y="339.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="500" fill="#B45309" text-anchor="middle">H: 300–540 mm</text>
+<line x1="160.00" y1="452.20" x2="160.00" y2="476.20" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="284.80" y1="452.20" x2="284.80" y2="476.20" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="160.00" y1="470.20" x2="284.80" y2="470.20" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="160.00,470.20 167.00,467.60 167.00,472.80" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="284.80,470.20 277.80,467.60 277.80,472.80" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="182.20" y="461.20" width="80.40" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="222.40" y="472.70" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">260 MAX EXT</text>
+<line x1="156.00" y1="189.00" x2="128.00" y2="189.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="156.00" y1="448.20" x2="128.00" y2="448.20" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="134.00" y1="189.00" x2="134.00" y2="448.20" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="134.00,189.00 131.40,196.00 136.60,196.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="134.00,448.20 131.40,441.20 136.60,441.20" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="126.00" y="278.40" width="16.00" height="80.40" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="137.50" y="318.60" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" transform="rotate(-90 137.50 318.60)">300–540 ADJ</text>
+<rect x="360.00" y="165.00" width="165.90" height="12.00" fill="#334155" stroke="#0F172A" stroke-width="1.4"/>
+<circle cx="374.00" cy="181.00" r="6.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.1"/>
+<rect x="510.00" y="159.00" width="12.00" height="12.00" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.1"/>
+<rect x="380.00" y="177.00" width="130.00" height="259.20" fill="none" stroke="#334155" stroke-width="1.6"/>
+<text x="445.00" y="300.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#475569" text-anchor="middle">SIDE PROFILE</text>
+<text x="445.00" y="315.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="500" fill="#1D4ED8" text-anchor="middle">395 mm Carrier</text>
+<text x="445.00" y="329.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#047857" text-anchor="middle">38 mm Floor Gap</text>
+<text x="445.00" y="342.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="7.8" font-weight="500" fill="#047857" text-anchor="middle">@ 650 mm Min H</text>
+<text x="79.00" y="505.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Material: 2.5 mm CRCA steel, powder-coated Matte Black.</text>
+<text x="79.00" y="523.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Mount: Twin-rail bridge (365 mm pitch) + 2× front M8 hand-knobs.</text>
+<text x="79.00" y="541.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Safety: Rear captive J-hook + 3 mm silicone pads; 25 kg load tested.</text>
+<text x="79.00" y="559.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Removal: Unscrew 2 front hand-knobs -&gt; slide off in &lt;20 sec.</text>
+<rect x="582.00" y="80.00" width="495.00" height="515.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" rx="5"/>
+<rect x="582.00" y="80.00" width="495.00" height="30.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.0" rx="4"/>
+<text x="594.00" y="99.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">02 · RAIL-MOUNTED FILE RACK (MOD-FILE-BLK · 15 kg RATED)</text>
+<rect x="652.00" y="175.00" width="165.60" height="12.00" fill="#334155" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="662.00" y="187.00" width="145.60" height="173.60" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+<line x1="710.50" y1="187.00" x2="710.50" y2="360.60" stroke="#1D4ED8" stroke-width="1.5"/>
+<line x1="759.05" y1="187.00" x2="759.05" y2="360.60" stroke="#1D4ED8" stroke-width="1.5"/>
+<rect x="664.00" y="354.60" width="141.60" height="5.00" fill="#475569" stroke="none" stroke-width="1.6"/>
+<text x="734.80" y="265.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#1D4ED8" text-anchor="middle">3× 82 mm SLOTS</text>
+<text x="734.80" y="281.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="500" fill="#1D4ED8" text-anchor="middle">A4 / FOOLSCAP</text>
+<text x="734.80" y="295.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="500" fill="#1D4ED8" text-anchor="middle">+ 16&quot; LAPTOP</text>
+<line x1="662.00" y1="364.60" x2="662.00" y2="390.60" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="807.60" y1="364.60" x2="807.60" y2="390.60" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="662.00" y1="384.60" x2="807.60" y2="384.60" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="662.00,384.60 669.00,382.00 669.00,387.20" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="807.60,384.60 800.60,382.00 800.60,387.20" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="704.20" y="375.60" width="61.20" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="734.80" y="387.10" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">260 mm W</text>
+<line x1="658.00" y1="187.00" x2="632.00" y2="187.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="658.00" y1="360.60" x2="632.00" y2="360.60" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="638.00" y1="187.00" x2="638.00" y2="360.60" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="638.00,187.00 635.40,194.00 640.60,194.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="638.00,360.60 635.40,353.60 640.60,353.60" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="630.00" y="243.20" width="16.00" height="61.20" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="641.50" y="273.80" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" transform="rotate(-90 641.50 273.80)">310 mm H</text>
+<rect x="854.00" y="175.00" width="189.60" height="12.00" fill="#334155" stroke="#0F172A" stroke-width="1.4"/>
+<circle cx="872.00" cy="191.00" r="6.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.1"/>
+<rect x="1034.00" y="169.00" width="12.00" height="12.00" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.1"/>
+<rect x="866.00" y="187.00" width="175.68" height="173.60" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="954.00" y="270.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">SIDE VIEW</text>
+<text x="954.00" y="286.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">360 CLEAR INT.</text>
+<text x="954.00" y="301.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#047857" text-anchor="middle">Same Rail Clamp</text>
+<text x="954.00" y="314.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#047857" text-anchor="middle">as CPU Rack!</text>
+<line x1="866.00" y1="364.60" x2="866.00" y2="390.60" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1041.68" y1="364.60" x2="1041.68" y2="390.60" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="866.00" y1="384.60" x2="1041.68" y2="384.60" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="866.00,384.60 873.00,382.00 873.00,387.20" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="1041.68,384.60 1034.68,382.00 1034.68,387.20" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="891.24" y="375.60" width="125.20" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="953.84" y="387.10" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">366 mm D (360 INT)</text>
+<text x="596.00" y="505.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• IDENTICAL MOUNTING TO CPU RACK: Uses exact same 395 mm twin-rail</text>
+<text x="596.00" y="523.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">  quick-release carrier (rear J-hook + 2× front knurled M8 hand-knobs).</text>
+<text x="596.00" y="541.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Capacity: 3 vertical slots w/ removable dividers + 3 mm felt base (15 kg).</text>
+<text x="596.00" y="559.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Interchangeable Left/Right/Return Wing; user-removable in 15 sec.</text>
+<rect x="1099.00" y="80.00" width="520.00" height="515.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" rx="5"/>
+<rect x="1099.00" y="80.00" width="520.00" height="30.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.0" rx="4"/>
+<text x="1111.00" y="99.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">03 · SLIDING UTILITY DRAWER (MOD-DRW-BLK · 8 kg RATED)</text>
+<rect x="1207.00" y="160.00" width="302.40" height="173.60" fill="#ECFDF5" stroke="#047857" stroke-width="1.8"/>
+<line x1="1307.80" y1="168.00" x2="1307.80" y2="325.60" stroke="#047857" stroke-width="1.0" stroke-dasharray="3,2"/>
+<line x1="1408.60" y1="168.00" x2="1408.60" y2="325.60" stroke="#047857" stroke-width="1.0" stroke-dasharray="3,2"/>
+<text x="1358.20" y="246.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">ULTRA-SLIM FELT-LINED TRAY</text>
+<text x="1358.20" y="262.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="500" fill="#047857" text-anchor="middle">540 × 310 × 52 mm H (BALL-BEARING)</text>
+<rect x="1199.00" y="166.00" width="8.00" height="168.00" fill="#475569" stroke="#0F172A" stroke-width="1.0"/>
+<rect x="1509.40" y="166.00" width="8.00" height="168.00" fill="#475569" stroke="#0F172A" stroke-width="1.0"/>
+<rect x="1207.00" y="333.60" width="302.40" height="53.20" fill="none" stroke="#047857" stroke-width="1.1" stroke-dasharray="5,3"/>
+<text x="1358.20" y="362.72" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#047857" text-anchor="middle">220 mm FULL-EXTENSION TRAVEL (CLEARS 35 mm RAIL)</text>
+<line x1="1207.00" y1="156.00" x2="1207.00" y2="134.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1509.40" y1="156.00" x2="1509.40" y2="134.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1207.00" y1="140.00" x2="1509.40" y2="140.00" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="1207.00,140.00 1214.00,137.40 1214.00,142.60" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="1509.40,140.00 1502.40,137.40 1502.40,142.60" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="1327.60" y="131.00" width="61.20" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="1358.20" y="142.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">540 mm W</text>
+<line x1="1203.00" y1="160.00" x2="1173.00" y2="160.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1203.00" y1="333.60" x2="1173.00" y2="333.60" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1179.00" y1="160.00" x2="1179.00" y2="333.60" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="1179.00,160.00 1176.40,167.00 1181.60,167.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="1179.00,333.60 1176.40,326.60 1181.60,326.60" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="1171.00" y="216.20" width="16.00" height="61.20" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="1182.50" y="246.80" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" transform="rotate(-90 1182.50 246.80)">310 mm D</text>
+<rect x="1144.00" y="415.00" width="430.00" height="16.00" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.3"/>
+<rect x="1154.00" y="431.00" width="410.00" height="26.00" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+<text x="1359.00" y="448.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" fill="#047857" text-anchor="middle">35 RAIL + 52 DRAWER = 87 mm DROP (623 mm KNEE CLEAR @ 740H)</text>
+<text x="1113.00" y="505.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Mount: Quick-release twin-rail hanging brackets (zero wood screws).</text>
+<text x="1113.00" y="523.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Slides cleanly forward BELOW the 35 mm steel rails -&gt; zero collision!</text>
+<text x="1113.00" y="541.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Profile: 52 mm ultra-slim tray retains 623 mm knee clearance @ 740H.</text>
+<text x="1113.00" y="559.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Interior: Removable 3 mm charcoal felt divider insert; 8 kg rated.</text>
+<rect x="65.00" y="620.00" width="515.00" height="425.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" rx="5"/>
+<rect x="65.00" y="620.00" width="515.00" height="30.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.0" rx="4"/>
+<text x="77.00" y="639.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">04 · SINGLE &amp; DUAL MONITOR ARMS (MOD-MON-SINGLE / DUAL)</text>
+<rect x="135.00" y="865.00" width="210.00" height="22.00" fill="#F5EFE6" stroke="#7C4A22" stroke-width="1.8"/>
+<rect x="145.00" y="887.00" width="85.00" height="58.00" fill="#E2E8F0" stroke="#334155" stroke-width="1.3"/>
+<text x="187.00" y="920.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#334155" text-anchor="middle">TRAY</text>
+<rect x="230.00" y="889.00" width="12.00" height="12.00" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<rect x="280.00" y="855.00" width="65.00" height="10.00" fill="#1E293B" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="337.00" y="855.00" width="12.00" height="72.00" fill="#1E293B" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="285.00" y="913.00" width="64.00" height="14.00" fill="#334155" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="303.00" y="887.00" width="10.00" height="26.00" fill="#94A3B8" stroke="#0F172A" stroke-width="1.1"/>
+<line x1="315.00" y1="855.00" x2="315.00" y2="800.00" stroke="#0F172A" stroke-width="8"/>
+<line x1="315.00" y1="800.00" x2="245.00" y2="730.00" stroke="#334155" stroke-width="7"/>
+<line x1="245.00" y1="730.00" x2="290.00" y2="690.00" stroke="#475569" stroke-width="6"/>
+<rect x="287.00" y="660.00" width="14.00" height="58.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.5"/>
+<text x="395.00" y="685.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="start">VESA 75×75 / 100×100</text>
+<text x="395.00" y="702.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="500" fill="#475569" text-anchor="start">Up to 34&quot; / 10 kg per arm</text>
+<text x="395.00" y="719.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="500" fill="#475569" text-anchor="start">360° Rot · ±90° Swivel</text>
+<text x="395.00" y="736.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="600" fill="#1D4ED8" text-anchor="start">Internal Cable Channel</text>
+<line x1="280.00" y1="931.00" x2="280.00" y2="953.00" stroke="#047857" stroke-width="0.85"/>
+<line x1="345.00" y1="931.00" x2="345.00" y2="953.00" stroke="#047857" stroke-width="0.85"/>
+<line x1="280.00" y1="947.00" x2="345.00" y2="947.00" stroke="#047857" stroke-width="1.05"/>
+<polygon points="280.00,947.00 287.00,944.40 287.00,949.60" fill="#047857" stroke="none" stroke-width="1.6"/>
+<polygon points="345.00,947.00 338.00,944.40 338.00,949.60" fill="#047857" stroke="none" stroke-width="1.6"/>
+<rect x="259.50" y="938.00" width="106.00" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="312.50" y="949.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">75 mm MAX CLAMP</text>
+<text x="79.00" y="978.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Clamp Range: 15–55 mm slabs (fits 30 mm timber/Fenix &amp; 24 mm stone).</text>
+<text x="79.00" y="996.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Verified Rear Clearance: 85 mm (Studio L) to 185 mm (XL) behind RGB bar.</text>
+<text x="79.00" y="1014.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Dual Arm mounts on single shared heavy-duty reinforced rear clamp base.</text>
+<rect x="602.00" y="620.00" width="455.00" height="425.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" rx="5"/>
+<rect x="602.00" y="620.00" width="455.00" height="30.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.0" rx="4"/>
+<text x="614.00" y="639.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">05 · DIFFUSED AMBIENT RGB BAR (MOD-RGB-BAR)</text>
+<rect x="667.00" y="735.00" width="135.00" height="115.00" fill="#E2E8F0" stroke="#334155" stroke-width="1.8"/>
+<text x="734.00" y="797.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#334155" text-anchor="middle">REAR FACE OF</text>
+<text x="734.00" y="811.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#334155" text-anchor="middle">STEEL CABLE TRAY</text>
+<polygon points="802.00,755.00 840.00,755.00 840.00,797.00 802.00,810.00" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+<line x1="844.00" y1="777.00" x2="962.00" y2="752.00" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5,3"/>
+<line x1="844.00" y1="777.00" x2="962.00" y2="777.00" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5,3"/>
+<line x1="844.00" y1="777.00" x2="962.00" y2="802.00" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5,3"/>
+<line x1="844.00" y1="777.00" x2="962.00" y2="827.00" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5,3"/>
+<line x1="969.00" y1="705.00" x2="969.00" y2="870.00" stroke="#0F172A" stroke-width="2.2"/>
+<text x="981.00" y="790.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#B45309" text-anchor="start" transform="rotate(-90 981.00 790.00)">WALL WASH</text>
+<text x="852.00" y="839.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#B45309" text-anchor="middle">30° OPTICAL DIFFUSER</text>
+<text x="616.00" y="938.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Length: 1,400 mm track (15 × 14 mm); magnetic snap-on steel channel.</text>
+<text x="616.00" y="956.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Zero adhesive residue — magnetically attaches to steel cable tray rear.</text>
+<text x="616.00" y="974.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Power: 5V / 2A USB-C tapped directly inside concealed cable tray.</text>
+<text x="616.00" y="992.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Modes: 2700K–6500K CRI&gt;90 architectural white + 16M dot-free RGB.</text>
+<text x="616.00" y="1010.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A" text-anchor="start">• Control: Inline tactile rotary dimmer + mobile app sync.</text>
+</svg>

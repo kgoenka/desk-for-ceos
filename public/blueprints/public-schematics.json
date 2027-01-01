@@ -1,0 +1,1192 @@
+{
+  "revision": "REV 1.0 \u2014 PRODUCTION RELEASE",
+  "sheets": [
+    {
+      "id": "VNT-BP-01",
+      "sheetNo": "01",
+      "category": "Standard Desk",
+      "title": "Standard Desk \u2014 Regular (1500 \u00d7 750 mm)",
+      "subtitle": "2-Leg Hydraulic Frame, CNC Insert Grid, Elevations & Section A-A",
+      "svgUrl": "/blueprints/VNT-BP-01-Standard-Regular-1500x750.svg"
+    },
+    {
+      "id": "VNT-BP-02",
+      "sheetNo": "02",
+      "category": "Standard Desk",
+      "title": "Standard Desk \u2014 Executive XL (1800 \u00d7 800 mm)",
+      "subtitle": "2-Leg 1460 mm Span, 3\u00d7 Anti-Warp C-Channels & 910 mm Knee Bay",
+      "svgUrl": "/blueprints/VNT-BP-02-Standard-XL-1800x800.svg"
+    },
+    {
+      "id": "VNT-BP-03",
+      "sheetNo": "03",
+      "category": "L-Shaped Desk",
+      "title": "L-Shaped Desk \u2014 Studio L (1600 \u00d7 1400 mm)",
+      "subtitle": "3-Column Reversible 90\u00b0 Butt Joinery, CG Triangle & Dual-Wing 365 mm Rails",
+      "svgUrl": "/blueprints/VNT-BP-03-LShape-Studio-1600x1400.svg"
+    },
+    {
+      "id": "VNT-BP-04",
+      "sheetNo": "04",
+      "category": "L-Shaped Desk",
+      "title": "L-Shaped Desk \u2014 Executive L (1800 \u00d7 1600 mm)",
+      "subtitle": "3-Column 160 kg Corner Chassis, Cantilever Corner & Reversible Joinery",
+      "svgUrl": "/blueprints/VNT-BP-04-LShape-Executive-1800x1600.svg"
+    },
+    {
+      "id": "VNT-BP-05",
+      "sheetNo": "05",
+      "category": "Modular Rail",
+      "title": "Quick-Release Steel Under-Frame & Clamp (1:1 Detail)",
+      "subtitle": "45\u00d735\u00d73.0 CRCA Rail, Captive J-Hook, Knurled M8 Knob & Wood Slotting",
+      "svgUrl": "/blueprints/VNT-BP-05-Modular-Steel-Rail-Detail.svg"
+    },
+    {
+      "id": "VNT-BP-06",
+      "sheetNo": "06",
+      "category": "Modular Add-Ons",
+      "title": "All 5 Modular Add-Ons \u2014 Fabrication Schematics",
+      "subtitle": "CPU Rack, Rail File Rack, Utility Drawer, Monitor Arms & Diffused RGB",
+      "svgUrl": "/blueprints/VNT-BP-06-Modular-AddOns-Schematics.svg"
+    },
+    {
+      "id": "VNT-BP-07",
+      "sheetNo": "07",
+      "category": "Hydraulics & QC",
+      "title": "Hydraulic-Smooth Lift, Sync Wiring & QC Audit",
+      "subtitle": "3-Stage Telescoping Cutaway, 2/3-Leg Hall Sync & Verification Certificate",
+      "svgUrl": "/blueprints/VNT-BP-07-Hydraulic-Lift-Wiring-QC.svg"
+    },
+    {
+      "id": "VNT-BP-08",
+      "sheetNo": "08",
+      "category": "Complete BOQ",
+      "title": "Complete BOQ \u2014 Standard Desks & Add-On Kits",
+      "subtitle": "Standard Regular & XL Base Desk -> Progressive Add-Ons -> Fully Fitted",
+      "svgUrl": "/blueprints/VNT-BP-08-BOQ-Standard-and-AddOns.svg"
+    },
+    {
+      "id": "VNT-BP-09",
+      "sheetNo": "09",
+      "category": "Complete BOQ",
+      "title": "Complete BOQ \u2014 L-Shaped Desks & Finish Modifiers",
+      "subtitle": "Studio L & Executive L Base -> Fully Fitted + All 5 Finish Material Specs",
+      "svgUrl": "/blueprints/VNT-BP-09-BOQ-LShape-and-Finishes.svg"
+    }
+  ],
+  "audit": {
+    "revision": "REV 1.0 \u2014 PRODUCTION RELEASE",
+    "date": "2027-01-01",
+    "all_passed": true,
+    "total_checks": 12,
+    "checks": [
+      {
+        "code": "CHK-01",
+        "title": "Vertical Height Stack-Up (Min & Max)",
+        "formula": "30 + 555 + 35 + 30 = 650; + 600 = 1250",
+        "measured": "650.0 mm \u2013 1250.0 mm",
+        "requirement": "Exact 650.0 \u2013 1250.0 mm",
+        "status": "PASS"
+      },
+      {
+        "code": "CHK-02",
+        "title": "Lift Column Tube Overlap at 1,250 mm Max Height",
+        "formula": "(3\u00d7490 - 1090) / 2 joints",
+        "measured": "190.0 mm per joint",
+        "requirement": ">= 150.0 mm (BIFMA rigidity)",
+        "status": "PASS"
+      },
+      {
+        "code": "CHK-03",
+        "title": "Solid Wood Blind-Hole Cover Above M6 Brass Inserts",
+        "formula": "30.0 slab - 17.0 pre-drill",
+        "measured": "13.0 mm solid cover",
+        "requirement": ">= 12.0 mm (zero dimpling)",
+        "status": "PASS"
+      },
+      {
+        "code": "CHK-04",
+        "title": "Full-Tower CPU Rack Floor Clearance at 650 mm Min Height",
+        "formula": "620 - (35 rail + 7 carrier + 540 tower)",
+        "measured": "38.0 mm clear above floor",
+        "requirement": ">= 25.0 mm (zero floor crash)",
+        "status": "PASS"
+      },
+      {
+        "code": "CHK-05",
+        "title": "Seated Knee Clearance Beneath Sliding Utility Drawer (740H)",
+        "formula": "(740 - 30) - (35 rail + 52 drawer)",
+        "measured": "623.0 mm clear height",
+        "requirement": ">= 600.0 mm (EN 527 min)",
+        "status": "PASS"
+      },
+      {
+        "code": "CHK-06",
+        "title": "Rail-Mounted File Rack Fit (A4 / Foolscap / 16\" Laptop)",
+        "formula": "360 D \u00d7 310 H int vs 356\u00d7248 laptop",
+        "measured": "360 \u00d7 310 mm int.",
+        "requirement": ">= 358 \u00d7 305 mm clear",
+        "status": "PASS"
+      },
+      {
+        "code": "CHK-07",
+        "title": "Twin Steel Rail Yield Safety Factor (1800 XL @ 140 kg)",
+        "formula": "\u03c3 = (W\u00b7L/8)\u00b7(h/2) / (2\u00b7I_xx)",
+        "measured": "\u03c3 = 31.3 MPa (SF = 8.0\u00d7)",
+        "requirement": "Safety Factor >= 5.0\u00d7",
+        "status": "PASS"
+      },
+      {
+        "code": "CHK-08",
+        "title": "Twin Steel Rail Mid-Span Deflection (1800 XL @ 140 kg)",
+        "formula": "\u03b4 = 5\u00b7W\u00b7L\u00b3 / (384\u00b7E\u00b72\u00b7I_xx)",
+        "measured": "1.89 mm (L/771)",
+        "requirement": "<= 4.06 mm (BIFMA L/360)",
+        "status": "PASS"
+      },
+      {
+        "code": "CHK-STD-REGULAR-FIT",
+        "title": "VANTAGE Standard Desk \u2014 Regular: Simultaneous Add-Ons, Pitch & Rear Clamp",
+        "formula": "Pitch=365.0; KneeW=610; Clamp=135",
+        "measured": "Pitch 365 \u00b7 Knee 610 \u00b7 Clamp 135",
+        "requirement": "Pitch=365, Knee>=600, Clamp>=75",
+        "status": "PASS"
+      },
+      {
+        "code": "CHK-STD-XL-FIT",
+        "title": "VANTAGE Standard Desk \u2014 Executive XL: Simultaneous Add-Ons, Pitch & Rear Clamp",
+        "formula": "Pitch=365.0; KneeW=910; Clamp=185",
+        "measured": "Pitch 365 \u00b7 Knee 910 \u00b7 Clamp 185",
+        "requirement": "Pitch=365, Knee>=600, Clamp>=75",
+        "status": "PASS"
+      },
+      {
+        "code": "CHK-LSHAPE-STUDIO-LGEO",
+        "title": "VANTAGE L-Shaped Desk \u2014 Studio L (Reversible): Dual-Wing 365 Pitch & 3-Leg CG Stability",
+        "formula": "Total=1400; Pitch=365/365; Stable=True",
+        "measured": "Total 1400 \u00b7 Pitch 365/365 \u00b7 Stable=True",
+        "requirement": "Total=1400, Clamp>=75, Stable",
+        "status": "PASS"
+      },
+      {
+        "code": "CHK-LSHAPE-XL-LGEO",
+        "title": "VANTAGE L-Shaped Desk \u2014 Executive L (Reversible): Dual-Wing 365 Pitch & 3-Leg CG Stability",
+        "formula": "Total=1600; Pitch=365/365; Stable=True",
+        "measured": "Total 1600 \u00b7 Pitch 365/365 \u00b7 Stable=True",
+        "requirement": "Total=1600, Clamp>=75, Stable",
+        "status": "PASS"
+      }
+    ]
+  },
+  "boqSummary": [
+    {
+      "modelId": "std-regular",
+      "name": "VANTAGE Standard Desk \u2014 Regular",
+      "dimensionsLabel": "1500 \u00d7 750 \u00d7 30 mm",
+      "baseNetWeightKg": 60.8,
+      "fullyFittedNetWeightKg": 79.7,
+      "baseItems": [
+        {
+          "code": "TOP-STD-1500",
+          "trade": "Carpentry",
+          "desc": "Finished Desktop Slab (1500\u00d7750\u00d730 mm \u00b7 45\u00b0\u00d74 mm front chamfer \u00b7 CNC bored)",
+          "spec": "Area 1.125 m\u00b2 \u00b7 Edge 4.5 m \u00b7 OLED pocket 122\u00d728\u00d718D",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 21.5
+        },
+        {
+          "code": "FRM-CCH-500",
+          "trade": "Carpentry/Steel",
+          "desc": "Recessed Anti-Warp Steel C-Channels (Solid Walnut & Oak tops only)",
+          "spec": "38\u00d712\u00d73.0 CRCA \u00b7 L=500 mm \u00b7 Flush 12.5 mm rout",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 0.95
+        },
+        {
+          "code": "FRM-RL-1320",
+          "trade": "Sheet Metal",
+          "desc": "Twin Modular Quick-Release Steel Under-Frame Rails (365.0 mm Pitch)",
+          "spec": "45W\u00d735H\u00d73.0 CRCA \u00b7 L=1320 mm \u00b7 15 mm slot \u00b7 \u00d810 @ 50 mm",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 3.83
+        },
+        {
+          "code": "FRM-WNG-500",
+          "trade": "Sheet Metal",
+          "desc": "Welded Gusseted Side Wing Brackets (Ties Front & Rear Rails to Columns)",
+          "spec": "4.0 mm CRCA \u00b7 500 \u00d7 84 \u00d7 35 mm \u00b7 Matte Black PC",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 1.85
+        },
+        {
+          "code": "FRM-TRY-1060",
+          "trade": "Sheet Metal",
+          "desc": "Concealed Hinged Steel Cable Tray (45\u00b0 Drop-Access) + 2\u00d7 Latch Hinges",
+          "spec": "1.5 mm CRCA \u00b7 1060 \u00d7 115 \u00d7 105 mm",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 3.29
+        },
+        {
+          "code": "LFT-COL-2X",
+          "trade": "Actuator",
+          "desc": "3-Stage Inverted Telescoping Lifting Columns (70/65/60 mm \u00b7 600 mm Stroke)",
+          "spec": "24V BLDC \u00b7 Dual Hall Sync \u00b10.5 mm \u00b7 POM Glides \u00b7 140 kg",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 7.6
+        },
+        {
+          "code": "LFT-FT-640",
+          "trade": "Sheet Metal",
+          "desc": "Heavy-Gauge Steel Base Feet (640\u00d770\u00d720 mm) + 4\u00d7 M10 Leveling Glides",
+          "spec": "5.0 mm Welded Steel + Rubber Non-Slip Pads",
+          "unit": "pair",
+          "qty": 1,
+          "unitWtKg": 4.4
+        },
+        {
+          "code": "ELC-CTL-300W",
+          "trade": "Electrical",
+          "desc": "Dual-Channel 300W SMPS Control Box (3-Axis Gyro Anti-Collision, <0.1W Stby)",
+          "spec": "100\u2013240V AC -> 24V DC \u00b7 PWM Soft-Start/Stop \u00b7 2\u00d7 1.2 m Leads",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 1.15
+        },
+        {
+          "code": "ELC-KPD-OLED",
+          "trade": "Electrical",
+          "desc": "Flush Edge-Mounted OLED Height Controller (0.1 cm Readout, 4 Presets, RJ45)",
+          "spec": "122 \u00d7 28 \u00d7 18 mm Anodized Bezel + 1.4 m Data Cable",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 0.18
+        },
+        {
+          "code": "ELC-PWR-SPN",
+          "trade": "Electrical",
+          "desc": "2.5 m IEC C13 Mains Cord + Magnetic Leg Cable Spine + 8\u00d7 Clip-On Wire Clips",
+          "spec": "Single Clean Cord Drop to Wall",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 0.65
+        },
+        {
+          "code": "HDW-INS-M6",
+          "trade": "Fasteners",
+          "desc": "Hex-Drive Brass Threaded Inserts + M6\u00d720 SS304 + \u00d818 EPDM Fender Washers",
+          "spec": "10\u00d7 Frame (Slotted Y-Move) + C-Channel Set (\u00d88.8\u00d717 Blind)",
+          "unit": "set",
+          "qty": 20,
+          "unitWtKg": 0.02
+        },
+        {
+          "code": "HDW-BLT-M8",
+          "trade": "Fasteners",
+          "desc": "Grade 10.9 M8 Structural Knockdown Bolts (8 Col + 16 Rail + 8 Foot) + Washers",
+          "spec": "Black Oxide ISO 4762 SHCS + Serrated Lock Washers",
+          "unit": "nos",
+          "qty": 32,
+          "unitWtKg": 0.025
+        },
+        {
+          "code": "PKG-BOX-2X",
+          "trade": "Packaging",
+          "desc": "Dual-Box Drop-Tested 7-Ply Corrugated Cartons + High-Density EPE Corner Foam",
+          "spec": "Box 1: Desktop Slab \u00b7 Box 2: Frame & Lift Kit",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 0.0
+        }
+      ],
+      "progressiveBuildSummary": [
+        {
+          "stage": "0 \u00b7 Base Desk Only",
+          "addedItems": 13,
+          "cumNetWeightKg": 60.8,
+          "ratedCapacityKg": 140.0,
+          "remainingPayloadKg": 140.0
+        },
+        {
+          "stage": "+1 \u00b7 CPU Rack",
+          "sku": "MOD-CPU-BLK",
+          "addedItems": 5,
+          "cumNetWeightKg": 65.2,
+          "ratedCapacityKg": 140.0,
+          "remainingPayloadKg": 135.6
+        },
+        {
+          "stage": "+2 \u00b7 File Rack",
+          "sku": "MOD-FILE-BLK",
+          "addedItems": 5,
+          "cumNetWeightKg": 68.8,
+          "ratedCapacityKg": 140.0,
+          "remainingPayloadKg": 132.0
+        },
+        {
+          "stage": "+3 \u00b7 Utility Drawer",
+          "sku": "MOD-DRW-BLK",
+          "addedItems": 5,
+          "cumNetWeightKg": 72.9,
+          "ratedCapacityKg": 140.0,
+          "remainingPayloadKg": 127.9
+        },
+        {
+          "stage": "+4 \u00b7 Monitor Arms",
+          "sku": "MOD-MON-DUAL",
+          "addedItems": 3,
+          "cumNetWeightKg": 79.0,
+          "ratedCapacityKg": 140.0,
+          "remainingPayloadKg": 121.8
+        },
+        {
+          "stage": "+5 \u00b7 Ambient RGB",
+          "sku": "MOD-RGB-BAR",
+          "addedItems": 3,
+          "cumNetWeightKg": 79.7,
+          "ratedCapacityKg": 140.0,
+          "remainingPayloadKg": 121.1
+        }
+      ]
+    },
+    {
+      "modelId": "std-xl",
+      "name": "VANTAGE Standard Desk \u2014 Executive XL",
+      "dimensionsLabel": "1800 \u00d7 800 \u00d7 30 mm",
+      "baseNetWeightKg": 71.0,
+      "fullyFittedNetWeightKg": 89.9,
+      "baseItems": [
+        {
+          "code": "TOP-STD-1800",
+          "trade": "Carpentry",
+          "desc": "Finished Desktop Slab (1800\u00d7800\u00d730 mm \u00b7 45\u00b0\u00d74 mm front chamfer \u00b7 CNC bored)",
+          "spec": "Area 1.44 m\u00b2 \u00b7 Edge 5.2 m \u00b7 OLED pocket 122\u00d728\u00d718D",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 28.0
+        },
+        {
+          "code": "FRM-CCH-540",
+          "trade": "Carpentry/Steel",
+          "desc": "Recessed Anti-Warp Steel C-Channels (Solid Walnut & Oak tops only)",
+          "spec": "38\u00d712\u00d73.0 CRCA \u00b7 L=540 mm \u00b7 Flush 12.5 mm rout",
+          "unit": "nos",
+          "qty": 3,
+          "unitWtKg": 0.95
+        },
+        {
+          "code": "FRM-RL-1620",
+          "trade": "Sheet Metal",
+          "desc": "Twin Modular Quick-Release Steel Under-Frame Rails (365.0 mm Pitch)",
+          "spec": "45W\u00d735H\u00d73.0 CRCA \u00b7 L=1620 mm \u00b7 15 mm slot \u00b7 \u00d810 @ 50 mm",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 4.7
+        },
+        {
+          "code": "FRM-WNG-500",
+          "trade": "Sheet Metal",
+          "desc": "Welded Gusseted Side Wing Brackets (Ties Front & Rear Rails to Columns)",
+          "spec": "4.0 mm CRCA \u00b7 500 \u00d7 84 \u00d7 35 mm \u00b7 Matte Black PC",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 1.85
+        },
+        {
+          "code": "FRM-TRY-1360",
+          "trade": "Sheet Metal",
+          "desc": "Concealed Hinged Steel Cable Tray (45\u00b0 Drop-Access) + 2\u00d7 Latch Hinges",
+          "spec": "1.5 mm CRCA \u00b7 1360 \u00d7 115 \u00d7 105 mm",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 4.22
+        },
+        {
+          "code": "LFT-COL-2X",
+          "trade": "Actuator",
+          "desc": "3-Stage Inverted Telescoping Lifting Columns (70/65/60 mm \u00b7 600 mm Stroke)",
+          "spec": "24V BLDC \u00b7 Dual Hall Sync \u00b10.5 mm \u00b7 POM Glides \u00b7 140 kg",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 7.6
+        },
+        {
+          "code": "LFT-FT-680",
+          "trade": "Sheet Metal",
+          "desc": "Heavy-Gauge Steel Base Feet (680\u00d770\u00d720 mm) + 4\u00d7 M10 Leveling Glides",
+          "spec": "5.0 mm Welded Steel + Rubber Non-Slip Pads",
+          "unit": "pair",
+          "qty": 1,
+          "unitWtKg": 4.4
+        },
+        {
+          "code": "ELC-CTL-300W",
+          "trade": "Electrical",
+          "desc": "Dual-Channel 300W SMPS Control Box (3-Axis Gyro Anti-Collision, <0.1W Stby)",
+          "spec": "100\u2013240V AC -> 24V DC \u00b7 PWM Soft-Start/Stop \u00b7 2\u00d7 1.2 m Leads",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 1.15
+        },
+        {
+          "code": "ELC-KPD-OLED",
+          "trade": "Electrical",
+          "desc": "Flush Edge-Mounted OLED Height Controller (0.1 cm Readout, 4 Presets, RJ45)",
+          "spec": "122 \u00d7 28 \u00d7 18 mm Anodized Bezel + 1.4 m Data Cable",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 0.18
+        },
+        {
+          "code": "ELC-PWR-SPN",
+          "trade": "Electrical",
+          "desc": "2.5 m IEC C13 Mains Cord + Magnetic Leg Cable Spine + 8\u00d7 Clip-On Wire Clips",
+          "spec": "Single Clean Cord Drop to Wall",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 0.65
+        },
+        {
+          "code": "HDW-INS-M6",
+          "trade": "Fasteners",
+          "desc": "Hex-Drive Brass Threaded Inserts + M6\u00d720 SS304 + \u00d818 EPDM Fender Washers",
+          "spec": "10\u00d7 Frame (Slotted Y-Move) + C-Channel Set (\u00d88.8\u00d717 Blind)",
+          "unit": "set",
+          "qty": 25,
+          "unitWtKg": 0.02
+        },
+        {
+          "code": "HDW-BLT-M8",
+          "trade": "Fasteners",
+          "desc": "Grade 10.9 M8 Structural Knockdown Bolts (8 Col + 16 Rail + 8 Foot) + Washers",
+          "spec": "Black Oxide ISO 4762 SHCS + Serrated Lock Washers",
+          "unit": "nos",
+          "qty": 32,
+          "unitWtKg": 0.025
+        },
+        {
+          "code": "PKG-BOX-2X",
+          "trade": "Packaging",
+          "desc": "Dual-Box Drop-Tested 7-Ply Corrugated Cartons + High-Density EPE Corner Foam",
+          "spec": "Box 1: Desktop Slab \u00b7 Box 2: Frame & Lift Kit",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 0.0
+        }
+      ],
+      "progressiveBuildSummary": [
+        {
+          "stage": "0 \u00b7 Base Desk Only",
+          "addedItems": 13,
+          "cumNetWeightKg": 71.0,
+          "ratedCapacityKg": 140.0,
+          "remainingPayloadKg": 140.0
+        },
+        {
+          "stage": "+1 \u00b7 CPU Rack",
+          "sku": "MOD-CPU-BLK",
+          "addedItems": 5,
+          "cumNetWeightKg": 75.4,
+          "ratedCapacityKg": 140.0,
+          "remainingPayloadKg": 135.6
+        },
+        {
+          "stage": "+2 \u00b7 File Rack",
+          "sku": "MOD-FILE-BLK",
+          "addedItems": 5,
+          "cumNetWeightKg": 79.0,
+          "ratedCapacityKg": 140.0,
+          "remainingPayloadKg": 132.0
+        },
+        {
+          "stage": "+3 \u00b7 Utility Drawer",
+          "sku": "MOD-DRW-BLK",
+          "addedItems": 5,
+          "cumNetWeightKg": 83.1,
+          "ratedCapacityKg": 140.0,
+          "remainingPayloadKg": 127.9
+        },
+        {
+          "stage": "+4 \u00b7 Monitor Arms",
+          "sku": "MOD-MON-DUAL",
+          "addedItems": 3,
+          "cumNetWeightKg": 89.2,
+          "ratedCapacityKg": 140.0,
+          "remainingPayloadKg": 121.8
+        },
+        {
+          "stage": "+5 \u00b7 Ambient RGB",
+          "sku": "MOD-RGB-BAR",
+          "addedItems": 3,
+          "cumNetWeightKg": 89.9,
+          "ratedCapacityKg": 140.0,
+          "remainingPayloadKg": 121.1
+        }
+      ]
+    },
+    {
+      "modelId": "lshape-studio",
+      "name": "VANTAGE L-Shaped Desk \u2014 Studio L (Reversible)",
+      "dimensionsLabel": "1600 \u00d7 1400 \u00d7 30 mm",
+      "baseNetWeightKg": 93.4,
+      "fullyFittedNetWeightKg": 112.3,
+      "baseItems": [
+        {
+          "code": "TOP-LSH-1600M",
+          "trade": "Carpentry",
+          "desc": "Main Desktop Slab (1600\u00d7700\u00d730 mm \u00b7 Mirror-Bored Both Ends for Reversible L)",
+          "spec": "Combined Area 1.54 m\u00b2 \u00b7 OLED pocket 122\u00d728\u00d718D",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 21.24
+        },
+        {
+          "code": "TOP-LSH-700R",
+          "trade": "Carpentry",
+          "desc": "Return Wing Slab (700\u00d7600\u00d730 mm \u00b7 Precision 90\u00b0 Butt Seam, NOT 45\u00b0 Miter)",
+          "spec": "Matched grain finish \u00b7 3\u00d7 Zipbolt + 3\u00d7 #20 Domino mortises",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 8.26
+        },
+        {
+          "code": "HDW-ZIP-90",
+          "trade": "Carpentry/Hdw",
+          "desc": "90\u00b0 Reversible Butt-Joint Kit: 3\u00d7 Zipbolt UT 10.800 + 3\u00d7 Domino + Steel Tie-Plate",
+          "spec": "240\u00d780\u00d74 mm Slotted Tie-Plate + 6\u00d7 ABS Mirror Hole Caps",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 1.15
+        },
+        {
+          "code": "FRM-CCH-500",
+          "trade": "Carpentry/Steel",
+          "desc": "Recessed Anti-Warp Steel C-Channels (Solid Walnut & Oak Main + Return)",
+          "spec": "38\u00d712\u00d73.0 CRCA \u00b7 2\u00d7 Main (500 mm) + 1\u00d7 Return (420 mm)",
+          "unit": "nos",
+          "qty": 3,
+          "unitWtKg": 0.9
+        },
+        {
+          "code": "FRM-RLM-1420",
+          "trade": "Sheet Metal",
+          "desc": "Main Wing Twin Modular Steel Rails (365.0 mm Pitch)",
+          "spec": "45W\u00d735H\u00d73.0 CRCA \u00b7 L=1420 mm",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 4.12
+        },
+        {
+          "code": "FRM-RLR-1050",
+          "trade": "Sheet Metal",
+          "desc": "Return Wing Twin Modular Steel Rails (Identical 365.0 mm Universal Pitch)",
+          "spec": "45W\u00d735H\u00d73.0 CRCA \u00b7 L=1050 mm (Fits CPU/File/Drawer)",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 3.04
+        },
+        {
+          "code": "FRM-GUS-300",
+          "trade": "Sheet Metal",
+          "desc": "90\u00b0 Inner-Corner Cantilever Gusset (300\u00d7300\u00d75.0 mm) + 3\u00d7 Side Wings",
+          "spec": "Eliminates inner-corner post for 180\u00b0 knee swivel \u00b7 L/R sym.",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 7.6
+        },
+        {
+          "code": "FRM-TRL-1180",
+          "trade": "Sheet Metal",
+          "desc": "Dual-Wing Concealed Steel Cable Trays (Main 1180 mm + Return 520 mm)",
+          "spec": "1.5 mm CRCA \u00b7 Hinged Drop Access \u00b7 >=75 mm Rear Clamp Zone",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 4.9
+        },
+        {
+          "code": "LFT-COL-3X",
+          "trade": "Actuator",
+          "desc": "Triple 3-Stage Inverted Telescoping Lifting Columns (160 kg Synchronized)",
+          "spec": "24V BLDC \u00b7 Dual Hall Sync \u00b10.5 mm \u00b7 POM Glides \u00b7 600 Stroke",
+          "unit": "nos",
+          "qty": 3,
+          "unitWtKg": 7.6
+        },
+        {
+          "code": "LFT-FT-3X",
+          "trade": "Sheet Metal",
+          "desc": "3\u00d7 Steel Base Feet (L1 Main + L2 Corner + L3 Return) + 6\u00d7 M10 Glides",
+          "spec": "5.0 mm Welded Steel \u00b7 Support Triangle Stability Verified",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 6.2
+        },
+        {
+          "code": "ELC-CTL-420W",
+          "trade": "Electrical",
+          "desc": "Triple-Channel 420W SMPS Control Box (M1/M2/M3 Sync + 3-Axis Gyro)",
+          "spec": "Includes 2\u00d7 1.2 m Leads + 1\u00d7 2.2 m Leg-3 Braided Extension",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 1.45
+        },
+        {
+          "code": "ELC-KPD-OLED",
+          "trade": "Electrical",
+          "desc": "Flush Edge-Mounted OLED Keypad + 2.5 m AC Cord + Magnetic Leg Cable Spine",
+          "spec": "122 \u00d7 28 \u00d7 18 mm \u00b7 4 Presets \u00b7 Child Lock \u00b7 1 Wall Cord",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 0.85
+        },
+        {
+          "code": "HDW-INS-M6L",
+          "trade": "Fasteners",
+          "desc": "M6\u00d715 Brass Inserts + M6\u00d720 SS304 + \u00d818 EPDM Washers (Frame + Tie-Plate + C-Ch)",
+          "spec": "16\u201318 Frame + 6 Tie-Plate + 15 C-Channel (\u00d88.8\u00d717 Blind)",
+          "unit": "set",
+          "qty": 38,
+          "unitWtKg": 0.02
+        },
+        {
+          "code": "HDW-BLT-M8L",
+          "trade": "Fasteners",
+          "desc": "Grade 10.9 M8 Structural Bolts (12 Col + 24 Rail/Gusset + 12 Foot)",
+          "spec": "Black Oxide ISO 4762 SHCS + Serrated Lock Washers",
+          "unit": "nos",
+          "qty": 48,
+          "unitWtKg": 0.025
+        },
+        {
+          "code": "PKG-BOX-3X",
+          "trade": "Packaging",
+          "desc": "Triple-Box Drop-Tested 7-Ply Cartons (Main Slab + Return Slab + 3-Leg Frame)",
+          "spec": "High-Density EPE Corner Protectors",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 0.0
+        }
+      ],
+      "progressiveBuildSummary": [
+        {
+          "stage": "0 \u00b7 Base Desk Only",
+          "addedItems": 15,
+          "cumNetWeightKg": 93.4,
+          "ratedCapacityKg": 160.0,
+          "remainingPayloadKg": 160.0
+        },
+        {
+          "stage": "+1 \u00b7 CPU Rack",
+          "sku": "MOD-CPU-BLK",
+          "addedItems": 5,
+          "cumNetWeightKg": 97.8,
+          "ratedCapacityKg": 160.0,
+          "remainingPayloadKg": 155.6
+        },
+        {
+          "stage": "+2 \u00b7 File Rack",
+          "sku": "MOD-FILE-BLK",
+          "addedItems": 5,
+          "cumNetWeightKg": 101.4,
+          "ratedCapacityKg": 160.0,
+          "remainingPayloadKg": 152.0
+        },
+        {
+          "stage": "+3 \u00b7 Utility Drawer",
+          "sku": "MOD-DRW-BLK",
+          "addedItems": 5,
+          "cumNetWeightKg": 105.5,
+          "ratedCapacityKg": 160.0,
+          "remainingPayloadKg": 147.9
+        },
+        {
+          "stage": "+4 \u00b7 Monitor Arms",
+          "sku": "MOD-MON-DUAL",
+          "addedItems": 3,
+          "cumNetWeightKg": 111.6,
+          "ratedCapacityKg": 160.0,
+          "remainingPayloadKg": 141.8
+        },
+        {
+          "stage": "+5 \u00b7 Ambient RGB",
+          "sku": "MOD-RGB-BAR",
+          "addedItems": 3,
+          "cumNetWeightKg": 112.3,
+          "ratedCapacityKg": 160.0,
+          "remainingPayloadKg": 141.1
+        }
+      ]
+    },
+    {
+      "modelId": "lshape-xl",
+      "name": "VANTAGE L-Shaped Desk \u2014 Executive L (Reversible)",
+      "dimensionsLabel": "1800 \u00d7 1600 \u00d7 30 mm",
+      "baseNetWeightKg": 102.5,
+      "fullyFittedNetWeightKg": 121.4,
+      "baseItems": [
+        {
+          "code": "TOP-LSH-1800M",
+          "trade": "Carpentry",
+          "desc": "Main Desktop Slab (1800\u00d7750\u00d730 mm \u00b7 Mirror-Bored Both Ends for Reversible L)",
+          "spec": "Combined Area 1.903 m\u00b2 \u00b7 OLED pocket 122\u00d728\u00d718D",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 26.28
+        },
+        {
+          "code": "TOP-LSH-850R",
+          "trade": "Carpentry",
+          "desc": "Return Wing Slab (850\u00d7650\u00d730 mm \u00b7 Precision 90\u00b0 Butt Seam, NOT 45\u00b0 Miter)",
+          "spec": "Matched grain finish \u00b7 3\u00d7 Zipbolt + 3\u00d7 #20 Domino mortises",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 10.22
+        },
+        {
+          "code": "HDW-ZIP-90",
+          "trade": "Carpentry/Hdw",
+          "desc": "90\u00b0 Reversible Butt-Joint Kit: 3\u00d7 Zipbolt UT 10.800 + 3\u00d7 Domino + Steel Tie-Plate",
+          "spec": "240\u00d780\u00d74 mm Slotted Tie-Plate + 6\u00d7 ABS Mirror Hole Caps",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 1.15
+        },
+        {
+          "code": "FRM-CCH-500",
+          "trade": "Carpentry/Steel",
+          "desc": "Recessed Anti-Warp Steel C-Channels (Solid Walnut & Oak Main + Return)",
+          "spec": "38\u00d712\u00d73.0 CRCA \u00b7 2\u00d7 Main (500 mm) + 1\u00d7 Return (420 mm)",
+          "unit": "nos",
+          "qty": 3,
+          "unitWtKg": 0.9
+        },
+        {
+          "code": "FRM-RLM-1620",
+          "trade": "Sheet Metal",
+          "desc": "Main Wing Twin Modular Steel Rails (365.0 mm Pitch)",
+          "spec": "45W\u00d735H\u00d73.0 CRCA \u00b7 L=1620 mm",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 4.7
+        },
+        {
+          "code": "FRM-RLR-1200",
+          "trade": "Sheet Metal",
+          "desc": "Return Wing Twin Modular Steel Rails (Identical 365.0 mm Universal Pitch)",
+          "spec": "45W\u00d735H\u00d73.0 CRCA \u00b7 L=1200 mm (Fits CPU/File/Drawer)",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 3.48
+        },
+        {
+          "code": "FRM-GUS-320",
+          "trade": "Sheet Metal",
+          "desc": "90\u00b0 Inner-Corner Cantilever Gusset (320\u00d7320\u00d75.0 mm) + 3\u00d7 Side Wings",
+          "spec": "Eliminates inner-corner post for 180\u00b0 knee swivel \u00b7 L/R sym.",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 7.6
+        },
+        {
+          "code": "FRM-TRL-1380",
+          "trade": "Sheet Metal",
+          "desc": "Dual-Wing Concealed Steel Cable Trays (Main 1380 mm + Return 670 mm)",
+          "spec": "1.5 mm CRCA \u00b7 Hinged Drop Access \u00b7 >=75 mm Rear Clamp Zone",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 4.9
+        },
+        {
+          "code": "LFT-COL-3X",
+          "trade": "Actuator",
+          "desc": "Triple 3-Stage Inverted Telescoping Lifting Columns (160 kg Synchronized)",
+          "spec": "24V BLDC \u00b7 Dual Hall Sync \u00b10.5 mm \u00b7 POM Glides \u00b7 600 Stroke",
+          "unit": "nos",
+          "qty": 3,
+          "unitWtKg": 7.6
+        },
+        {
+          "code": "LFT-FT-3X",
+          "trade": "Sheet Metal",
+          "desc": "3\u00d7 Steel Base Feet (L1 Main + L2 Corner + L3 Return) + 6\u00d7 M10 Glides",
+          "spec": "5.0 mm Welded Steel \u00b7 Support Triangle Stability Verified",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 6.2
+        },
+        {
+          "code": "ELC-CTL-420W",
+          "trade": "Electrical",
+          "desc": "Triple-Channel 420W SMPS Control Box (M1/M2/M3 Sync + 3-Axis Gyro)",
+          "spec": "Includes 2\u00d7 1.2 m Leads + 1\u00d7 2.2 m Leg-3 Braided Extension",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 1.45
+        },
+        {
+          "code": "ELC-KPD-OLED",
+          "trade": "Electrical",
+          "desc": "Flush Edge-Mounted OLED Keypad + 2.5 m AC Cord + Magnetic Leg Cable Spine",
+          "spec": "122 \u00d7 28 \u00d7 18 mm \u00b7 4 Presets \u00b7 Child Lock \u00b7 1 Wall Cord",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 0.85
+        },
+        {
+          "code": "HDW-INS-M6L",
+          "trade": "Fasteners",
+          "desc": "M6\u00d715 Brass Inserts + M6\u00d720 SS304 + \u00d818 EPDM Washers (Frame + Tie-Plate + C-Ch)",
+          "spec": "16\u201318 Frame + 6 Tie-Plate + 15 C-Channel (\u00d88.8\u00d717 Blind)",
+          "unit": "set",
+          "qty": 38,
+          "unitWtKg": 0.02
+        },
+        {
+          "code": "HDW-BLT-M8L",
+          "trade": "Fasteners",
+          "desc": "Grade 10.9 M8 Structural Bolts (12 Col + 24 Rail/Gusset + 12 Foot)",
+          "spec": "Black Oxide ISO 4762 SHCS + Serrated Lock Washers",
+          "unit": "nos",
+          "qty": 48,
+          "unitWtKg": 0.025
+        },
+        {
+          "code": "PKG-BOX-3X",
+          "trade": "Packaging",
+          "desc": "Triple-Box Drop-Tested 7-Ply Cartons (Main Slab + Return Slab + 3-Leg Frame)",
+          "spec": "High-Density EPE Corner Protectors",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 0.0
+        }
+      ],
+      "progressiveBuildSummary": [
+        {
+          "stage": "0 \u00b7 Base Desk Only",
+          "addedItems": 15,
+          "cumNetWeightKg": 102.5,
+          "ratedCapacityKg": 160.0,
+          "remainingPayloadKg": 160.0
+        },
+        {
+          "stage": "+1 \u00b7 CPU Rack",
+          "sku": "MOD-CPU-BLK",
+          "addedItems": 5,
+          "cumNetWeightKg": 106.9,
+          "ratedCapacityKg": 160.0,
+          "remainingPayloadKg": 155.6
+        },
+        {
+          "stage": "+2 \u00b7 File Rack",
+          "sku": "MOD-FILE-BLK",
+          "addedItems": 5,
+          "cumNetWeightKg": 110.5,
+          "ratedCapacityKg": 160.0,
+          "remainingPayloadKg": 152.0
+        },
+        {
+          "stage": "+3 \u00b7 Utility Drawer",
+          "sku": "MOD-DRW-BLK",
+          "addedItems": 5,
+          "cumNetWeightKg": 114.6,
+          "ratedCapacityKg": 160.0,
+          "remainingPayloadKg": 147.9
+        },
+        {
+          "stage": "+4 \u00b7 Monitor Arms",
+          "sku": "MOD-MON-DUAL",
+          "addedItems": 3,
+          "cumNetWeightKg": 120.7,
+          "ratedCapacityKg": 160.0,
+          "remainingPayloadKg": 141.8
+        },
+        {
+          "stage": "+5 \u00b7 Ambient RGB",
+          "sku": "MOD-RGB-BAR",
+          "addedItems": 3,
+          "cumNetWeightKg": 121.4,
+          "ratedCapacityKg": 160.0,
+          "remainingPayloadKg": 141.1
+        }
+      ]
+    }
+  ],
+  "addonKits": [
+    {
+      "stage": "+1 \u00b7 CPU Rack",
+      "sku": "MOD-CPU-BLK",
+      "title": "Under-Desk CPU Rack (Quick-Release Rail, 25 kg)",
+      "totalWeightKg": 4.4,
+      "items": [
+        {
+          "code": "CPU-CAR-395",
+          "trade": "Sheet Metal",
+          "desc": "Universal Quick-Release Bridge Carrier Plate (Rear Captive J-Hook)",
+          "spec": "3.0 mm CRCA \u00b7 260 \u00d7 395 mm \u00b7 Matte Black PC",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 1.35
+        },
+        {
+          "code": "CPU-SLD-240",
+          "trade": "Sheet Metal",
+          "desc": "Adjustable Width Top Slide Bar + 2\u00d7 Telescopic Suspension Straps + Base Cradle",
+          "spec": "2.5 mm CRCA \u00b7 W 120\u2013240 \u00d7 H 300\u2013540 mm",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 2.45
+        },
+        {
+          "code": "HDW-KNB-M8",
+          "trade": "Hardware",
+          "desc": "\u00d836 mm Anodized Knurled M8\u00d725 Hand-Knob + Captive Steel T-Shoe + \u00d88 Index Pin",
+          "spec": "Al 6061-T6 / SS304 / EN8 Steel",
+          "unit": "set",
+          "qty": 2,
+          "unitWtKg": 0.14
+        },
+        {
+          "code": "CPU-PAD-SIL",
+          "trade": "Elastomer",
+          "desc": "Silicone Anti-Scratch & Vibration Damping Pads (Rail + PC Contact Faces)",
+          "spec": "3.0 mm Shore-60A Black Silicone",
+          "unit": "nos",
+          "qty": 6,
+          "unitWtKg": 0.03
+        },
+        {
+          "code": "HDW-THM-M6",
+          "trade": "Hardware",
+          "desc": "M6\u00d716 mm Tool-Free Thumb-Lock Screws (Height/Width Adjustment)",
+          "spec": "SS304 Black Oxide",
+          "unit": "nos",
+          "qty": 4,
+          "unitWtKg": 0.035
+        }
+      ]
+    },
+    {
+      "stage": "+2 \u00b7 File Rack",
+      "sku": "MOD-FILE-BLK",
+      "title": "Under-Desk File & Document Rack (Identical Rail Mount, 15 kg)",
+      "totalWeightKg": 3.6,
+      "items": [
+        {
+          "code": "CPU-CAR-395",
+          "trade": "Sheet Metal",
+          "desc": "Universal Quick-Release Bridge Carrier Plate (Shared Tooling w/ CPU Rack)",
+          "spec": "3.0 mm CRCA \u00b7 260 \u00d7 395 mm \u00b7 Matte Black PC",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 1.35
+        },
+        {
+          "code": "FIL-BSK-366",
+          "trade": "Sheet Metal",
+          "desc": "Welded 3-Slot Vertical Organizer U-Basket (360 mm Clear Internal Depth)",
+          "spec": "2.0 mm CRCA \u00b7 260 W \u00d7 366 D \u00d7 310 H mm",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 1.45
+        },
+        {
+          "code": "FIL-DIV-300",
+          "trade": "Sheet Metal",
+          "desc": "Removable Slotted Vertical Steel Dividers (Forms 3\u00d7 82 mm Compartments)",
+          "spec": "1.5 mm CRCA \u00b7 355 \u00d7 280 mm",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 0.21
+        },
+        {
+          "code": "FIL-FLT-360",
+          "trade": "Soft Trim",
+          "desc": "Die-Cut Charcoal Acoustic Felt Base Liner",
+          "spec": "3.0 mm High-Density PET Felt \u00b7 256 \u00d7 360 mm",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 0.1
+        },
+        {
+          "code": "HDW-KNB-M8",
+          "trade": "Hardware",
+          "desc": "\u00d836 mm Anodized Knurled M8\u00d725 Hand-Knob + Captive Steel T-Shoe + \u00d88 Index Pin",
+          "spec": "Al 6061-T6 / SS304 / EN8 Steel",
+          "unit": "set",
+          "qty": 2,
+          "unitWtKg": 0.14
+        }
+      ]
+    },
+    {
+      "stage": "+3 \u00b7 Utility Drawer",
+      "sku": "MOD-DRW-BLK",
+      "title": "Under-Desk Sliding Utility Drawer (Ultra-Slim 52 mm, 8 kg)",
+      "totalWeightKg": 4.1,
+      "items": [
+        {
+          "code": "DRW-BRK-365",
+          "trade": "Sheet Metal",
+          "desc": "Quick-Release Under-Rail Hanging Brackets (365 mm Universal Pitch)",
+          "spec": "3.0 mm CRCA \u00b7 Left & Right Pair",
+          "unit": "pair",
+          "qty": 1,
+          "unitWtKg": 0.9
+        },
+        {
+          "code": "DRW-TRY-540",
+          "trade": "Sheet Metal",
+          "desc": "Folded Ultra-Slim Steel Drawer Box w/ Chamfered Finger Pull",
+          "spec": "1.5 mm CRCA \u00b7 540 W \u00d7 310 D \u00d7 52 H mm",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 2.05
+        },
+        {
+          "code": "DRW-SLD-220",
+          "trade": "Hardware",
+          "desc": "Full-Extension Telescopic Ball-Bearing Drawer Slides (220 mm Travel)",
+          "spec": "Zinc-Plated Steel \u00b7 35 mm Compact Side-Mount",
+          "unit": "pair",
+          "qty": 1,
+          "unitWtKg": 0.72
+        },
+        {
+          "code": "DRW-FLT-530",
+          "trade": "Soft Trim",
+          "desc": "Removable Molded 3-Zone Charcoal Acoustic Felt Organizer Tray",
+          "spec": "3.0 mm PET Felt \u00b7 530 \u00d7 300 mm",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 0.15
+        },
+        {
+          "code": "HDW-KNB-M8",
+          "trade": "Hardware",
+          "desc": "\u00d836 mm Anodized Knurled M8\u00d725 Hand-Knob + Captive Steel T-Shoe",
+          "spec": "Al 6061-T6 / SS304",
+          "unit": "set",
+          "qty": 2,
+          "unitWtKg": 0.14
+        }
+      ]
+    },
+    {
+      "stage": "+4 \u00b7 Monitor Arms",
+      "sku": "MOD-MON-DUAL",
+      "title": "Gas-Spring Monitor Mounts (Dual Arm Shown; Single = 1 Arm / 3.4 kg)",
+      "totalWeightKg": 6.1,
+      "items": [
+        {
+          "code": "MON-CLM-75",
+          "trade": "Cast Alloy",
+          "desc": "Reinforced Rear Edge C-Clamp Base (15\u201355 mm Slab Grip, <=75 mm Foot Depth)",
+          "spec": "ADC12 Die-Cast Aluminum + EVA Protection Pads",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 1.35
+        },
+        {
+          "code": "MON-ARM-GS",
+          "trade": "Cast Alloy",
+          "desc": "Counterbalanced Gas-Spring Articulated Arm w/ Snap-In Internal Wire Covers",
+          "spec": "Anodized Matte Black Al \u00b7 2\u201310 kg / Up to 34\"",
+          "unit": "nos",
+          "qty": 2,
+          "unitWtKg": 2.15
+        },
+        {
+          "code": "MON-VSA-100",
+          "trade": "Hardware",
+          "desc": "Quick-Release VESA 75\u00d775 / 100\u00d7100 Head Plate + 8\u00d7 M4\u00d712 Thumbscrews + Hex Key",
+          "spec": "2.5 mm CRCA Steel + SS304 Fasteners",
+          "unit": "set",
+          "qty": 2,
+          "unitWtKg": 0.225
+        }
+      ]
+    },
+    {
+      "stage": "+5 \u00b7 Ambient RGB",
+      "sku": "MOD-RGB-BAR",
+      "title": "Diffused Ambient RGB Lighting (Magnetic Rear Track)",
+      "totalWeightKg": 0.7,
+      "items": [
+        {
+          "code": "RGB-TRK-1400",
+          "trade": "Extrusion",
+          "desc": "30\u00b0 Angled Magnetic Aluminum Diffuser Channel (Snaps to Cable Tray Rear)",
+          "spec": "Al 6063 + Neodymium Strip \u00b7 1400 \u00d7 15 \u00d7 14 mm",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 0.38
+        },
+        {
+          "code": "RGB-COB-1400",
+          "trade": "Electrical",
+          "desc": "Dot-Free Milky Optical Silicone Diffuser + High-Density 2700K-6500K RGBW COB Strip",
+          "spec": "5V DC / 10W \u00b7 CRI > 90 \u00b7 1400 mm",
+          "unit": "nos",
+          "qty": 1,
+          "unitWtKg": 0.18
+        },
+        {
+          "code": "RGB-CTL-USBC",
+          "trade": "Electrical",
+          "desc": "Inline Rotary Dimmer + BLE/Wi-Fi Controller + 1.2 m Braided USB-C Lead",
+          "spec": "5V / 2A USB-C Plug into Cable Tray Strip",
+          "unit": "set",
+          "qty": 1,
+          "unitWtKg": 0.14
+        }
+      ]
+    }
+  ],
+  "finishModifiers": [
+    {
+      "finishId": "walnut",
+      "name": "American Black Walnut (30 mm Solid)",
+      "slabSpec": "FAS Kiln-Dried North American Walnut, 65\u201395 mm full-length staves, 8\u201310% MC, D4 PVA",
+      "coating": "2 Coats Rubio Monocoat / Osmo Matte Hardwax Oil (~0.12 L/m\u00b2)",
+      "antiWarp": "2\u00d7 (Regular) or 3\u00d7 (XL / L-Main) Recessed 38\u00d712\u00d73 mm CRCA C-Channels + 10\u201315\u00d7 extra M6 inserts",
+      "datumPads": "None (30.0 mm native thickness)"
+    },
+    {
+      "finishId": "bamboo",
+      "name": "Natural Moso Bamboo (30 mm Compressed)",
+      "slabSpec": "3-Ply Cross-Banded Carbonized Vertical-Grain High-Density Moso Bamboo (30 mm)",
+      "coating": "3 Coats Low-VOC Waterborne Satin PU (~0.25 L/m\u00b2)",
+      "antiWarp": "Not required (cross-banded 3-ply balanced core)",
+      "datumPads": "None (30.0 mm native thickness)"
+    },
+    {
+      "finishId": "oak",
+      "name": "Smoked European Oak (30 mm Solid)",
+      "slabSpec": "Quarter-Sawn European Oak, ammonia-fumed & wire-brushed staves, 8\u201310% MC",
+      "coating": "2 Coats Zero-Gloss 5-Sheen Architectural Catalyzed Matte Lacquer",
+      "antiWarp": "2\u00d7 (Regular) or 3\u00d7 (XL / L-Main) Recessed 38\u00d712\u00d73 mm CRCA C-Channels + 10\u201315\u00d7 extra M6 inserts",
+      "datumPads": "None (30.0 mm native thickness)"
+    },
+    {
+      "finishId": "obsidian",
+      "name": "Matte Obsidian Fenix NTM (30 mm Composite)",
+      "slabSpec": "28.2 mm BB/BB Baltic Birch Core + 0.9 mm Fenix NTM Top + 0.9 mm Fenix Backing Balancer",
+      "coating": "Zero-Line Laser-Welded Matte Black ABS Edgebanding (4.5\u20136.8 running m)",
+      "antiWarp": "Balanced twin-face lamination (zero warp)",
+      "datumPads": "None (30.0 mm native thickness)"
+    },
+    {
+      "finishId": "stone",
+      "name": "Matte Sintered Stone (24 mm + 6 mm Datum Pad)",
+      "slabSpec": "12 mm Honed Sintered Mineral Slab bonded w/ Elastic MS-Polymer to 12 mm Marine Phenolic Birch Sub-Deck",
+      "coating": "CNC Diamond-Honed 2 mm Micro-Bevel Edge (factory sealed non-porous)",
+      "antiWarp": "Zero moisture movement (mineral slab)",
+      "datumPads": "10\u201318\u00d7 6.0 mm EPDM-Faced Steel Datum Spacer Pads at rail mounts -> matches 30.0 mm top height!"
+    }
+  ]
+}

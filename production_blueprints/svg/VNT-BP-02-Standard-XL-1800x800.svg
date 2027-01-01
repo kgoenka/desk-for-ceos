@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
+<rect x="0" y="0" width="1680.0" height="1188.0" fill="#FFFFFF"/>
+<defs><pattern id="cadgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="0.7"/></pattern><pattern id="hatchSteel" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.2"/></pattern><pattern id="hatchWood" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q6 1 12 3" fill="none" stroke="#B4845C" stroke-width="0.7" opacity="0.55"/></pattern></defs>
+<rect x="28" y="28" width="1624.0" height="1132.0" fill="url(#cadgrid)" stroke="#0F172A" stroke-width="2.2"/>
+<rect x="18" y="18" width="1644.0" height="1152.0" fill="none" stroke="#0F172A" stroke-width="0.9"/>
+<text x="163.3" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">1</text>
+<text x="163.3" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">1</text>
+<text x="434.0" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">2</text>
+<text x="434.0" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">2</text>
+<text x="704.7" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">3</text>
+<text x="704.7" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">3</text>
+<text x="975.3" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">4</text>
+<text x="975.3" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">4</text>
+<text x="1246.0" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">5</text>
+<text x="1246.0" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">5</text>
+<text x="1516.7" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">6</text>
+<text x="1516.7" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">6</text>
+<text x="23" y="169.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">A</text>
+<text x="1657.0" y="169.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">A</text>
+<text x="23" y="452.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">B</text>
+<text x="1657.0" y="452.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">B</text>
+<text x="23" y="735.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">C</text>
+<text x="1657.0" y="735.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">C</text>
+<text x="23" y="1018.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">D</text>
+<text x="1657.0" y="1018.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">D</text>
+<rect x="992.0" y="1052.0" width="660" height="108" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>
+<rect x="992.0" y="1052.0" width="660" height="26" fill="#0F172A"/>
+<text x="1004.0" y="1069.0" font-family="monospace" font-size="11" font-weight="700" fill="#FFFFFF">VANTAGE ARCHITECTURAL WORKSPACES · PRODUCTION ENGINEERING DRAWING</text>
+<line x1="992.0" y1="1124.0" x2="1652.0" y2="1124.0" stroke="#0F172A" stroke-width="1.0"/>
+<line x1="1472.0" y1="1078.0" x2="1472.0" y2="1160.0" stroke="#0F172A" stroke-width="1.0"/>
+<line x1="1212.0" y1="1124.0" x2="1212.0" y2="1160.0" stroke="#0F172A" stroke-width="1.0"/>
+<line x1="1572.0" y1="1124.0" x2="1572.0" y2="1160.0" stroke="#0F172A" stroke-width="1.0"/>
+<text x="1004.0" y="1098.0" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">VANTAGE Standard Desk — Executive XL (1800 × 800 × 30 mm)</text>
+<text x="1004.0" y="1115.0" font-family="sans-serif" font-size="8.6" fill="#475569">Underside Structural Frame, CNC Insert Grid, Elevations &amp; Depth Section A-A</text>
+<text x="1482.0" y="1096.0" font-family="monospace" font-size="9" fill="#475569">DRAWING NO.</text>
+<text x="1482.0" y="1115.0" font-family="monospace" font-size="13.5" font-weight="700" fill="#1D4ED8">VNT-BP-02</text>
+<text x="1004.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">UNITS / TOLERANCE</text>
+<text x="1004.0" y="1152.0" font-family="monospace" font-size="9.5" font-weight="700" fill="#0F172A">MM · ISO 2768-m / WOOD ±0.5</text>
+<text x="1222.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">PROJECTION &amp; SCALE</text>
+<text x="1222.0" y="1152.0" font-family="monospace" font-size="9.2" font-weight="700" fill="#0F172A">3RD ANGLE · 1:5 / 1:6 (A3)</text>
+<text x="1482.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">REV / DATE</text>
+<text x="1482.0" y="1152.0" font-family="monospace" font-size="8.8" font-weight="700" fill="#0F172A">R1.0 · 2027-01-01</text>
+<text x="1580.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">SHEET</text>
+<text x="1580.0" y="1152.0" font-family="monospace" font-size="10.5" font-weight="700" fill="#0F172A">02 / 09</text>
+<text x="110.00" y="62.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">VIEW A — TRANSPARENT TOP/UNDERSIDE FRAMING &amp; CNC PLAN (1800 × 800 MM)</text>
+<text x="110.00" y="78.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#475569" text-anchor="start">Scale 1:5.5 · Front User Edge at Bottom</text>
+<line x1="110.00" y1="84.00" x2="400.00" y2="84.00" stroke="#1D4ED8" stroke-width="1.4"/>
+<rect x="110.00" y="115.00" width="810.00" height="360.00" fill="#F5EFE6" stroke="#7C4A22" stroke-width="2.2" rx="2"/>
+<rect x="110.00" y="115.00" width="810.00" height="360.00" fill="url(#hatchWood)" stroke="none" stroke-width="1.6"/>
+<rect x="110.00" y="115.00" width="810.00" height="83.25" fill="#ECFDF5" stroke="#047857" stroke-width="1.0" stroke-dasharray="5,3"/>
+<text x="515.00" y="160.62" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">REAR MONITOR CLAMP CLEAR ZONE (185 mm clear &gt;= 75 mm clamp)</text>
+<rect x="209.00" y="198.25" width="612.00" height="6.75" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<rect x="209.00" y="205.00" width="612.00" height="51.75" fill="#E2E8F0" stroke="#334155" stroke-width="1.5"/>
+<text x="515.00" y="234.88" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">CONCEALED HINGED STEEL CABLE TRAY (1360 × 115 × 105 mm)</text>
+<rect x="150.50" y="421.00" width="729.00" height="20.25" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.8"/>
+<line x1="141.50" y1="431.12" x2="888.50" y2="431.12" stroke="#DC2626" stroke-width="0.75" stroke-dasharray="8,4,2,4"/>
+<text x="515.00" y="434.62" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#0F172A" text-anchor="middle">FRONT MODULAR STEEL RAIL (45×35×3.0 CRCA · QUICK-RELEASE SLOT)</text>
+<rect x="150.50" y="256.75" width="729.00" height="20.25" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.8"/>
+<line x1="141.50" y1="266.88" x2="888.50" y2="266.88" stroke="#DC2626" stroke-width="0.75" stroke-dasharray="8,4,2,4"/>
+<text x="515.00" y="270.38" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#0F172A" text-anchor="middle">REAR MODULAR STEEL RAIL (45×35×3.0 CRCA · 365 mm UNIVERSAL PITCH)</text>
+<rect x="303.95" y="225.25" width="17.10" height="243.00" fill="none" stroke="#92400E" stroke-width="1.1" stroke-dasharray="4,3"/>
+<rect x="506.45" y="225.25" width="17.10" height="243.00" fill="none" stroke="#92400E" stroke-width="1.1" stroke-dasharray="4,3"/>
+<rect x="708.95" y="225.25" width="17.10" height="243.00" fill="none" stroke="#92400E" stroke-width="1.1" stroke-dasharray="4,3"/>
+<rect x="155.00" y="135.25" width="31.50" height="306.00" fill="none" stroke="#475569" stroke-width="1.0" stroke-dasharray="6,4"/>
+<rect x="151.85" y="247.75" width="37.80" height="200.25" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="155.00" y="272.50" width="31.50" height="31.50" fill="#334155" stroke="#0F172A" stroke-width="1.8"/>
+<text x="170.75" y="291.75" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">L1</text>
+<rect x="843.50" y="135.25" width="31.50" height="306.00" fill="none" stroke="#475569" stroke-width="1.0" stroke-dasharray="6,4"/>
+<rect x="840.35" y="247.75" width="37.80" height="200.25" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="843.50" y="272.50" width="31.50" height="31.50" fill="#334155" stroke="#0F172A" stroke-width="1.8"/>
+<text x="859.25" y="291.75" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">L2</text>
+<rect x="193.25" y="278.80" width="117.00" height="140.40" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4" stroke-dasharray="6,3"/>
+<text x="251.75" y="340.75" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#1D4ED8" text-anchor="middle">FILE RACK ZONE</text>
+<text x="251.75" y="354.75" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="600" fill="#1D4ED8" text-anchor="middle">260×366×310 mm</text>
+<text x="251.75" y="367.75" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="500" fill="#475569" text-anchor="middle">(Rail Clamp)</text>
+<rect x="393.50" y="283.75" width="243.00" height="132.75" fill="#ECFDF5" stroke="#047857" stroke-width="1.4" stroke-dasharray="6,3"/>
+<text x="515.00" y="339.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">SLIDING UTILITY DRAWER</text>
+<text x="515.00" y="354.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="600" fill="#047857" text-anchor="middle">540 × 310 × 52 mm (Under Rails)</text>
+<text x="515.00" y="368.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#047857" text-anchor="middle">CLEAR KNEE BAY = 910 mm W × 623 mm H</text>
+<rect x="719.75" y="278.80" width="117.00" height="140.40" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4" stroke-dasharray="6,3"/>
+<text x="778.25" y="340.75" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#B45309" text-anchor="middle">CPU RACK ZONE</text>
+<text x="778.25" y="354.75" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="600" fill="#B45309" text-anchor="middle">260×395×540 max</text>
+<text x="778.25" y="367.75" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="500" fill="#475569" text-anchor="middle">(25 kg Rail Clamp)</text>
+<rect x="803.00" y="462.40" width="54.90" height="12.60" fill="#0F172A" stroke="#DC2626" stroke-width="1.4"/>
+<circle cx="830.45" cy="468.70" r="2.50" fill="#DC2626" stroke="none" stroke-width="1.2"/>
+<line x1="830.45" y1="468.70" x2="885.90" y2="517.00" stroke="#DC2626" stroke-width="0.95"/>
+<circle cx="885.90" cy="517.00" r="10.00" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.3"/>
+<text x="885.90" y="520.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#DC2626" text-anchor="middle">1</text>
+<text x="900.90" y="520.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="start">Flush OLED Keypad (122×28×18D)</text>
+<circle cx="170.75" cy="431.12" r="3.00" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1"/>
+<circle cx="170.75" cy="431.12" r="1.00" fill="#DC2626" stroke="none" stroke-width="1.2"/>
+<circle cx="170.75" cy="266.88" r="3.00" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1"/>
+<circle cx="170.75" cy="266.88" r="1.00" fill="#DC2626" stroke="none" stroke-width="1.2"/>
+<circle cx="312.50" cy="431.12" r="3.00" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1"/>
+<circle cx="312.50" cy="431.12" r="1.00" fill="#DC2626" stroke="none" stroke-width="1.2"/>
+<circle cx="312.50" cy="266.88" r="3.00" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1"/>
+<circle cx="312.50" cy="266.88" r="1.00" fill="#DC2626" stroke="none" stroke-width="1.2"/>
+<circle cx="515.00" cy="431.12" r="3.00" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1"/>
+<circle cx="515.00" cy="431.12" r="1.00" fill="#DC2626" stroke="none" stroke-width="1.2"/>
+<circle cx="515.00" cy="266.88" r="3.00" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1"/>
+<circle cx="515.00" cy="266.88" r="1.00" fill="#DC2626" stroke="none" stroke-width="1.2"/>
+<circle cx="717.50" cy="431.12" r="3.00" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1"/>
+<circle cx="717.50" cy="431.12" r="1.00" fill="#DC2626" stroke="none" stroke-width="1.2"/>
+<circle cx="717.50" cy="266.88" r="3.00" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1"/>
+<circle cx="717.50" cy="266.88" r="1.00" fill="#DC2626" stroke="none" stroke-width="1.2"/>
+<circle cx="859.25" cy="431.12" r="3.00" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1"/>
+<circle cx="859.25" cy="431.12" r="1.00" fill="#DC2626" stroke="none" stroke-width="1.2"/>
+<circle cx="859.25" cy="266.88" r="3.00" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1"/>
+<circle cx="859.25" cy="266.88" r="1.00" fill="#DC2626" stroke="none" stroke-width="1.2"/>
+<line x1="563.60" y1="97.00" x2="563.60" y2="495.00" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="10,4,2,4"/>
+<text x="569.60" y="105.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700" fill="#DC2626" text-anchor="start">A</text>
+<text x="569.60" y="493.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700" fill="#DC2626" text-anchor="start">A</text>
+<line x1="110.00" y1="111.00" x2="110.00" y2="79.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="920.00" y1="111.00" x2="920.00" y2="79.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="110.00" y1="85.00" x2="920.00" y2="85.00" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="110.00,85.00 117.00,82.40 117.00,87.60" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="920.00,85.00 913.00,82.40 913.00,87.60" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="442.80" y="76.00" width="144.40" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="515.00" y="87.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">1800 mm OVERALL WIDTH</text>
+<line x1="170.75" y1="479.00" x2="170.75" y2="509.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="859.25" y1="479.00" x2="859.25" y2="509.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="170.75" y1="503.00" x2="859.25" y2="503.00" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="170.75,503.00 177.75,500.40 177.75,505.60" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="859.25,503.00 852.25,500.40 852.25,505.60" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="452.40" y="494.00" width="125.20" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="515.00" y="505.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">1530 mm LEG C-TO-C</text>
+<line x1="310.25" y1="479.00" x2="310.25" y2="537.00" stroke="#047857" stroke-width="0.85"/>
+<line x1="719.75" y1="479.00" x2="719.75" y2="537.00" stroke="#047857" stroke-width="0.85"/>
+<line x1="310.25" y1="531.00" x2="719.75" y2="531.00" stroke="#047857" stroke-width="1.05"/>
+<polygon points="310.25,531.00 317.25,528.40 317.25,533.60" fill="#047857" stroke="none" stroke-width="1.6"/>
+<polygon points="719.75,531.00 712.75,528.40 712.75,533.60" fill="#047857" stroke="none" stroke-width="1.6"/>
+<rect x="436.40" y="522.00" width="157.20" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="515.00" y="533.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">910 mm KNEE WIDTH CLEAR</text>
+<line x1="106.00" y1="115.00" x2="70.00" y2="115.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="106.00" y1="475.00" x2="70.00" y2="475.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="76.00" y1="115.00" x2="76.00" y2="475.00" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="76.00,115.00 73.40,122.00 78.60,122.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="76.00,475.00 73.40,468.00 78.60,468.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="68.00" y="251.60" width="16.00" height="86.80" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="79.50" y="295.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" transform="rotate(-90 79.50 295.00)">800 mm DEPTH</text>
+<line x1="924.00" y1="266.88" x2="960.00" y2="266.88" stroke="#DC2626" stroke-width="0.85"/>
+<line x1="924.00" y1="431.12" x2="960.00" y2="431.12" stroke="#DC2626" stroke-width="0.85"/>
+<line x1="954.00" y1="266.88" x2="954.00" y2="431.12" stroke="#DC2626" stroke-width="1.05"/>
+<polygon points="954.00,266.88 951.40,273.88 956.60,273.88" fill="#DC2626" stroke="none" stroke-width="1.6"/>
+<polygon points="954.00,431.12 951.40,424.12 956.60,424.12" fill="#DC2626" stroke="none" stroke-width="1.6"/>
+<rect x="946.00" y="289.60" width="16.00" height="118.80" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="957.50" y="349.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#DC2626" text-anchor="middle" transform="rotate(-90 957.50 349.00)">365 mm RAIL PITCH</text>
+<line x1="924.00" y1="115.00" x2="992.00" y2="115.00" stroke="#047857" stroke-width="0.85"/>
+<line x1="924.00" y1="198.25" x2="992.00" y2="198.25" stroke="#047857" stroke-width="0.85"/>
+<line x1="986.00" y1="115.00" x2="986.00" y2="198.25" stroke="#047857" stroke-width="1.05"/>
+<polygon points="986.00,115.00 983.40,122.00 988.60,122.00" fill="#047857" stroke="none" stroke-width="1.6"/>
+<polygon points="986.00,198.25 983.40,191.25 988.60,191.25" fill="#047857" stroke="none" stroke-width="1.6"/>
+<rect x="978.00" y="122.83" width="16.00" height="67.60" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="989.50" y="156.62" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle" transform="rotate(-90 989.50 156.62)">185 CLAMP</text>
+<text x="110.00" y="580.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">VIEW B — FRONT ELEVATION (650–1,250 MM HYDRAULIC-SMOOTH TRAVEL &amp; FLOOR CLEARANCES)</text>
+<text x="110.00" y="596.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#475569" text-anchor="start">Scale 1:6.5 · Showing Full-Height Standing Ghost + Lowest Seated Clearances</text>
+<line x1="110.00" y1="602.00" x2="400.00" y2="602.00" stroke="#1D4ED8" stroke-width="1.4"/>
+<line x1="88.40" y1="1085.00" x2="779.60" y2="1085.00" stroke="#0F172A" stroke-width="2.0"/>
+<text x="382.16" y="1099.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">FINISHED FLOOR DATUM (Z = 0 mm)</text>
+<rect x="110.00" y="635.00" width="648.00" height="10.80" fill="none" stroke="#475569" stroke-width="1.1" stroke-dasharray="6,4"/>
+<rect x="147.80" y="645.80" width="21.60" height="216.00" fill="none" stroke="#475569" stroke-width="0.9" stroke-dasharray="5,4"/>
+<rect x="698.60" y="645.80" width="21.60" height="216.00" fill="none" stroke="#475569" stroke-width="0.9" stroke-dasharray="5,4"/>
+<text x="434.00" y="627.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">MAX STANDING HEIGHT = 1,250 mm (600 mm STROKE · 190 mm TUBE OVERLAP)</text>
+<rect x="110.00" y="851.00" width="648.00" height="10.80" fill="#F5EFE6" stroke="#7C4A22" stroke-width="1.8"/>
+<rect x="142.40" y="861.80" width="583.20" height="12.60" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="143.48" y="1074.20" width="30.24" height="7.20" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="146.00" y="874.40" width="25.20" height="70.20" fill="#475569" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="146.90" y="944.60" width="23.40" height="66.60" fill="#64748B" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="147.80" y="1011.20" width="21.60" height="63.00" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="694.28" y="1074.20" width="30.24" height="7.20" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="696.80" y="874.40" width="25.20" height="70.20" fill="#475569" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="697.70" y="944.60" width="23.40" height="66.60" fill="#64748B" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="698.60" y="1011.20" width="21.60" height="63.00" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4"/>
+<rect x="176.60" y="876.20" width="93.60" height="111.60" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="223.40" y="932.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">FILE RACK</text>
+<text x="223.40" y="941.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="500" fill="#1D4ED8" text-anchor="middle">270 clear</text>
+<rect x="336.80" y="874.40" width="194.40" height="18.72" fill="#ECFDF5" stroke="#047857" stroke-width="1.4"/>
+<text x="434.00" y="884.84" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#047857" text-anchor="middle">DRAWER (52 mm H)</text>
+<rect x="597.80" y="876.92" width="93.60" height="194.40" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>
+<text x="644.60" y="971.60" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#B45309" text-anchor="middle">CPU RACK</text>
+<text x="644.60" y="982.40" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="500" fill="#B45309" text-anchor="middle">(540 max)</text>
+<line x1="106.00" y1="635.00" x2="68.00" y2="635.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="106.00" y1="1085.00" x2="68.00" y2="1085.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="74.00" y1="635.00" x2="74.00" y2="1085.00" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="74.00,635.00 71.40,642.00 76.60,642.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="74.00,1085.00 71.40,1078.00 76.60,1078.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="66.00" y="816.60" width="16.00" height="86.80" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="77.50" y="860.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" transform="rotate(-90 77.50 860.00)">1,250 mm MAX</text>
+<line x1="106.00" y1="851.00" x2="34.00" y2="851.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="106.00" y1="1085.00" x2="34.00" y2="1085.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="40.00" y1="851.00" x2="40.00" y2="1085.00" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="40.00,851.00 37.40,858.00 42.60,858.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="40.00,1085.00 37.40,1078.00 42.60,1078.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="32.00" y="931.00" width="16.00" height="74.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="43.50" y="968.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" transform="rotate(-90 43.50 968.00)">650 mm MIN</text>
+<line x1="762.00" y1="635.00" x2="798.00" y2="635.00" stroke="#DC2626" stroke-width="0.85"/>
+<line x1="762.00" y1="851.00" x2="798.00" y2="851.00" stroke="#DC2626" stroke-width="0.85"/>
+<line x1="792.00" y1="635.00" x2="792.00" y2="851.00" stroke="#DC2626" stroke-width="1.05"/>
+<polygon points="792.00,635.00 789.40,642.00 794.60,642.00" fill="#DC2626" stroke="none" stroke-width="1.6"/>
+<polygon points="792.00,851.00 789.40,844.00 794.60,844.00" fill="#DC2626" stroke="none" stroke-width="1.6"/>
+<rect x="784.00" y="696.40" width="16.00" height="93.20" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="795.50" y="743.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#DC2626" text-anchor="middle" transform="rotate(-90 795.50 743.00)">600 mm STROKE</text>
+<line x1="695.40" y1="1071.32" x2="798.00" y2="1071.32" stroke="#047857" stroke-width="0.85"/>
+<line x1="695.40" y1="1085.00" x2="798.00" y2="1085.00" stroke="#047857" stroke-width="0.85"/>
+<line x1="792.00" y1="1071.32" x2="792.00" y2="1085.00" stroke="#047857" stroke-width="1.05"/>
+<polygon points="792.00,1071.32 789.40,1078.32 794.60,1078.32" fill="#047857" stroke="none" stroke-width="1.6"/>
+<polygon points="792.00,1085.00 789.40,1078.00 794.60,1078.00" fill="#047857" stroke="none" stroke-width="1.6"/>
+<rect x="784.00" y="1037.96" width="16.00" height="80.40" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="795.50" y="1078.16" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle" transform="rotate(-90 795.50 1078.16)">38 mm CLEAR</text>
+<text x="1040.00" y="62.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">SECTION A-A — DEPTH BUDGET &amp; KNEE CLEARANCE (800 MM)</text>
+<text x="1040.00" y="78.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#475569" text-anchor="start">Scale 1:3.5 · Left = Front User Edge · Right = Rear Wall Edge</text>
+<line x1="1040.00" y1="84.00" x2="1330.00" y2="84.00" stroke="#1D4ED8" stroke-width="1.4"/>
+<polygon points="1040.00,155.00 1616.00,155.00 1616.00,176.60 1042.88,176.60 1040.00,173.72" fill="#F5EFE6" stroke="#7C4A22" stroke-width="2.0"/>
+<rect x="1094.00" y="176.60" width="32.40" height="25.20" fill="url(#hatchSteel)" stroke="#0F172A" stroke-width="1.8"/>
+<rect x="1104.80" y="199.64" width="10.80" height="2.16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="1107.32" y="164.36" width="5.76" height="12.24" fill="#F59E0B" stroke="#0F172A" stroke-width="1.0"/>
+<rect x="1356.80" y="176.60" width="32.40" height="25.20" fill="url(#hatchSteel)" stroke="#0F172A" stroke-width="1.8"/>
+<rect x="1367.60" y="199.64" width="10.80" height="2.16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="1370.12" y="164.36" width="5.76" height="12.24" fill="#F59E0B" stroke="#0F172A" stroke-width="1.0"/>
+<rect x="1101.20" y="201.80" width="223.20" height="37.44" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+<text x="1212.80" y="224.12" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#047857" text-anchor="middle">SLIDING DRAWER (52 mm H)</text>
+<rect x="953.60" y="206.84" width="147.60" height="27.36" fill="none" stroke="#047857" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="1022.00" y="223.40" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="500" fill="#047857" text-anchor="middle">220 mm SLIDE</text>
+<text x="1110.20" y="255.80" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.0" font-weight="700" fill="#0F172A" text-anchor="middle">FRONT RAIL (35H)</text>
+<text x="1373.00" y="255.80" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.0" font-weight="700" fill="#0F172A" text-anchor="middle">REAR RAIL</text>
+<rect x="1389.20" y="191.00" width="82.80" height="61.20" fill="#E2E8F0" stroke="#334155" stroke-width="1.6"/>
+<text x="1430.60" y="223.40" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#334155" text-anchor="middle">CABLE TRAY</text>
+<rect x="1472.00" y="187.40" width="10.80" height="10.80" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>
+<rect x="1562.00" y="147.80" width="54.00" height="7.20" fill="#334155" stroke="#0F172A" stroke-width="1.2"/>
+<rect x="1562.00" y="176.60" width="54.00" height="28.80" fill="none" stroke="#047857" stroke-width="1.3" stroke-dasharray="4,2"/>
+<text x="1589.00" y="193.88" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#047857" text-anchor="middle">CLAMP</text>
+<rect x="1313.60" y="201.80" width="50.40" height="151.20" fill="none" stroke="#475569" stroke-width="1.1" stroke-dasharray="5,3"/>
+<text x="1338.80" y="309.80" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="500" fill="#475569" text-anchor="middle">LEG COL (70×70)</text>
+<line x1="1040.00" y1="151.00" x2="1040.00" y2="131.72" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1094.00" y1="151.00" x2="1094.00" y2="131.72" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1040.00" y1="137.72" x2="1094.00" y2="137.72" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="1040.00,137.72 1047.00,135.12 1047.00,140.32" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="1094.00,137.72 1087.00,135.12 1087.00,140.32" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="1050.00" y="128.72" width="34.00" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="1067.00" y="140.22" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">75</text>
+<line x1="1094.00" y1="151.00" x2="1094.00" y2="131.72" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1389.20" y1="151.00" x2="1389.20" y2="131.72" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1094.00" y1="137.72" x2="1389.20" y2="137.72" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="1094.00,137.72 1101.00,135.12 1101.00,140.32" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="1389.20,137.72 1382.20,135.12 1382.20,140.32" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="1169.40" y="128.72" width="144.40" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="1241.60" y="140.22" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">410 FRAME (365 PITCH)</text>
+<line x1="1389.20" y1="151.00" x2="1389.20" y2="131.72" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1472.00" y1="151.00" x2="1472.00" y2="131.72" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1389.20" y1="137.72" x2="1472.00" y2="137.72" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="1389.20,137.72 1396.20,135.12 1396.20,140.32" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="1472.00,137.72 1465.00,135.12 1465.00,140.32" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="1400.00" y="128.72" width="61.20" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="1430.60" y="140.22" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">115 TRAY</text>
+<line x1="1482.80" y1="151.00" x2="1482.80" y2="131.72" stroke="#047857" stroke-width="0.85"/>
+<line x1="1616.00" y1="151.00" x2="1616.00" y2="131.72" stroke="#047857" stroke-width="0.85"/>
+<line x1="1482.80" y1="137.72" x2="1616.00" y2="137.72" stroke="#047857" stroke-width="1.05"/>
+<polygon points="1482.80,137.72 1489.80,135.12 1489.80,140.32" fill="#047857" stroke="none" stroke-width="1.6"/>
+<polygon points="1616.00,137.72 1609.00,135.12 1609.00,140.32" fill="#047857" stroke="none" stroke-width="1.6"/>
+<rect x="1515.60" y="128.72" width="67.60" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="1549.40" y="140.22" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">185 CLAMP</text>
+<line x1="1040.00" y1="151.00" x2="1040.00" y2="111.56" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1616.00" y1="151.00" x2="1616.00" y2="111.56" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="1040.00" y1="117.56" x2="1616.00" y2="117.56" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="1040.00,117.56 1047.00,114.96 1047.00,120.16" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="1616.00,117.56 1609.00,114.96 1609.00,120.16" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="1265.40" y="108.56" width="125.20" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="1328.00" y="120.06" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">800 mm TOTAL DEPTH</text>
+<rect x="960.00" y="580.00" width="665.00" height="192.50" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1" rx="4"/>
+<rect x="960.00" y="580.00" width="665.00" height="24.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.0" rx="3"/>
+<text x="972.00" y="596.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">CARPENTRY, FABRICATION &amp; QC SPECIFICATIONS — VNT-STD-XL</text>
+<text x="972.00" y="620.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">1. SLAB: 1800 × 800 × 30 mm (Walnut/Oak: FAS 8-10% MC; Bamboo: 30 mm; Fenix: 28 mm birch + 0.9 mm NTM).</text>
+<text x="972.00" y="636.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">   Sintered Stone: 12 mm slab + 12 mm marine birch sub-deck + 6 mm steel datum pads (= 30 mm effective stack).</text>
+<text x="972.00" y="653.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">2. WOOD MOVEMENT: Ø7×18 mm Y-slotted rail mounts + M6×15 brass inserts (Ø8.8×17 blind -&gt; 13 mm wood cover)</text>
+<text x="972.00" y="669.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">   + Ø18 mm EPDM fender washers @ 4.5 N·m. NEVER rigidly screw solid hardwood across grain.</text>
+<text x="972.00" y="686.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">3. ANTI-WARP: Rout 3× underside 38×12×3 mm C-channels (540 mm L) flush (12.5 mm D) on solid timber.</text>
+<text x="972.00" y="702.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">4. STEEL FRAME: Twin 45×35×3.0 CRCA lipped rails @ 365.0 mm universal pitch. SF=8.0× yield, δ&lt;=1.89 mm @ 140 kg.</text>
+<text x="972.00" y="719.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">5. LIFT: Dual 3-stage brushless spindle columns (&lt;45 dB, Hall-sync ±0.5 mm, 650–1,250 mm, gyro anti-collision).</text>
+<text x="972.00" y="735.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">6. USER REMOVABLE: CPU Rack, File Rack &amp; Drawer use rear captive J-hook + front knurled M8 hand-knobs.</text>
+<text x="972.00" y="752.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">7. VERIFIED: Knee width 910 mm (&gt;=600), Knee height 623 mm @ 740H, CPU floor gap 38 mm @ 650H. See Sheet 08 BOQ.</text>
+<rect x="960.00" y="815.00" width="665.00" height="110.00" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1" rx="4"/>
+<rect x="960.00" y="815.00" width="665.00" height="24.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.0" rx="3"/>
+<text x="972.00" y="831.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">CNC UNDERSIDE DRILLING SCHEDULE (DATUM: X=0 LEFT, Y=0 FRONT)</text>
+<text x="972.00" y="855.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">• M6 Brass Inserts (10×): X = 135, 450, 900, 1350, 1665 mm × Y = 97.5 &amp; 462.5 mm (Ø8.8×17.0 blind)</text>
+<text x="972.00" y="871.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">• Flush OLED Keypad Mortise: X = 1540..1662 mm, Y = 0..28 mm, Depth = 18.0 mm + Ø12 mm wire channel</text>
+<text x="972.00" y="888.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">• Anti-Warp C-Channels (3×): X_center = 450, 900, 1350 mm, Y = 55..595 mm, Depth = 12.5 mm</text>
+<text x="972.00" y="904.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">• Leg Footprints: L1 (135, 415) · L2 (1665, 415) · Foot L = 680 mm</text>
+</svg>

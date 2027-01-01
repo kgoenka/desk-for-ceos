@@ -23,6 +23,7 @@ import {
   type DeskSizeId,
 } from '../data/vantageTypes';
 import { SeoHead } from '../components/SeoHead';
+import { EngineeringGeeksSection } from '../components/EngineeringGeeksSection';
 
 interface HighlightItem {
   id: string;
@@ -745,6 +746,11 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* ================================================================= */}
+      {/* 6B. FOR THE GEEKS — OPEN ENGINEERING SCHEMATICS & BOQ             */}
+      {/* ================================================================= */}
+      <EngineeringGeeksSection />
 
       {/* ================================================================= */}
       {/* 7. CLEAN PROCEED TO PAGE 2 CTA                                    */}

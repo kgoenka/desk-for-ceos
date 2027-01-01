@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
+<rect x="0" y="0" width="1680.0" height="1188.0" fill="#FFFFFF"/>
+<defs><pattern id="cadgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="0.7"/></pattern><pattern id="hatchSteel" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.2"/></pattern><pattern id="hatchWood" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q6 1 12 3" fill="none" stroke="#B4845C" stroke-width="0.7" opacity="0.55"/></pattern></defs>
+<rect x="28" y="28" width="1624.0" height="1132.0" fill="url(#cadgrid)" stroke="#0F172A" stroke-width="2.2"/>
+<rect x="18" y="18" width="1644.0" height="1152.0" fill="none" stroke="#0F172A" stroke-width="0.9"/>
+<text x="163.3" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">1</text>
+<text x="163.3" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">1</text>
+<text x="434.0" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">2</text>
+<text x="434.0" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">2</text>
+<text x="704.7" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">3</text>
+<text x="704.7" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">3</text>
+<text x="975.3" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">4</text>
+<text x="975.3" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">4</text>
+<text x="1246.0" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">5</text>
+<text x="1246.0" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">5</text>
+<text x="1516.7" y="25.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">6</text>
+<text x="1516.7" y="1167.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">6</text>
+<text x="23" y="169.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">A</text>
+<text x="1657.0" y="169.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">A</text>
+<text x="23" y="452.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">B</text>
+<text x="1657.0" y="452.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">B</text>
+<text x="23" y="735.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">C</text>
+<text x="1657.0" y="735.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">C</text>
+<text x="23" y="1018.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">D</text>
+<text x="1657.0" y="1018.5" font-family="monospace" font-size="9" fill="#475569" text-anchor="middle">D</text>
+<rect x="992.0" y="1052.0" width="660" height="108" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>
+<rect x="992.0" y="1052.0" width="660" height="26" fill="#0F172A"/>
+<text x="1004.0" y="1069.0" font-family="monospace" font-size="11" font-weight="700" fill="#FFFFFF">VANTAGE ARCHITECTURAL WORKSPACES · PRODUCTION ENGINEERING DRAWING</text>
+<line x1="992.0" y1="1124.0" x2="1652.0" y2="1124.0" stroke="#0F172A" stroke-width="1.0"/>
+<line x1="1472.0" y1="1078.0" x2="1472.0" y2="1160.0" stroke="#0F172A" stroke-width="1.0"/>
+<line x1="1212.0" y1="1124.0" x2="1212.0" y2="1160.0" stroke="#0F172A" stroke-width="1.0"/>
+<line x1="1572.0" y1="1124.0" x2="1572.0" y2="1160.0" stroke="#0F172A" stroke-width="1.0"/>
+<text x="1004.0" y="1098.0" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Quick-Release Steel Under-Frame &amp; Clamp Mechanism</text>
+<text x="1004.0" y="1115.0" font-family="sans-serif" font-size="8.6" fill="#475569">1:1 Mechanical Cross-Section — Tool-Free User Clamp, Gravity J-Hook &amp; Wood Expansion</text>
+<text x="1482.0" y="1096.0" font-family="monospace" font-size="9" fill="#475569">DRAWING NO.</text>
+<text x="1482.0" y="1115.0" font-family="monospace" font-size="13.5" font-weight="700" fill="#1D4ED8">VNT-BP-05</text>
+<text x="1004.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">UNITS / TOLERANCE</text>
+<text x="1004.0" y="1152.0" font-family="monospace" font-size="9.5" font-weight="700" fill="#0F172A">MM · ISO 2768-m / WOOD ±0.5</text>
+<text x="1222.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">PROJECTION &amp; SCALE</text>
+<text x="1222.0" y="1152.0" font-family="monospace" font-size="9.2" font-weight="700" fill="#0F172A">3RD ANGLE · 1:1 / 1:2 (A3)</text>
+<text x="1482.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">REV / DATE</text>
+<text x="1482.0" y="1152.0" font-family="monospace" font-size="8.8" font-weight="700" fill="#0F172A">R1.0 · 2027-01-01</text>
+<text x="1580.0" y="1137.0" font-family="monospace" font-size="8.5" fill="#475569">SHEET</text>
+<text x="1580.0" y="1152.0" font-family="monospace" font-size="10.5" font-weight="700" fill="#0F172A">05 / 09</text>
+<text x="70.00" y="62.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">DETAIL A — RAIL PROFILE &amp; TOOL-FREE QUICK-RELEASE CLAMP (SCALE 1:1)</text>
+<text x="70.00" y="78.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#475569" text-anchor="start">45 × 35 × 3.0 mm CRCA Lipped C-Rail · Gravity-Captive J-Hook + Knurled M8 Hand-Knob</text>
+<line x1="70.00" y1="84.00" x2="360.00" y2="84.00" stroke="#1D4ED8" stroke-width="1.4"/>
+<rect x="129.00" y="122.00" width="372.00" height="93.00" fill="#F5EFE6" stroke="#7C4A22" stroke-width="2.2"/>
+<rect x="129.00" y="122.00" width="372.00" height="93.00" fill="url(#hatchWood)" stroke="none" stroke-width="1.6"/>
+<text x="141.40" y="153.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#7C4A22" text-anchor="start">30 mm SOLID TIMBER / BAMBOO / FENIX</text>
+<rect x="299.50" y="162.30" width="31.00" height="52.70" fill="#FDE68A" stroke="#B45309" stroke-width="1.5"/>
+<line x1="299.50" y1="205.70" x2="330.50" y2="205.70" stroke="#B45309" stroke-width="0.9"/>
+<line x1="299.50" y1="196.40" x2="330.50" y2="196.40" stroke="#B45309" stroke-width="0.9"/>
+<line x1="299.50" y1="187.10" x2="330.50" y2="187.10" stroke="#B45309" stroke-width="0.9"/>
+<line x1="299.50" y1="177.80" x2="330.50" y2="177.80" stroke="#B45309" stroke-width="0.9"/>
+<line x1="299.50" y1="168.50" x2="330.50" y2="168.50" stroke="#B45309" stroke-width="0.9"/>
+<line x1="334.50" y1="122.00" x2="407.80" y2="122.00" stroke="#047857" stroke-width="0.85"/>
+<line x1="334.50" y1="162.30" x2="407.80" y2="162.30" stroke="#047857" stroke-width="0.85"/>
+<line x1="401.80" y1="122.00" x2="401.80" y2="162.30" stroke="#047857" stroke-width="1.05"/>
+<polygon points="401.80,122.00 399.20,129.00 404.40,129.00" fill="#047857" stroke="none" stroke-width="1.6"/>
+<polygon points="401.80,162.30 399.20,155.30 404.40,155.30" fill="#047857" stroke="none" stroke-width="1.6"/>
+<rect x="393.80" y="105.15" width="16.00" height="74.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="405.30" y="142.15" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle" transform="rotate(-90 405.30 142.15)">13.0 COVER</text>
+<polygon points="209.60,215.00 420.40,215.00 420.40,224.30 384.75,224.30 384.75,323.50 338.25,323.50 338.25,314.20 375.45,314.20 375.45,224.30 254.55,224.30 254.55,314.20 291.75,314.20 291.75,323.50 245.25,323.50 245.25,224.30 209.60,224.30" fill="url(#hatchSteel)" stroke="#0F172A" stroke-width="2.0"/>
+<rect x="305.70" y="171.60" width="18.60" height="62.00" fill="#64748B" stroke="#0F172A" stroke-width="1.2"/>
+<rect x="287.10" y="224.30" width="55.80" height="6.82" fill="#334155" stroke="#0F172A" stroke-width="1.0"/>
+<rect x="296.40" y="231.12" width="37.20" height="10.85" fill="#94A3B8" stroke="#0F172A" stroke-width="1.2"/>
+<rect x="237.50" y="323.50" width="155.00" height="6.20" fill="#0F172A" stroke="none" stroke-width="1.6"/>
+<rect x="215.80" y="329.70" width="198.40" height="10.85" fill="#475569" stroke="#0F172A" stroke-width="1.8"/>
+<polygon points="235.95,329.70 235.95,264.60 245.25,264.60 245.25,329.70" fill="#475569" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="235.95" y="277.00" width="21.70" height="18.60" fill="#F59E0B" stroke="#0F172A" stroke-width="1.2"/>
+<rect x="271.60" y="295.60" width="86.80" height="18.60" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="302.60" y="295.60" width="24.80" height="86.80" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.3"/>
+<rect x="259.20" y="370.00" width="111.60" height="43.40" fill="#1E293B" stroke="#0F172A" stroke-width="1.8" rx="3"/>
+<line x1="268.50" y1="373.10" x2="268.50" y2="410.30" stroke="#64748B" stroke-width="0.9"/>
+<line x1="277.80" y1="373.10" x2="277.80" y2="410.30" stroke="#64748B" stroke-width="0.9"/>
+<line x1="287.10" y1="373.10" x2="287.10" y2="410.30" stroke="#64748B" stroke-width="0.9"/>
+<line x1="296.40" y1="373.10" x2="296.40" y2="410.30" stroke="#64748B" stroke-width="0.9"/>
+<line x1="305.70" y1="373.10" x2="305.70" y2="410.30" stroke="#64748B" stroke-width="0.9"/>
+<line x1="315.00" y1="373.10" x2="315.00" y2="410.30" stroke="#64748B" stroke-width="0.9"/>
+<line x1="324.30" y1="373.10" x2="324.30" y2="410.30" stroke="#64748B" stroke-width="0.9"/>
+<line x1="333.60" y1="373.10" x2="333.60" y2="410.30" stroke="#64748B" stroke-width="0.9"/>
+<line x1="342.90" y1="373.10" x2="342.90" y2="410.30" stroke="#64748B" stroke-width="0.9"/>
+<line x1="352.20" y1="373.10" x2="352.20" y2="410.30" stroke="#64748B" stroke-width="0.9"/>
+<line x1="361.50" y1="373.10" x2="361.50" y2="410.30" stroke="#64748B" stroke-width="0.9"/>
+<line x1="245.25" y1="327.50" x2="245.25" y2="456.60" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="384.75" y1="327.50" x2="384.75" y2="456.60" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="245.25" y1="450.60" x2="384.75" y2="450.60" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="245.25,450.60 252.25,448.00 252.25,453.20" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="384.75,450.60 377.75,448.00 377.75,453.20" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="265.20" y="441.60" width="99.60" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="315.00" y="453.10" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">45.0 mm RAIL W</text>
+<line x1="291.75" y1="327.50" x2="291.75" y2="512.40" stroke="#DC2626" stroke-width="0.85"/>
+<line x1="338.25" y1="327.50" x2="338.25" y2="512.40" stroke="#DC2626" stroke-width="0.85"/>
+<line x1="291.75" y1="506.40" x2="338.25" y2="506.40" stroke="#DC2626" stroke-width="1.05"/>
+<polygon points="291.75,506.40 298.75,503.80 298.75,509.00" fill="#DC2626" stroke="none" stroke-width="1.6"/>
+<polygon points="338.25,506.40 331.25,503.80 331.25,509.00" fill="#DC2626" stroke="none" stroke-width="1.6"/>
+<rect x="281.20" y="497.40" width="67.60" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="315.00" y="508.90" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#DC2626" text-anchor="middle">15.0 SLOT</text>
+<line x1="205.60" y1="215.00" x2="154.00" y2="215.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="205.60" y1="323.50" x2="154.00" y2="323.50" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="160.00" y1="215.00" x2="160.00" y2="323.50" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="160.00,215.00 157.40,222.00 162.60,222.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="160.00,323.50 157.40,316.50 162.60,316.50" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="152.00" y="229.05" width="16.00" height="80.40" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="163.50" y="269.25" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" transform="rotate(-90 163.50 269.25)">35.0 RAIL H</text>
+<line x1="125.00" y1="122.00" x2="73.40" y2="122.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="125.00" y1="215.00" x2="73.40" y2="215.00" stroke="#1D4ED8" stroke-width="0.85"/>
+<line x1="79.40" y1="122.00" x2="79.40" y2="215.00" stroke="#1D4ED8" stroke-width="1.05"/>
+<polygon points="79.40,122.00 76.80,129.00 82.00,129.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<polygon points="79.40,215.00 76.80,208.00 82.00,208.00" fill="#1D4ED8" stroke="none" stroke-width="1.6"/>
+<rect x="71.40" y="134.70" width="16.00" height="67.60" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="82.90" y="168.50" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" transform="rotate(-90 82.90 168.50)">30.0 SLAB</text>
+<circle cx="315.00" cy="184.00" r="2.50" fill="#0F172A" stroke="none" stroke-width="1.2"/>
+<line x1="315.00" y1="184.00" x2="476.20" y2="146.80" stroke="#0F172A" stroke-width="0.95"/>
+<circle cx="476.20" cy="146.80" r="10.00" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
+<text x="476.20" y="150.30" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">1</text>
+<text x="491.20" y="150.30" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="start">M6×15 Brass Insert (Ø8.8×17 Blind)</text>
+<circle cx="339.80" cy="227.40" r="2.50" fill="#0F172A" stroke="none" stroke-width="1.2"/>
+<line x1="339.80" y1="227.40" x2="476.20" y2="221.20" stroke="#0F172A" stroke-width="0.95"/>
+<circle cx="476.20" cy="221.20" r="10.00" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
+<text x="476.20" y="224.70" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">2</text>
+<text x="491.20" y="224.70" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="start">Ø7×18 mm Y-Slot + Ø18 EPDM Washer (Wood Move)</text>
+<circle cx="358.40" cy="304.90" r="2.50" fill="#0F172A" stroke="none" stroke-width="1.2"/>
+<line x1="358.40" y1="304.90" x2="476.20" y2="295.60" stroke="#0F172A" stroke-width="0.95"/>
+<circle cx="476.20" cy="295.60" r="10.00" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
+<text x="476.20" y="299.10" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">3</text>
+<text x="491.20" y="299.10" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="start">Captive T-Shoe (Cannot Fall Out of 15 mm Slot)</text>
+<circle cx="370.80" cy="391.70" r="2.50" fill="#0F172A" stroke="none" stroke-width="1.2"/>
+<line x1="370.80" y1="391.70" x2="476.20" y2="385.50" stroke="#0F172A" stroke-width="0.95"/>
+<circle cx="476.20" cy="385.50" r="10.00" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
+<text x="476.20" y="389.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">4</text>
+<text x="491.20" y="389.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="start">Ø36 mm Knurled M8 Hand-Knob (Tool-Free Lock)</text>
+<circle cx="246.80" cy="286.30" r="2.50" fill="#0F172A" stroke="none" stroke-width="1.2"/>
+<line x1="246.80" y1="286.30" x2="178.60" y2="438.20" stroke="#0F172A" stroke-width="0.95"/>
+<circle cx="178.60" cy="438.20" r="10.00" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
+<text x="178.60" y="441.70" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">5</text>
+<text x="163.60" y="441.70" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="end">Ø8 Index Pin</text>
+<text x="870.00" y="62.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">DETAIL B — 3-STEP TOOL-FREE USER INSTALLATION &amp; REMOVAL (365 MM UNIVERSAL PITCH)</text>
+<text x="870.00" y="78.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#475569" text-anchor="start">Zero Crawling Behind Desk: Hook Rear Captive Flange -&gt; Swing Up -&gt; Hand-Tighten Front Knobs</text>
+<line x1="870.00" y1="84.00" x2="1160.00" y2="84.00" stroke="#1D4ED8" stroke-width="1.4"/>
+<rect x="870.00" y="145.00" width="705.00" height="33.00" fill="#F5EFE6" stroke="#7C4A22" stroke-width="2.0"/>
+<rect x="918.75" y="178.00" width="67.50" height="52.50" fill="url(#hatchSteel)" stroke="#0F172A" stroke-width="1.8"/>
+<line x1="952.50" y1="160.00" x2="952.50" y2="250.00" stroke="#DC2626" stroke-width="0.8" stroke-dasharray="6,3,2,3"/>
+<text x="952.50" y="163.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#7C4A22" text-anchor="middle">FRONT RAIL (USER SIDE)</text>
+<rect x="1466.25" y="178.00" width="67.50" height="52.50" fill="url(#hatchSteel)" stroke="#0F172A" stroke-width="1.8"/>
+<line x1="1500.00" y1="160.00" x2="1500.00" y2="250.00" stroke="#DC2626" stroke-width="0.8" stroke-dasharray="6,3,2,3"/>
+<text x="1500.00" y="163.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#7C4A22" text-anchor="middle">REAR RAIL (365 mm PITCH)</text>
+<rect x="922.50" y="233.50" width="607.50" height="9.00" fill="#475569" stroke="#0F172A" stroke-width="1.6"/>
+<polygon points="1522.50,233.50 1539.00,233.50 1539.00,205.00 1518.00,205.00 1518.00,212.50 1531.50,212.50 1531.50,233.50" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.3"/>
+<rect x="931.50" y="242.50" width="42.00" height="18.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.5" rx="2"/>
+<text x="952.50" y="283.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="700" fill="#1D4ED8" text-anchor="middle">STEP 2: HAND-TIGHTEN 2× M8 KNOBS</text>
+<text x="1462.50" y="283.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="700" fill="#1D4ED8" text-anchor="middle">STEP 1: HOOK REAR J-FLANGE</text>
+<line x1="952.50" y1="234.50" x2="952.50" y2="323.50" stroke="#DC2626" stroke-width="0.85"/>
+<line x1="1500.00" y1="234.50" x2="1500.00" y2="323.50" stroke="#DC2626" stroke-width="0.85"/>
+<line x1="952.50" y1="317.50" x2="1500.00" y2="317.50" stroke="#DC2626" stroke-width="1.05"/>
+<polygon points="952.50,317.50 959.50,314.90 959.50,320.10" fill="#DC2626" stroke="none" stroke-width="1.6"/>
+<polygon points="1500.00,317.50 1493.00,314.90 1493.00,320.10" fill="#DC2626" stroke="none" stroke-width="1.6"/>
+<rect x="1064.45" y="308.50" width="323.60" height="15.00" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="1226.25" y="320.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#DC2626" text-anchor="middle">365.0 mm UNIVERSAL RAIL PITCH (ALL 4 DESK MODELS)</text>
+<text x="70.00" y="565.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">DETAIL C — TABLETOP MATERIAL CROSS-SECTIONS &amp; DATUM EQUALIZATION</text>
+<text x="70.00" y="581.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#475569" text-anchor="start">All 5 Finishes Maintain Identical 30.0 mm Effective Structural Stack &amp; 650–1,250 mm Height</text>
+<line x1="70.00" y1="587.00" x2="360.00" y2="587.00" stroke="#1D4ED8" stroke-width="1.4"/>
+<rect x="70.00" y="620.00" width="370.00" height="295.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" rx="5"/>
+<rect x="70.00" y="620.00" width="370.00" height="32.00" fill="#7C4A22" stroke="#7C4A22" stroke-width="1.0" rx="4"/>
+<text x="82.00" y="640.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">1. SOLID WALNUT / SMOKED OAK</text>
+<rect x="90.00" y="668.00" width="330.00" height="34.00" fill="#EFE5D8" stroke="#7C4A22" stroke-width="1.8"/>
+<text x="255.00" y="689.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">30 mm Full-Stave Hardwood</text>
+<text x="84.00" y="748.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• 65–95 mm staves, alternating rings</text>
+<text x="84.00" y="770.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• 8–10% kiln MC, D4 PVA lamination</text>
+<text x="84.00" y="792.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• 2–3× routed 38×12×3 C-channels</text>
+<text x="84.00" y="814.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• Slotted frame mounts (±5 mm move)</text>
+<text x="84.00" y="836.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• Matte hardwax oil / 0-gloss lacquer</text>
+<rect x="458.00" y="620.00" width="370.00" height="295.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" rx="5"/>
+<rect x="458.00" y="620.00" width="370.00" height="32.00" fill="#B45309" stroke="#B45309" stroke-width="1.0" rx="4"/>
+<text x="470.00" y="640.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">2. NATURAL MOSO BAMBOO</text>
+<rect x="478.00" y="668.00" width="330.00" height="34.00" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+<text x="643.00" y="689.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">30 mm Carbonized Vertical-Grain</text>
+<text x="472.00" y="748.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• High-density strand/vertical ply</text>
+<text x="472.00" y="770.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• Cross-banded 3-ply stable core</text>
+<text x="472.00" y="792.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• Naturally low seasonal movement</text>
+<text x="472.00" y="814.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• M6×15 mm brass inserts @ Ø8.8 mm</text>
+<text x="472.00" y="836.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• Water-based satin PU seal</text>
+<rect x="846.00" y="620.00" width="370.00" height="295.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" rx="5"/>
+<rect x="846.00" y="620.00" width="370.00" height="32.00" fill="#1E293B" stroke="#1E293B" stroke-width="1.0" rx="4"/>
+<text x="858.00" y="640.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">3. MATTE OBSIDIAN FENIX NTM</text>
+<rect x="866.00" y="668.00" width="330.00" height="34.00" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.8"/>
+<text x="1031.00" y="689.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">30 mm Balanced Composite</text>
+<text x="860.00" y="748.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• 28.2 mm BB/BB Baltic Birch core</text>
+<text x="860.00" y="770.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• 0.9 mm Fenix NTM top + 0.9 mm</text>
+<text x="860.00" y="792.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">  balancing backing sheet (NO WARP)</text>
+<text x="860.00" y="814.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• Laser-welded ABS zero-line edge</text>
+<text x="860.00" y="836.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• M6×15 mm inserts into birch core</text>
+<rect x="1234.00" y="620.00" width="370.00" height="295.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" rx="5"/>
+<rect x="1234.00" y="620.00" width="370.00" height="32.00" fill="#475569" stroke="#475569" stroke-width="1.0" rx="4"/>
+<text x="1246.00" y="640.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">4. MATTE SINTERED STONE (24 mm)</text>
+<rect x="1254.00" y="668.00" width="330.00" height="34.00" fill="#F1F5F9" stroke="#475569" stroke-width="1.8"/>
+<line x1="1254.00" y1="685.00" x2="1584.00" y2="685.00" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2"/>
+<rect x="1304.00" y="702.00" width="70.00" height="10.00" fill="#334155" stroke="#0F172A" stroke-width="1.0"/>
+<rect x="1464.00" y="702.00" width="70.00" height="10.00" fill="#334155" stroke="#0F172A" stroke-width="1.0"/>
+<text x="1419.00" y="725.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" fill="#DC2626" text-anchor="middle">+6 mm Steel Datum Spacer -&gt; 30 mm Effective</text>
+<text x="1248.00" y="748.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• 12 mm honed sintered porcelain slab</text>
+<text x="1248.00" y="770.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• MS-polymer elastic full-bed bond to</text>
+<text x="1248.00" y="792.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">  12 mm phenolic birch / Al-honeycomb</text>
+<text x="1248.00" y="814.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">• 6 mm steel datum spacer above rails</text>
+<text x="1248.00" y="836.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A" text-anchor="start">  -&gt; Matches exact 30 mm top datum!</text>
+<rect x="70.00" y="940.00" width="895.00" height="110.00" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1" rx="4"/>
+<rect x="70.00" y="940.00" width="895.00" height="24.00" fill="#0F172A" stroke="#0F172A" stroke-width="1.0" rx="3"/>
+<text x="82.00" y="956.00" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start">STRUCTURAL &amp; SAFETY VERIFICATION SUMMARY — MODULAR RAIL SYSTEM</text>
+<text x="82.00" y="980.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">• BEAM SECTION: Twin 45×35×3.0 mm CRCA lipped C-rails (I_xx = 70,000 mm⁴ each, 140,000 mm⁴ pair) in IS 2062 E250 / S355 steel.</text>
+<text x="82.00" y="996.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">• WORST-CASE LOAD (1800 XL @ 140 kg): Max bending stress σ = 31.3 MPa -&gt; Yield Safety Factor = 8.0×; Deflection δ = 1.89 mm (L/772).</text>
+<text x="82.00" y="1013.00" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">• FAIL-SAFE RETENTION: Even if both M8 thumbwheels are loosened completely, rear steel J-hook + captive T-shoe prevents vertical drop.</text>
+<text x="82.00" y="1029.50" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="500" fill="#0F172A" text-anchor="start">• ZERO WOOD DRILLING: Customer can add, slide left/right in 50 mm steps, or completely remove CPU Rack, File Rack &amp; Drawer in &lt;30 sec.</text>
+</svg>
