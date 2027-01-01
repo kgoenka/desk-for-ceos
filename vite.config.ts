@@ -11,7 +11,6 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'vendor-three': ['three'],
           'vendor-firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore'],
         },
       },

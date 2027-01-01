@@ -2,187 +2,139 @@
   "entities": {
     "SiteSettingsPublic": {
       "title": "Public Storefront & Theme Configuration",
-      "description": "Publicly readable brand, theme palette, SEO metadata, Drive CMS sync metadata, and public payment method flags managed from the Admin Panel.",
       "type": "object",
       "properties": {
-        "updatedAt": { "type": "string", "maxLength": 64 },
-        "cmsDocId": { "type": "string", "maxLength": 120 },
-        "cmsFolderId": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string" },
+        "cmsDocId": { "type": "string" },
+        "cmsFolderId": { "type": "string" },
         "theme": { "type": "object" },
         "seo": { "type": "object" },
         "checkoutPublic": { "type": "object" },
         "featureFlags": { "type": "object" }
       },
-      "required": ["updatedAt"]
+      "required": ["cmsDocId", "cmsFolderId", "updatedAt"]
     },
-    "CmsSnapshot": {
-      "title": "Live Google Drive CMS Parsed Snapshot",
-      "description": "Live parsed content synchronized from Desk for CEOs Content Google Doc in Workbench / Desk for CEOs.",
+    "Product": {
+      "title": "VANTAGE Desk, FluxPad Mat, Magnetic Accessory, or Chair",
       "type": "object",
       "properties": {
-        "docId": { "type": "string", "maxLength": 120 },
-        "rawText": { "type": "string", "maxLength": 150000 },
-        "parsed": { "type": "object" },
-        "syncedAt": { "type": "string", "maxLength": 64 },
-        "syncSource": { "type": "string", "maxLength": 64 }
-      },
-      "required": ["docId", "rawText", "syncedAt"]
-    },
-    "CatalogItem": {
-      "title": "Product, Module, Accessory, or Chair Record",
-      "description": "Live editable catalog item with INR pricing, HSN code, lead time, and active visibility.",
-      "type": "object",
-      "properties": {
-        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
-        "category": { "type": "string", "maxLength": 40 },
-        "name": { "type": "string", "maxLength": 180 },
-        "subtitle": { "type": "string", "maxLength": 260 },
-        "description": { "type": "string", "maxLength": 1500 },
-        "dimensions": { "type": "string", "maxLength": 120 },
-        "priceInr": { "type": "number" },
-        "hsn": { "type": "string", "maxLength": 16 },
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "category": { "type": "string" },
+        "name": { "type": "string" },
+        "tagline": { "type": "string" },
+        "description": { "type": "string" },
+        "badge": { "type": "string" },
+        "image": { "type": "string" },
+        "basePriceInr": { "type": "number" },
+        "compareAtPriceInr": { "type": "number" },
+        "bundlePriceInr": { "type": "number" },
         "gstPercent": { "type": "number" },
-        "crateWeightKg": { "type": "number" },
-        "leadTime": { "type": "string", "maxLength": 120 },
+        "hsn": { "type": "string" },
+        "compatibleDesks": { "type": "array" },
+        "variantsJson": { "type": "string" },
+        "specsJson": { "type": "string" },
+        "sortOrder": { "type": "number" },
         "active": { "type": "boolean" },
         "featured": { "type": "boolean" },
-        "updatedAt": { "type": "string", "maxLength": 64 }
+        "updatedAt": { "type": "string" }
       },
-      "required": ["id", "category", "name", "priceInr", "hsn", "active"]
+      "required": ["id", "type", "category", "name", "basePriceInr", "hsn", "active", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "Per-SKU Stock & Warehouse Record",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string" },
+        "productId": { "type": "string" },
+        "variantLabel": { "type": "string" },
+        "stockOnHand": { "type": "number" },
+        "reservedQty": { "type": "number" },
+        "reorderPoint": { "type": "number" },
+        "allowBackorder": { "type": "boolean" },
+        "leadTimeLabel": { "type": "string" },
+        "warehouseBin": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["sku", "productId", "stockOnHand", "reorderPoint", "allowBackorder", "updatedAt"]
+    },
+    "CustomizationConfig": {
+      "title": "Interactive Desk Configurator Steps, Compatibility Rules & Bundle Discounts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "stepsJson": { "type": "string" },
+        "compatibilityRulesJson": { "type": "string" },
+        "bundleDiscountsJson": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "stepsJson", "compatibilityRulesJson", "bundleDiscountsJson", "updatedAt"]
+    },
+    "Promotion": {
+      "title": "Campaign Discount Tiers & Promo Codes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "label": { "type": "string" },
+        "minSpendInr": { "type": "number" },
+        "discountType": { "type": "string" },
+        "discountValue": { "type": "number" },
+        "autoApply": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "endsAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "code", "label", "minSpendInr", "discountType", "discountValue", "autoApply", "active", "updatedAt"]
+    },
+    "CatalogItem": {
+      "title": "Legacy Catalog Override",
+      "type": "object",
+      "required": ["id", "category", "name", "priceInr", "hsn", "active", "updatedAt"]
     },
     "AdminIntegration": {
-      "title": "Admin-Only API Integration & Notification Configuration",
-      "description": "Protected configuration for Payment Gateways, Zoho Invoices, and Notifications (Email, WhatsApp, SMS).",
+      "title": "Protected Gateway, Zoho Books, and Notification Settings",
       "type": "object",
-      "properties": {
-        "provider": { "type": "string", "maxLength": 80 },
-        "enabled": { "type": "boolean" },
-        "mode": { "type": "string", "maxLength": 32 },
-        "config": { "type": "object" },
-        "updatedAt": { "type": "string", "maxLength": 64 },
-        "updatedByUid": { "type": "string", "maxLength": 128 }
-      },
-      "required": ["enabled", "updatedAt", "updatedByUid"]
+      "required": ["provider", "enabled", "mode", "config", "updatedAt", "updatedByUid"]
     },
     "WorkspaceBuild": {
-      "title": "Saved 3D Executive Workspace Configuration",
-      "description": "Per-user saved 3D desk, accessory, or chair build owned by an authenticated user.",
+      "title": "Saved Custom Desk Setups",
       "type": "object",
-      "properties": {
-        "ownerId": { "type": "string", "maxLength": 128 },
-        "ownerEmail": { "type": "string", "maxLength": 200 },
-        "title": { "type": "string", "maxLength": 160 },
-        "pillar": { "type": "string", "maxLength": 40 },
-        "summary": { "type": "string", "maxLength": 500 },
-        "configJson": { "type": "string", "maxLength": 25000 },
-        "subtotalInr": { "type": "number" },
-        "totalInclGstInr": { "type": "number" },
-        "createdAt": { "type": "string", "maxLength": 64 }
-      },
-      "required": ["ownerId", "title", "pillar", "configJson", "subtotalInr", "createdAt"]
+      "required": ["ownerId", "ownerEmail", "title", "pillar", "configJson", "subtotalInr", "totalInclGstInr", "createdAt"]
     },
     "WorkspaceOrder": {
-      "title": "Executive Workspace Order & B2B GST Commission",
-      "description": "Confirmed customer workspace order or proforma commission with payment gateway and Zoho GST invoice linkage.",
+      "title": "Customer Order & GST Invoice",
       "type": "object",
-      "properties": {
-        "ownerId": { "type": "string", "maxLength": 128 },
-        "ownerEmail": { "type": "string", "maxLength": 200 },
-        "orderRef": { "type": "string", "maxLength": 40 },
-        "clientName": { "type": "string", "maxLength": 160 },
-        "companyName": { "type": "string", "maxLength": 200 },
-        "gstin": { "type": "string", "maxLength": 24 },
-        "phone": { "type": "string", "maxLength": 32 },
-        "billingState": { "type": "string", "maxLength": 80 },
-        "deliveryCity": { "type": "string", "maxLength": 80 },
-        "shippingAddress": { "type": "string", "maxLength": 600 },
-        "itemsJson": { "type": "string", "maxLength": 40000 },
-        "subtotalInr": { "type": "number" },
-        "cgstInr": { "type": "number" },
-        "sgstInr": { "type": "number" },
-        "igstInr": { "type": "number" },
-        "totalInclGstInr": { "type": "number" },
-        "payableNowInr": { "type": "number" },
-        "paymentMethod": { "type": "string", "maxLength": 40 },
-        "paymentStatus": { "type": "string", "maxLength": 40 },
-        "productionStatus": { "type": "string", "maxLength": 48 },
-        "zohoInvoiceNumber": { "type": "string", "maxLength": 80 },
-        "zohoInvoiceUrl": { "type": "string", "maxLength": 500 },
-        "createdAt": { "type": "string", "maxLength": 64 },
-        "updatedAt": { "type": "string", "maxLength": 64 }
-      },
-      "required": ["ownerId", "orderRef", "clientName", "deliveryCity", "itemsJson", "subtotalInr", "totalInclGstInr", "paymentStatus", "productionStatus", "createdAt"]
+      "required": ["ownerId", "orderRef", "clientName", "deliveryCity", "itemsJson", "subtotalInr", "totalInclGstInr", "paymentStatus", "productionStatus", "createdAt", "updatedAt"]
     },
     "BespokeBrief": {
-      "title": "Bespoke Cabin Desk & Fleet Commission Brief",
-      "description": "Custom executive desk dimension and leadership fleet commission submitted from /bespoke-desks.",
+      "title": "Bulk Corporate & Arena Quote Request",
       "type": "object",
-      "properties": {
-        "ownerId": { "type": "string", "maxLength": 128 },
-        "ownerEmail": { "type": "string", "maxLength": 200 },
-        "referenceCode": { "type": "string", "maxLength": 40 },
-        "scope": { "type": "string", "maxLength": 80 },
-        "cabinWidthCm": { "type": "number" },
-        "cabinDepthCm": { "type": "number" },
-        "monitorCount": { "type": "number" },
-        "powerSpec": { "type": "string", "maxLength": 240 },
-        "fleetQuantity": { "type": "number" },
-        "deliveryCity": { "type": "string", "maxLength": 80 },
-        "timeline": { "type": "string", "maxLength": 80 },
-        "clientName": { "type": "string", "maxLength": 160 },
-        "companyName": { "type": "string", "maxLength": 200 },
-        "gstin": { "type": "string", "maxLength": 24 },
-        "phone": { "type": "string", "maxLength": 32 },
-        "notes": { "type": "string", "maxLength": 2000 },
-        "ergonomicAudit": { "type": "string", "maxLength": 4000 },
-        "status": { "type": "string", "maxLength": 40 },
-        "createdAt": { "type": "string", "maxLength": 64 }
-      },
-      "required": ["ownerId", "referenceCode", "scope", "deliveryCity", "clientName", "status", "createdAt"]
+      "required": ["ownerId", "ownerEmail", "referenceCode", "scope", "deliveryCity", "clientName", "status", "createdAt"]
     },
     "NotificationLog": {
-      "title": "Notification & Webhook Dispatch Audit Record",
-      "description": "Server-authored log of Email, WhatsApp, SMS, Payment Webhook, and Zoho Invoice API dispatches.",
+      "title": "Server Dispatch Audit Log",
       "type": "object",
-      "properties": {
-        "channel": { "type": "string", "maxLength": 40 },
-        "event": { "type": "string", "maxLength": 80 },
-        "recipient": { "type": "string", "maxLength": 200 },
-        "status": { "type": "string", "maxLength": 40 },
-        "detail": { "type": "string", "maxLength": 1000 },
-        "createdAt": { "type": "string", "maxLength": 64 }
-      },
       "required": ["channel", "event", "status", "createdAt"]
+    },
+    "NewsletterLead": {
+      "title": "Campaign Newsletter Promo Lead",
+      "type": "object",
+      "required": ["email", "source", "createdAt"]
     }
   },
   "firestore": {
-    "/site_settings/{settingId}": {
-      "schema": "SiteSettingsPublic",
-      "description": "Publicly readable brand, theme, SEO, and parsed Drive CMS snapshot documents ('public' and 'cms_content')."
-    },
-    "/catalog_items/{itemId}": {
-      "schema": "CatalogItem",
-      "description": "Publicly readable, admin-editable product, module, accessory, and chair catalog."
-    },
-    "/admin_integrations/{integrationId}": {
-      "schema": "AdminIntegration",
-      "description": "Admin-only API credentials and templates for payments, Zoho Books, notifications, Drive sync, and admin access."
-    },
-    "/workspace_builds/{buildId}": {
-      "schema": "WorkspaceBuild",
-      "description": "Per-user saved 3D workspace configurations."
-    },
-    "/orders/{orderId}": {
-      "schema": "WorkspaceOrder",
-      "description": "Customer executive workspace orders and B2B commissions."
-    },
-    "/bespoke_briefs/{briefId}": {
-      "schema": "BespokeBrief",
-      "description": "Custom cabin and fleet desk commission briefs."
-    },
-    "/notification_logs/{logId}": {
-      "schema": "NotificationLog",
-      "description": "Server-written audit trail of outbound notifications and Zoho invoice dispatches."
-    }
+    "/site_settings/{settingId}": { "schema": "SiteSettingsPublic" },
+    "/products/{productId}": { "schema": "Product" },
+    "/inventory/{skuId}": { "schema": "InventoryItem" },
+    "/customization_config/{configId}": { "schema": "CustomizationConfig" },
+    "/promotions/{promoId}": { "schema": "Promotion" },
+    "/catalog_items/{itemId}": { "schema": "CatalogItem" },
+    "/admin_integrations/{integrationId}": { "schema": "AdminIntegration" },
+    "/workspace_builds/{buildId}": { "schema": "WorkspaceBuild" },
+    "/orders/{orderId}": { "schema": "WorkspaceOrder" },
+    "/bespoke_briefs/{briefId}": { "schema": "BespokeBrief" },
+    "/notification_logs/{logId}": { "schema": "NotificationLog" },
+    "/newsletter_leads/{leadId}": { "schema": "NewsletterLead" }
   }
 }

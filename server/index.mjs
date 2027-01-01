@@ -7,7 +7,12 @@ import express from 'express';
 import { initializeApp as initializeAdminApp, getApps } from 'firebase-admin/app';
 import { getAuth as getAdminAuth } from 'firebase-admin/auth';
 import { getFirestore as getAdminFirestore } from 'firebase-admin/firestore';
-import { GoogleGenAI } from '@google/genai';
+import {
+  SEED_PRODUCTS,
+  SEED_INVENTORY,
+  SEED_CUSTOMIZATION_CONFIG,
+  SEED_PROMOTIONS,
+} from '../shared/vantageSeedData.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,8 +35,8 @@ const adminDb = getAdminFirestore(adminApp, firebaseConfig.firestoreDatabaseId);
 const PRIMARY_OWNER_EMAIL = 'goenka.kshitij@gmail.com';
 const DEFAULT_DRIVE_CMS_DOC_ID = '1X7c5Vo476pKXZeaXYBjhHWSPB-ZRA8zclClnXpSnvXE';
 const DEFAULT_DRIVE_CMS_FOLDER_ID = '1_xcLlnBLdnULC0D3IGkvo9aUzt-dS6Ai';
+const CANONICAL_CMS_SEED_SOURCE = 'vantage-v1-seed';
 
-// Load canonical CMS fallback text from backups or embedded mirror
 function loadCanonicalCmsFallback() {
   const backupPath = path.join(ROOT_DIR, 'backups', 'google-drive', 'desk-for-ceos-content.txt');
   if (fs.existsSync(backupPath)) {
@@ -46,7 +51,7 @@ function loadCanonicalCmsFallback() {
       return src.slice(firstTick + 1, lastTick);
     }
   }
-  return '[BRAND]\nBrandName: Desk for CEOs\n';
+  return '[BRAND]\nBrandName: VANTAGE\n';
 }
 
 const CANONICAL_CMS_TEXT = loadCanonicalCmsFallback();
@@ -67,11 +72,10 @@ function parseSectionsSummary(rawText) {
   return counts;
 }
 
-// In-memory 60-second Drive export TTL cache
 let cmsMemoryCache = {
   rawText: CANONICAL_CMS_TEXT,
   syncedAt: new Date().toISOString(),
-  syncSource: 'canonical-seed',
+  syncSource: CANONICAL_CMS_SEED_SOURCE,
   lastCheckedMs: 0,
 };
 
@@ -83,14 +87,13 @@ async function tryFetchGoogleDocTxtExport(docId) {
     const res = await fetch(url, {
       redirect: 'follow',
       signal: controller.signal,
-      headers: { 'User-Agent': 'DeskForCEOs-CMS-Sync/1.0' },
+      headers: { 'User-Agent': 'VantageWorkspace-CMS/1.0' },
     });
     if (!res.ok) return null;
     const contentType = res.headers.get('content-type') || '';
-    // If Google redirects a private doc to HTML login page, skip cleanly
     if (contentType.includes('text/html')) return null;
     const text = await res.text();
-    if (text && text.includes('[BRAND]') && text.length > 200) {
+    if (text && text.includes('[BRAND]') && text.length > 150) {
       return text;
     }
     return null;
@@ -101,27 +104,69 @@ async function tryFetchGoogleDocTxtExport(docId) {
   }
 }
 
-const CANONICAL_CMS_SEED_SOURCE = 'initial-drive-seed-v2-simplified';
+async function seedVantageCatalogInFirestore(force = false) {
+  const checkSnap = await adminDb.collection('products').doc('vantage-apex-pro').get();
+  if (checkSnap.exists && !force) {
+    return { seeded: false };
+  }
+
+  const batch1 = adminDb.batch();
+  for (const prod of SEED_PRODUCTS) {
+    batch1.set(adminDb.collection('products').doc(prod.id), {
+      ...prod,
+      updatedAt: new Date().toISOString(),
+    });
+  }
+  for (const promo of SEED_PROMOTIONS) {
+    batch1.set(adminDb.collection('promotions').doc(promo.id), {
+      ...promo,
+      updatedAt: new Date().toISOString(),
+    });
+  }
+  batch1.set(adminDb.collection('customization_config').doc(SEED_CUSTOMIZATION_CONFIG.id), {
+    ...SEED_CUSTOMIZATION_CONFIG,
+    updatedAt: new Date().toISOString(),
+  });
+  await batch1.commit();
+
+  // Commit inventory SKUs in batches (<= 450 ops per batch)
+  const chunkSize = 400;
+  for (let i = 0; i < SEED_INVENTORY.length; i += chunkSize) {
+    const batchInv = adminDb.batch();
+    for (const inv of SEED_INVENTORY.slice(i, i + chunkSize)) {
+      batchInv.set(adminDb.collection('inventory').doc(inv.sku), {
+        ...inv,
+        updatedAt: new Date().toISOString(),
+      });
+    }
+    await batchInv.commit();
+  }
+
+  return { seeded: true, products: SEED_PRODUCTS.length, inventory: SEED_INVENTORY.length };
+}
 
 async function ensureInitialFirestoreSeed() {
   try {
     const cmsRef = adminDb.collection('site_settings').doc('cms_content');
     const cmsSnap = await cmsRef.get();
     const existingData = cmsSnap.exists ? cmsSnap.data() : null;
-    const isStaleInitialSeed =
-      !cmsSnap.exists || existingData?.syncSource === 'initial-drive-seed';
+    const isStaleSeed =
+      !cmsSnap.exists ||
+      existingData?.syncSource === 'initial-drive-seed' ||
+      existingData?.syncSource === 'initial-drive-seed-v2-simplified';
 
-    if (isStaleInitialSeed) {
+    if (isStaleSeed) {
+      const nowIso = new Date().toISOString();
       await cmsRef.set({
         docId: DEFAULT_DRIVE_CMS_DOC_ID,
         rawText: CANONICAL_CMS_TEXT,
         parsed: parseSectionsSummary(CANONICAL_CMS_TEXT),
-        syncedAt: new Date().toISOString(),
+        syncedAt: nowIso,
         syncSource: CANONICAL_CMS_SEED_SOURCE,
       });
       cmsMemoryCache = {
         rawText: CANONICAL_CMS_TEXT,
-        syncedAt: new Date().toISOString(),
+        syncedAt: nowIso,
         syncSource: CANONICAL_CMS_SEED_SOURCE,
         lastCheckedMs: Date.now(),
       };
@@ -143,6 +188,8 @@ async function ensureInitialFirestoreSeed() {
         updatedAt: new Date().toISOString(),
       });
     }
+
+    await seedVantageCatalogInFirestore(false);
   } catch (err) {
     console.warn('Initial seed check skipped:', err?.message || err);
   }
@@ -166,7 +213,7 @@ async function verifyAdminUser(req) {
   const decoded = await verifyBearerUser(req);
   const email = (decoded.email || '').toLowerCase();
   if (!decoded.email_verified || email !== PRIMARY_OWNER_EMAIL.toLowerCase()) {
-    const err = new Error('Forbidden: Verified primary owner privileges required');
+    const err = new Error('Forbidden: Verified owner privileges required');
     err.status = 403;
     throw err;
   }
@@ -201,15 +248,13 @@ async function dispatchOmnichannelNotification(eventKey, vars, clientEmail, clie
   } catch {}
 
   const tpl = cfg?.templates?.[eventKey] || {
-    subject: `Desk for CEOs — ${eventKey} (${vars.order_ref || ''})`,
-    emailBody: `Reference ${vars.order_ref || ''} for ${vars.client_name || ''} (${vars.delivery_city || ''}).`,
-    whatsappBody: `Desk for CEOs: ${eventKey} — Ref ${vars.order_ref || ''}.`,
-    smsBody: `Desk for CEOs: Ref ${vars.order_ref || ''} confirmed.`,
+    subject: `VANTAGE — ${eventKey} (${vars.order_ref || ''})`,
+    emailBody: `Order ${vars.order_ref || ''} for ${vars.client_name || ''} (${vars.delivery_city || ''}). Total: INR ${vars.total_inr || ''}.`,
+    whatsappBody: `VANTAGE: ${eventKey} — Ref ${vars.order_ref || ''}.`,
+    smsBody: `VANTAGE: Order ${vars.order_ref || ''} confirmed.`,
   };
 
   const results = [];
-
-  // 1. Email via Resend API
   const resendKey = cfg?.resendApiKey || process.env.RESEND_API_KEY || '';
   if (cfg?.emailEnabled !== false) {
     const recipients = [
@@ -230,7 +275,7 @@ async function dispatchOmnichannelNotification(eventKey, vars, clientEmail, clie
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            from: `${cfg?.senderName || 'Desk for CEOs'} <${cfg?.senderEmail || 'onboarding@resend.dev'}>`,
+            from: `${cfg?.senderName || 'VANTAGE Support'} <${cfg?.senderEmail || 'onboarding@resend.dev'}>`,
             to: uniqueRecipients,
             subject: interpolateTemplate(tpl.subject, vars),
             text: interpolateTemplate(tpl.emailBody, vars),
@@ -238,58 +283,36 @@ async function dispatchOmnichannelNotification(eventKey, vars, clientEmail, clie
         });
         const rJson = await res.json().catch(() => ({}));
         const status = res.ok ? 'delivered' : `http_${res.status}`;
-        await logDispatch(
-          'email_resend',
-          eventKey,
-          uniqueRecipients.join(', '),
-          status,
-          rJson.id || rJson.message || 'Resend API called'
-        );
+        await logDispatch('email_resend', eventKey, uniqueRecipients.join(', '), status, rJson.id || rJson.message || 'Resend API called');
         results.push(`Email: ${status}`);
       } catch (e) {
         await logDispatch('email_resend', eventKey, uniqueRecipients.join(', '), 'error', e.message);
         results.push('Email: error');
       }
     } else {
-      await logDispatch(
-        'email_queued',
-        eventKey,
-        uniqueRecipients.join(', ') || PRIMARY_OWNER_EMAIL,
-        'logged_awaiting_resend_key',
-        interpolateTemplate(tpl.subject, vars)
-      );
-      results.push('Email: logged (add Resend API key in Admin -> Notifications for live SMTP)');
+      await logDispatch('email_queued', eventKey, uniqueRecipients.join(', ') || PRIMARY_OWNER_EMAIL, 'logged_awaiting_resend_key', interpolateTemplate(tpl.subject, vars));
+      results.push('Email: logged (add Resend key in Admin -> Notifications)');
     }
   }
 
-  // 2. WhatsApp Business Cloud API
   if (cfg?.whatsappEnabled && cfg?.whatsappPhoneNumberId && cfg?.whatsappAccessToken) {
     const targetWa = (clientPhone || cfg.whatsappAdminNumber || '').replace(/[^0-9]/g, '');
     if (targetWa) {
       try {
-        const waRes = await fetch(
-          `https://graph.facebook.com/v20.0/${encodeURIComponent(cfg.whatsappPhoneNumberId)}/messages`,
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${cfg.whatsappAccessToken}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              messaging_product: 'whatsapp',
-              to: targetWa,
-              type: 'text',
-              text: { body: interpolateTemplate(tpl.whatsappBody, vars) },
-            }),
-          }
-        );
-        await logDispatch(
-          'whatsapp',
-          eventKey,
-          targetWa,
-          waRes.ok ? 'delivered' : `http_${waRes.status}`,
-          'Meta Cloud API'
-        );
+        const waRes = await fetch(`https://graph.facebook.com/v20.0/${encodeURIComponent(cfg.whatsappPhoneNumberId)}/messages`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${cfg.whatsappAccessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            messaging_product: 'whatsapp',
+            to: targetWa,
+            type: 'text',
+            text: { body: interpolateTemplate(tpl.whatsappBody, vars) },
+          }),
+        });
+        await logDispatch('whatsapp', eventKey, targetWa, waRes.ok ? 'delivered' : `http_${waRes.status}`, 'Meta Cloud API');
         results.push(`WhatsApp: ${waRes.ok ? 'delivered' : waRes.status}`);
       } catch (e) {
         await logDispatch('whatsapp', eventKey, targetWa, 'error', e.message);
@@ -297,7 +320,6 @@ async function dispatchOmnichannelNotification(eventKey, vars, clientEmail, clie
     }
   }
 
-  // 3. SMS (MSG91)
   if (cfg?.smsEnabled && cfg?.smsAuthKey && clientPhone) {
     const mobile = clientPhone.replace(/[^0-9]/g, '');
     try {
@@ -309,18 +331,12 @@ async function dispatchOmnichannelNotification(eventKey, vars, clientEmail, clie
         },
         body: JSON.stringify({
           template_id: cfg.smsDltTemplateId || '',
-          sender: cfg.smsSenderId || 'DFCEOS',
+          sender: cfg.smsSenderId || 'VNTAGE',
           mobiles: mobile,
           message: interpolateTemplate(tpl.smsBody, vars),
         }),
       });
-      await logDispatch(
-        'sms_msg91',
-        eventKey,
-        mobile,
-        smsRes.ok ? 'delivered' : `http_${smsRes.status}`,
-        'MSG91 DLT API'
-      );
+      await logDispatch('sms_msg91', eventKey, mobile, smsRes.ok ? 'delivered' : `http_${smsRes.status}`, 'MSG91 DLT API');
       results.push(`SMS: ${smsRes.ok ? 'delivered' : smsRes.status}`);
     } catch (e) {
       await logDispatch('sms_msg91', eventKey, mobile, 'error', e.message);
@@ -339,16 +355,9 @@ async function syncOrderToZohoInvoice(orderDocId, orderData) {
   } catch {}
 
   const fallbackInvoiceNo =
-    orderData.zohoInvoiceNumber ||
-    `DFC-GST-2627-${String(Math.floor(1000 + Math.random() * 9000))}`;
+    orderData.zohoInvoiceNumber || `VNT-GST-2627-${String(Math.floor(1000 + Math.random() * 9000))}`;
 
-  if (
-    zohoCfg?.enabled &&
-    zohoCfg?.organizationId &&
-    zohoCfg?.clientId &&
-    zohoCfg?.clientSecret &&
-    zohoCfg?.refreshToken
-  ) {
+  if (zohoCfg?.enabled && zohoCfg?.organizationId && zohoCfg?.clientId && zohoCfg?.clientSecret && zohoCfg?.refreshToken) {
     const dc = zohoCfg.dataCenter || 'in';
     try {
       const tokenParams = new URLSearchParams({
@@ -357,48 +366,37 @@ async function syncOrderToZohoInvoice(orderDocId, orderData) {
         client_secret: zohoCfg.clientSecret,
         grant_type: 'refresh_token',
       });
-      const tokRes = await fetch(
-        `https://accounts.zoho.${dc}/oauth/v2/token?${tokenParams.toString()}`,
-        { method: 'POST' }
-      );
+      const tokRes = await fetch(`https://accounts.zoho.${dc}/oauth/v2/token?${tokenParams.toString()}`, { method: 'POST' });
       const tokJson = await tokRes.json();
-      if (!tokJson.access_token) {
-        throw new Error(tokJson.error || 'Zoho OAuth token refresh failed');
-      }
+      if (!tokJson.access_token) throw new Error(tokJson.error || 'Zoho OAuth token refresh failed');
 
       let items = [];
-      try {
-        items = JSON.parse(orderData.itemsJson || '[]');
-      } catch {}
+      try { items = JSON.parse(orderData.itemsJson || '[]'); } catch {}
 
       const zohoPayload = {
         customer_name: orderData.companyName || orderData.clientName,
         gst_no: orderData.gstin || undefined,
         place_of_supply: orderData.billingState === 'Rajasthan' ? 'RJ' : undefined,
         reference_number: orderData.orderRef,
+        discount: orderData.discountInr || 0,
         line_items: items.map((it) => ({
           name: it.name,
-          description: `${it.subtitle || ''} · ${it.dimensions || ''}`,
+          description: `${it.sku || ''} · ${it.variantLabel || ''}`,
           rate: it.unitPriceInr,
           quantity: it.quantity || 1,
           hsn_or_sac: it.hsn || '940330',
         })),
-        notes: 'Desk for CEOs Atelier · Full 18% B2B GST Input Tax Credit Schedule.',
+        notes: 'VANTAGE Workspace Engineering · 18% GST Input Tax Credit Schedule.',
       };
 
-      const invRes = await fetch(
-        `https://www.zohoapis.${dc}/books/v3/invoices?organization_id=${encodeURIComponent(
-          zohoCfg.organizationId
-        )}`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Zoho-oauthtoken ${tokJson.access_token}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(zohoPayload),
-        }
-      );
+      const invRes = await fetch(`https://www.zohoapis.${dc}/books/v3/invoices?organization_id=${encodeURIComponent(zohoCfg.organizationId)}`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Zoho-oauthtoken ${tokJson.access_token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(zohoPayload),
+      });
       const invJson = await invRes.json();
       if (invRes.ok && invJson.invoice) {
         const zohoNumber = invJson.invoice.invoice_number || fallbackInvoiceNo;
@@ -417,22 +415,15 @@ async function syncOrderToZohoInvoice(orderDocId, orderData) {
     }
   }
 
-  // Ensure deterministic GST invoice number is attached for printable Tax/Proforma Invoice
   await adminDb.collection('orders').doc(orderDocId).update({
     zohoInvoiceNumber: fallbackInvoiceNo,
     updatedAt: new Date().toISOString(),
   });
-  await logDispatch(
-    'zoho_books',
-    'gst_voucher_assigned',
-    orderData.clientName,
-    'ready',
-    `${fallbackInvoiceNo} (populate Zoho OAuth credentials in Admin -> Zoho for cloud push)`
-  );
+  await logDispatch('zoho_books', 'gst_voucher_assigned', orderData.clientName, 'ready', fallbackInvoiceNo);
   return { ok: true, invoiceNumber: fallbackInvoiceNo, source: 'local_gst_ledger' };
 }
 
-/* ---------------- EXPRESS SERVER ---------------- */
+/* ---------------- EXPRESS APP ---------------- */
 const app = express();
 app.use(compression());
 app.use(
@@ -444,16 +435,10 @@ app.use(
   })
 );
 
-// 1. Health Check
 app.get('/api/health', (_req, res) => {
-  res.json({
-    status: 'ok',
-    service: 'desk-for-ceos',
-    timestamp: new Date().toISOString(),
-  });
+  res.json({ status: 'ok', service: 'vantage-workspace', timestamp: new Date().toISOString() });
 });
 
-// 2. Dynamic /robots.txt & /sitemap.xml driven by Admin SEO Manager
 app.get('/robots.txt', async (req, res) => {
   let baseUrl = `${req.protocol}://${req.get('host')}`;
   try {
@@ -473,39 +458,14 @@ app.get('/sitemap.xml', async (req, res) => {
       baseUrl = snap.data().seo.canonicalBaseUrl.replace(/\/$/, '');
     }
   } catch {}
-
-  const routes = [
-    '/',
-    '/product/chatush',
-    '/product/sthapatya',
-    '/product/vistara',
-    '/product/vyuh',
-    '/product/upakarana',
-    '/product/simhasana',
-    '/bespoke-desks',
-    '/price-list',
-    '/about',
-    '/contact',
-    '/privacy',
-  ];
+  const routes = ['/', '/configure', '/accessories', '/chairs', '/compare', '/support', '/privacy'];
   const nowIso = new Date().toISOString();
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes
-  .map(
-    (r) => `  <url>
-    <loc>${baseUrl}${r}</loc>
-    <lastmod>${nowIso}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${r === '/' ? '1.0' : '0.8'}</priority>
-  </url>`
-  )
-  .join('\n')}
-</urlset>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes
+    .map((r) => `  <url><loc>${baseUrl}${r}</loc><lastmod>${nowIso}</lastmod><priority>${r === '/' ? '1.0' : '0.8'}</priority></url>`)
+    .join('\n')}\n</urlset>`;
   res.type('application/xml').send(xml);
 });
 
-// 3. Live Google Drive CMS Endpoints
 async function refreshDriveCmsIfEligible(force = false) {
   const now = Date.now();
   if (!force && now - cmsMemoryCache.lastCheckedMs < 60_000) {
@@ -524,12 +484,7 @@ async function refreshDriveCmsIfEligible(force = false) {
   const exportedText = await tryFetchGoogleDocTxtExport(docId);
   if (exportedText) {
     const syncedAt = new Date().toISOString();
-    cmsMemoryCache = {
-      rawText: exportedText,
-      syncedAt,
-      syncSource: 'google-doc-live-export',
-      lastCheckedMs: now,
-    };
+    cmsMemoryCache = { rawText: exportedText, syncedAt, syncSource: 'google-doc-live-export', lastCheckedMs: now };
     try {
       await adminDb.collection('site_settings').doc('cms_content').set({
         docId,
@@ -542,7 +497,6 @@ async function refreshDriveCmsIfEligible(force = false) {
     return { refreshed: true, ...cmsMemoryCache };
   }
 
-  // Otherwise read latest Firestore snapshot
   try {
     const cmsSnap = await adminDb.collection('site_settings').doc('cms_content').get();
     if (cmsSnap.exists && cmsSnap.data()?.rawText) {
@@ -555,29 +509,55 @@ async function refreshDriveCmsIfEligible(force = false) {
       };
     }
   } catch {}
-
   return { refreshed: false, ...cmsMemoryCache };
 }
 
+// Public Hydration Endpoint — serves live Firestore products, inventory, customization config, promotions, settings & CMS
 app.get('/api/public-data', async (_req, res) => {
-  const state = await refreshDriveCmsIfEligible(false);
+  const cmsState = await refreshDriveCmsIfEligible(false);
   let publicSettings = null;
-  const catalogOverrides = {};
+  let products = SEED_PRODUCTS;
+  let inventory = SEED_INVENTORY;
+  let customizationConfig = SEED_CUSTOMIZATION_CONFIG;
+  let promotions = SEED_PROMOTIONS;
+
   try {
-    const pubSnap = await adminDb.collection('site_settings').doc('public').get();
+    const [pubSnap, prodSnap, invSnap, cfgSnap, promoSnap] = await Promise.all([
+      adminDb.collection('site_settings').doc('public').get(),
+      adminDb.collection('products').limit(200).get(),
+      adminDb.collection('inventory').limit(500).get(),
+      adminDb.collection('customization_config').doc('desk_builder').get(),
+      adminDb.collection('promotions').limit(50).get(),
+    ]);
+
     if (pubSnap.exists) publicSettings = pubSnap.data();
-    const catSnap = await adminDb.collection('catalog_items').limit(100).get();
-    catSnap.forEach((d) => {
-      catalogOverrides[d.id] = { ...d.data(), id: d.id };
-    });
-  } catch {}
+    if (!prodSnap.empty) {
+      products = prodSnap.docs
+        .map((d) => ({ ...d.data(), id: d.id }))
+        .sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
+    }
+    if (!invSnap.empty) {
+      inventory = invSnap.docs.map((d) => ({ ...d.data(), sku: d.id }));
+    }
+    if (cfgSnap.exists) {
+      customizationConfig = { ...cfgSnap.data(), id: cfgSnap.id };
+    }
+    if (!promoSnap.empty) {
+      promotions = promoSnap.docs.map((d) => ({ ...d.data(), id: d.id }));
+    }
+  } catch (err) {
+    console.warn('Firestore public-data fallback used:', err?.message || err);
+  }
 
   res.json({
-    cmsRawText: state.rawText,
-    cmsSyncedAt: state.syncedAt,
-    cmsSyncSource: state.syncSource,
+    products,
+    inventory,
+    customizationConfig,
+    promotions,
     publicSettings,
-    catalogOverrides,
+    cmsRawText: cmsState.rawText,
+    cmsSyncedAt: cmsState.syncedAt,
+    cmsSyncSource: cmsState.syncSource,
   });
 });
 
@@ -590,8 +570,8 @@ app.all('/api/content/refresh', async (_req, res) => {
     syncedAt: state.syncedAt,
     source: state.syncSource,
     message: state.refreshed
-      ? 'Pulled fresh content directly from Google Docs export URL!'
-      : 'Serving latest Firestore CMS snapshot. (Use 1-Click OAuth Pull in /admin for private Docs, or enable Viewer link-sharing on Desk for CEOs Content for automatic 60s polling.)',
+      ? 'Pulled live copy from Google Docs!'
+      : 'Serving latest saved CMS snapshot.',
   });
 });
 
@@ -603,140 +583,239 @@ app.post('/api/cms/push', async (req, res) => {
       return res.status(400).json({ error: 'Invalid CMS document text.' });
     }
     const syncedAt = new Date().toISOString();
-    const sectionsCount = parseSectionsSummary(rawText);
     await adminDb.collection('site_settings').doc('cms_content').set({
       docId: docId || DEFAULT_DRIVE_CMS_DOC_ID,
       rawText,
-      parsed: sectionsCount,
+      parsed: parseSectionsSummary(rawText),
       syncedAt,
       syncSource: syncSource || 'admin-oauth-push',
     });
-    cmsMemoryCache = {
-      rawText,
-      syncedAt,
-      syncSource: syncSource || 'admin-oauth-push',
-      lastCheckedMs: Date.now(),
-    };
-    res.json({ ok: true, syncedAt, sectionsCount });
+    cmsMemoryCache = { rawText, syncedAt, syncSource: syncSource || 'admin-oauth-push', lastCheckedMs: Date.now() };
+    res.json({ ok: true, syncedAt });
   } catch (err) {
-    res.status(err.status || 500).json({ error: err.message || 'CMS push failed' });
+    res.status(err.status || 500).json({ error: err.message });
   }
 });
 
-// 4. Admin Identity Check
+// Newsletter lead capture — unlocks WELCOME2000 promo code
+app.post('/api/newsletter/subscribe', async (req, res) => {
+  try {
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const source = String(req.body?.source || 'footer').slice(0, 60);
+    if (!email || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+      return res.status(400).json({ error: 'Please enter a valid email address.' });
+    }
+    await adminDb.collection('newsletter_leads').add({
+      email,
+      source,
+      promoUnlocked: 'WELCOME2000',
+      createdAt: new Date().toISOString(),
+    });
+    res.json({
+      ok: true,
+      promoCode: 'WELCOME2000',
+      message: 'Unlocked! Use code WELCOME2000 at checkout for ₹2,000 OFF orders above ₹40,000.',
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Subscription failed.' });
+  }
+});
+
+// Admin Inventory & Catalog Utilities
+app.post('/api/admin/reseed-catalog', async (req, res) => {
+  try {
+    await verifyAdminUser(req);
+    const result = await seedVantageCatalogInFirestore(true);
+    res.json({ ok: true, ...result, message: `Reseeded ${SEED_PRODUCTS.length} products and ${SEED_INVENTORY.length} inventory SKUs.` });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+app.post('/api/admin/inventory/restock-low', async (req, res) => {
+  try {
+    await verifyAdminUser(req);
+    const addQty = Math.max(1, Math.min(500, Math.round(Number(req.body?.addQty) || 25)));
+    const snap = await adminDb.collection('inventory').get();
+    const batch = adminDb.batch();
+    let count = 0;
+    const nowIso = new Date().toISOString();
+    snap.forEach((d) => {
+      const data = d.data();
+      if ((Number(data.stockOnHand) || 0) <= (Number(data.reorderPoint) || 5)) {
+        const nextQty = (Number(data.stockOnHand) || 0) + addQty;
+        batch.update(d.ref, {
+          stockOnHand: nextQty,
+          leadTimeLabel: 'In Stock · Ships in 24–48 hrs',
+          updatedAt: nowIso,
+        });
+        count += 1;
+      }
+    });
+    if (count > 0) await batch.commit();
+    res.json({ ok: true, restockedSkus: count, message: count > 0 ? `Restocked ${count} low/zero-stock SKUs (+${addQty} units each).` : 'All SKUs are already above reorder threshold.' });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
 app.get('/api/admin/me', async (req, res) => {
   try {
     const decoded = await verifyBearerUser(req);
-    const isAdmin =
-      Boolean(decoded.email_verified) &&
-      (decoded.email || '').toLowerCase() === PRIMARY_OWNER_EMAIL.toLowerCase();
+    const isAdmin = Boolean(decoded.email_verified) && (decoded.email || '').toLowerCase() === PRIMARY_OWNER_EMAIL.toLowerCase();
     res.json({ email: decoded.email, isAdmin });
   } catch (err) {
     res.status(err.status || 401).json({ error: err.message });
   }
 });
 
-// 5. Ergonomic & Spatial Brief Audit (Gemini 2.5 Flash + Deterministic Karkhana Analyzer Fallback)
-function buildDeterministicErgonomicAudit(brief) {
-  const cabinW = Number(brief.cabinWidthCm) || 400;
-  const cabinD = Number(brief.cabinDepthCm) || 350;
-  const monitors = Number(brief.monitorCount) || 2;
-  const diagIn = Number(brief.monitorSizeInches) || 32;
-
-  const recWidthCm = Math.min(220, Math.max(140, Math.round(cabinW * 0.44)));
-  const recDepthCm = diagIn >= 32 || monitors >= 2 ? 85 : 75;
-  const rearChairClearanceCm = cabinD - recDepthCm;
-
-  return [
-    `1. RECOMMENDED SLAB PROPORTION: ${recWidthCm} × ${recDepthCm} cm (${recWidthCm * 10} × ${recDepthCm * 10} mm) — leaves ${cabinW - recWidthCm} cm lateral circulation and ${rearChairClearanceCm} cm chair & visitor clearance inside your ${cabinW} × ${cabinD} cm cabin.`,
-    `2. OPTICAL VIEWING GEOMETRY: For ${monitors} × ${diagIn}" display(s), ${recDepthCm} cm slab depth paired with a Bahu gas-spring arm maintains a 740–820 mm focal plane without neck strain.`,
-    `3. BHARAT POWER & CABLING: Specify ${Math.max(2, Number(brief.powerModulesCount) || 2)} × Vidyut BIS IS:1293 230V + Dual 100W GaN rotary brass pucks feeding a Jhula Kutch Kala-cotton under-desk hammock and full-span Kerala coir cable trough.`,
-    `4. SEATING CLEARANCE: Simhasana ${String(brief.chairPairing || 'apex').toUpperCase()} at 48 cm seat height provides +22 mm armrest clearance beneath the 45° 21-ply Gurjan chamfer.`,
-  ].join('\n');
-}
-
-app.post('/api/brief-review', async (req, res) => {
-  const brief = req.body || {};
-  const geminiKey = process.env.GEMINI_API_KEY || '';
-  if (geminiKey) {
-    try {
-      const ai = new GoogleGenAI({ apiKey: geminiKey });
-      const prompt = `You are the Principal Ergonomic & Furniture Architect at Desk for CEOs (The Jaipur Karkhana). Provide a concise 4-point millimeter-accurate spatial & ergonomic audit for: Cabin ${brief.cabinWidthCm}x${brief.cabinDepthCm} cm, Shape ${brief.preferredShape}, Material ${brief.preferredMaterial}, ${brief.monitorCount}x ${brief.monitorSizeInches}" displays, Sit-Stand: ${brief.needsSitStand}, Chair: ${brief.chairPairing}, Fleet Qty: ${brief.fleetQuantity}. Focus strictly on desk width/depth, viewing focal distance, BIS 230V/100W GaN Vidyut puck count, and Simhasana armrest-to-chamfer clearance.`;
-      const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: prompt,
-      });
-      if (response.text) {
-        return res.json({ auditReport: response.text, engine: 'gemini-2.5-flash' });
-      }
-    } catch {
-      // Fall through cleanly to deterministic analyzer
-    }
-  }
-  res.json({
-    auditReport: buildDeterministicErgonomicAudit(brief),
-    engine: 'karkhana-cad-analyzer',
-  });
-});
-
-// 6. Bespoke Brief Enquiry Notification Trigger
-app.post('/api/enquiry', async (req, res) => {
-  try {
-    const decoded = await verifyBearerUser(req);
-    const body = req.body || {};
-    const ref = body.referenceCode || `DFC-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-
-    console.log(
-      JSON.stringify({
-        severity: 'INFO',
-        event: 'desk_for_ceos_bespoke_enquiry',
-        reference: ref,
-        uid: decoded.uid,
-        deliveryCity: body.deliveryCity,
-      })
-    );
-
-    await dispatchOmnichannelNotification(
-      'bespoke_brief_received',
-      {
-        order_ref: ref,
-        client_name: body.clientName || decoded.name || 'Executive Client',
-        delivery_city: body.deliveryCity || 'India',
-        gstin: body.gstin || 'N/A',
-      },
-      decoded.email || body.ownerEmail,
-      body.phone
-    );
-
-    res.json({ ok: true, reference: ref });
-  } catch (err) {
-    res.status(err.status || 500).json({ error: err.message });
-  }
-});
-
-// 7. Payment Gateway Order Creation & Verification (Razorpay Live/Test + B2B Proforma)
+// Atomic Inventory Deduction + Promo Validation + GST Order Creation
 app.post('/api/payments/create-order', async (req, res) => {
   try {
     const decoded = await verifyBearerUser(req);
     const body = req.body || {};
     const items = Array.isArray(body.items) ? body.items : [];
     if (items.length === 0) {
-      return res.status(400).json({ error: 'Cart BOM is empty.' });
+      return res.status(400).json({ error: 'Your cart is empty.' });
     }
 
-    const subtotalInr = Math.max(0, Math.round(Number(body.subtotalInr) || 0));
+    // Aggregate requested quantities per SKU
+    const qtyBySku = new Map();
+    for (const it of items) {
+      const sku = String(it.sku || it.skuCode || '').trim();
+      const qty = Math.max(1, Math.round(Number(it.quantity) || 1));
+      if (sku) qtyBySku.set(sku, (qtyBySku.get(sku) || 0) + qty);
+    }
+
+    // Compute authoritative subtotal from Firestore /products (fallback SEED_PRODUCTS) rather than trusting client unitPriceInr
+    const prodSnap = await adminDb.collection('products').get().catch(() => null);
+    const catalogProducts = prodSnap && !prodSnap.empty ? prodSnap.docs.map((d) => ({ ...d.data(), id: d.id })) : SEED_PRODUCTS;
+    const skuPriceMap = new Map();
+    for (const prod of catalogProducts) {
+      try {
+        const vs = JSON.parse(prod.variantsJson || '[]');
+        for (const v of vs) {
+          skuPriceMap.set(v.sku, {
+            priceInr: Number(v.priceInr) || Number(prod.basePriceInr) || 0,
+            bundlePriceInr: Number(v.bundlePriceInr) || Number(v.priceInr) || 0,
+            name: prod.name,
+            hsn: prod.hsn,
+          });
+        }
+      } catch {}
+    }
+
+    const sanitizedItems = [];
+    const safeQtyBySku = new Map();
+    for (const it of items) {
+      const sku = String(it.sku || it.skuCode || '').trim();
+      const authMeta = skuPriceMap.get(sku);
+      if (!authMeta) {
+        return res.status(400).json({ error: `Unknown product SKU: ${sku}` });
+      }
+      const qty = Math.max(1, Math.min(50, Math.round(Number(it.quantity) || 1)));
+      const unitPriceInr = Math.min(
+        authMeta.priceInr,
+        Math.max(authMeta.bundlePriceInr, Math.round(Number(it.unitPriceInr) || authMeta.priceInr))
+      );
+      safeQtyBySku.set(sku, Math.min(50, (safeQtyBySku.get(sku) || 0) + qty));
+      sanitizedItems.push({
+        sku,
+        name: authMeta.name,
+        variantLabel: String(it.variantLabel || '').slice(0, 140),
+        hsn: authMeta.hsn || '940330',
+        unitPriceInr,
+        quantity: qty,
+      });
+    }
+    qtyBySku.clear();
+    for (const [k, v] of safeQtyBySku.entries()) qtyBySku.set(k, v);
+
+    const rawSubtotalInr = Math.max(
+      0,
+      Math.round(sanitizedItems.reduce((sum, it) => sum + it.unitPriceInr * it.quantity, 0))
+    );
+
+    let discountInr = 0;
+    let appliedPromoCode = '';
+    const manualCode = String(body.promoCode || '').trim().toUpperCase();
+    try {
+      const promoSnap = await adminDb.collection('promotions').get();
+      const promos = promoSnap.empty ? SEED_PROMOTIONS : promoSnap.docs.map((d) => ({ ...d.data(), id: d.id }));
+      const nowMs = Date.now();
+      const eligible = promos.filter((p) => p.active && (!p.endsAt || new Date(p.endsAt).getTime() > nowMs));
+      const calcVal = (p) =>
+        p.discountType === 'percent' ? Math.round((rawSubtotalInr * p.discountValue) / 100) : Math.round(p.discountValue);
+
+      for (const p of eligible.filter((x) => x.autoApply)) {
+        if (rawSubtotalInr >= p.minSpendInr) {
+          const dVal = calcVal(p);
+          if (dVal > discountInr) {
+            discountInr = dVal;
+            appliedPromoCode = p.code;
+          }
+        }
+      }
+      if (manualCode) {
+        const m = eligible.find((x) => String(x.code || '').toUpperCase() === manualCode);
+        if (m && rawSubtotalInr >= m.minSpendInr) {
+          const mVal = calcVal(m);
+          if (mVal >= discountInr) {
+            discountInr = mVal;
+            appliedPromoCode = m.code;
+          }
+        }
+      }
+    } catch {}
+
+    const subtotalInr = Math.max(0, rawSubtotalInr - Math.min(rawSubtotalInr, discountInr));
     const totalGst = Math.round(subtotalInr * 0.18);
     const isRaj = body.billingState === 'Rajasthan';
     const cgstInr = isRaj ? Math.round(subtotalInr * 0.09) : 0;
     const sgstInr = isRaj ? totalGst - cgstInr : 0;
     const igstInr = isRaj ? 0 : totalGst;
     const totalInclGstInr = subtotalInr + totalGst;
-    const payableNowInr = Math.max(
-      1,
-      Math.min(totalInclGstInr, Math.round(Number(body.payableNowInr) || totalInclGstInr))
-    );
+    const payableNowInr = totalInclGstInr;
+    const orderRef = `VNT-2027-${Math.floor(1000 + Math.random() * 9000)}`;
 
-    const orderRef = `DFC-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    // Atomic Firestore transaction to verify stock and decrement stockOnHand / increment reservedQty
+    await adminDb.runTransaction(async (tx) => {
+      const invEntries = Array.from(qtyBySku.entries());
+      const snaps = [];
+      for (const [sku] of invEntries) {
+        const ref = adminDb.collection('inventory').doc(sku);
+        snaps.push({ sku, ref, snap: await tx.get(ref) });
+      }
+      for (const { sku, ref, snap } of snaps) {
+        if (!snap.exists) continue;
+        const reqQty = qtyBySku.get(sku) || 1;
+        const inv = snap.data();
+        const onHand = Number(inv.stockOnHand) || 0;
+        const allowBackorder = Boolean(inv.allowBackorder);
+        if (onHand < reqQty && !allowBackorder) {
+          const err = new Error(`Insufficient stock for SKU ${sku} (${inv.variantLabel || sku}). Available: ${onHand}.`);
+          err.status = 409;
+          throw err;
+        }
+        const nextStock = Math.max(0, onHand - reqQty);
+        const nextReserved = (Number(inv.reservedQty) || 0) + reqQty;
+        const nextLabel =
+          nextStock <= 0
+            ? allowBackorder
+              ? 'Pre-Order · Wave 2 Ships in 18 Days'
+              : 'Sold Out'
+            : nextStock <= (Number(inv.reorderPoint) || 5)
+              ? `Low Stock · Only ${nextStock} left`
+              : inv.leadTimeLabel || 'In Stock · Ships in 24–48 hrs';
+
+        tx.update(ref, {
+          stockOnHand: nextStock,
+          reservedQty: nextReserved,
+          leadTimeLabel: nextLabel,
+          updatedAt: new Date().toISOString(),
+        });
+      }
+    });
 
     let paySecret = {};
     try {
@@ -751,7 +830,6 @@ app.post('/api/payments/create-order', async (req, res) => {
     let gatewayMode = 'proforma';
 
     if (body.paymentChoice === 'gateway' && rzpKeyId && rzpKeySecret) {
-      const amountPaise = payableNowInr * 100;
       const basicAuth = Buffer.from(`${rzpKeyId}:${rzpKeySecret}`).toString('base64');
       const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
         method: 'POST',
@@ -760,21 +838,20 @@ app.post('/api/payments/create-order', async (req, res) => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          amount: amountPaise,
+          amount: payableNowInr * 100,
           currency: 'INR',
           receipt: orderRef,
           notes: {
             clientName: String(body.clientName || ''),
             gstin: String(body.gstin || ''),
             deliveryCity: String(body.deliveryCity || ''),
+            promoCode: appliedPromoCode,
           },
         }),
       });
       const rzpJson = await rzpRes.json();
       if (!rzpRes.ok || !rzpJson.id) {
-        throw new Error(
-          rzpJson?.error?.description || 'Razorpay order initialization failed. Check API keys in Admin Panel.'
-        );
+        throw new Error(rzpJson?.error?.description || 'Razorpay order creation failed.');
       }
       razorpayOrderId = rzpJson.id;
       gatewayMode = 'razorpay_live';
@@ -782,38 +859,35 @@ app.post('/api/payments/create-order', async (req, res) => {
       gatewayMode = 'sandbox_instant';
     }
 
-    const initialPaymentStatus =
-      gatewayMode === 'razorpay_live'
-        ? 'awaiting_gateway'
-        : gatewayMode === 'sandbox_instant'
-          ? 'advance_paid_sandbox'
-          : 'pending_proforma';
-
-    const initialProductionStatus =
-      gatewayMode === 'sandbox_instant' ? 'advance_confirmed' : 'quote_issued';
-
     const nowIso = new Date().toISOString();
     const orderRecord = {
       ownerId: decoded.uid,
-      ownerEmail: decoded.email || '',
+      ...(decoded.email ? { ownerEmail: decoded.email } : {}),
       orderRef,
-      clientName: String(body.clientName || decoded.name || 'Executive Client').slice(0, 150),
+      clientName: String(body.clientName || decoded.name || 'VANTAGE Client').slice(0, 150),
       companyName: String(body.companyName || '').slice(0, 190),
       gstin: String(body.gstin || '').slice(0, 20),
       phone: String(body.phone || '').slice(0, 30),
       billingState: String(body.billingState || 'Maharashtra').slice(0, 60),
       deliveryCity: String(body.deliveryCity || 'Mumbai').slice(0, 60),
       shippingAddress: String(body.shippingAddress || '').slice(0, 580),
-      itemsJson: JSON.stringify(items).slice(0, 39000),
+      itemsJson: JSON.stringify(sanitizedItems).slice(0, 39000),
       subtotalInr,
+      discountInr,
+      promoCode: appliedPromoCode,
       cgstInr,
       sgstInr,
       igstInr,
       totalInclGstInr,
       payableNowInr,
       paymentMethod: gatewayMode,
-      paymentStatus: initialPaymentStatus,
-      productionStatus: initialProductionStatus,
+      paymentStatus:
+        gatewayMode === 'razorpay_live'
+          ? 'awaiting_gateway'
+          : gatewayMode === 'sandbox_instant'
+            ? 'paid_sandbox'
+            : 'pending_proforma',
+      productionStatus: 'order_confirmed',
       razorpayOrderId,
       zohoInvoiceNumber: '',
       zohoInvoiceUrl: '',
@@ -822,12 +896,10 @@ app.post('/api/payments/create-order', async (req, res) => {
     };
 
     const docRef = await adminDb.collection('orders').add(orderRecord);
-
     let zohoInvoiceNumber = '';
     if (gatewayMode !== 'razorpay_live') {
       const zohoRes = await syncOrderToZohoInvoice(docRef.id, orderRecord);
       zohoInvoiceNumber = zohoRes.invoiceNumber;
-
       await dispatchOmnichannelNotification(
         'order_confirmed',
         {
@@ -837,7 +909,7 @@ app.post('/api/payments/create-order', async (req, res) => {
           delivery_city: orderRecord.deliveryCity,
           gstin: orderRecord.gstin || 'Unregistered',
           invoice_no: zohoInvoiceNumber,
-          production_stage: initialProductionStatus,
+          production_stage: 'order_confirmed',
         },
         decoded.email,
         orderRecord.phone
@@ -852,54 +924,47 @@ app.post('/api/payments/create-order', async (req, res) => {
       razorpayKeyId: gatewayMode === 'razorpay_live' ? rzpKeyId : '',
       razorpayOrderId,
       amountPaise: payableNowInr * 100,
+      discountInr,
+      promoCode: appliedPromoCode,
       zohoInvoiceNumber,
     });
   } catch (err) {
-    res.status(err.status || 500).json({ error: err.message || 'Order creation failed' });
+    res.status(err.status || 500).json({ error: err.message || 'Order creation failed.' });
   }
 });
 
 app.post('/api/payments/verify', async (req, res) => {
   try {
     const decoded = await verifyBearerUser(req);
-    const { orderDocId, razorpay_order_id, razorpay_payment_id, razorpay_signature } =
-      req.body || {};
-
+    const { orderDocId, razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
     const orderRef = adminDb.collection('orders').doc(String(orderDocId));
     const orderSnap = await orderRef.get();
-    if (!orderSnap.exists) {
-      return res.status(404).json({ error: 'Order record not found.' });
-    }
+    if (!orderSnap.exists) return res.status(404).json({ error: 'Order not found.' });
     const ord = orderSnap.data();
-    if (ord.ownerId !== decoded.uid) {
-      return res.status(403).json({ error: 'Order ownership mismatch.' });
-    }
+    if (ord.ownerId !== decoded.uid) return res.status(403).json({ error: 'Order ownership mismatch.' });
 
     const paySnap = await adminDb.collection('admin_integrations').doc('payment_gateway').get();
-    const rzpKeySecret = (
-      paySnap.data()?.config?.razorpayKeySecret ||
-      process.env.RAZORPAY_KEY_SECRET ||
-      ''
-    ).trim();
-
+    const rzpKeySecret = (paySnap.data()?.config?.razorpayKeySecret || process.env.RAZORPAY_KEY_SECRET || '').trim();
     const expectedSig = crypto
       .createHmac('sha256', rzpKeySecret)
       .update(`${razorpay_order_id}|${razorpay_payment_id}`)
       .digest('hex');
 
-    if (!rzpKeySecret || expectedSig !== razorpay_signature) {
-      return res.status(400).json({ error: 'Invalid Razorpay HMAC payment signature.' });
+    if (!ord.razorpayOrderId || razorpay_order_id !== ord.razorpayOrderId) {
+      return res.status(400).json({ error: 'Razorpay order ID mismatch.' });
+    }
+    const sigBuf = Buffer.from(String(razorpay_signature || ''), 'utf8');
+    const expBuf = Buffer.from(expectedSig, 'utf8');
+    if (!rzpKeySecret || sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+      return res.status(400).json({ error: 'Invalid Razorpay signature.' });
     }
 
-    const paidStatus =
-      ord.payableNowInr >= ord.totalInclGstInr ? 'paid_in_full' : 'advance_paid';
     await orderRef.update({
-      paymentStatus: paidStatus,
-      productionStatus: 'advance_confirmed',
+      paymentStatus: 'paid_in_full',
+      productionStatus: 'order_confirmed',
       razorpayPaymentId: razorpay_payment_id,
       updatedAt: new Date().toISOString(),
     });
-
     const zohoRes = await syncOrderToZohoInvoice(orderDocId, ord);
     await dispatchOmnichannelNotification(
       'order_confirmed',
@@ -910,60 +975,42 @@ app.post('/api/payments/verify', async (req, res) => {
         delivery_city: ord.deliveryCity,
         gstin: ord.gstin || 'Unregistered',
         invoice_no: zohoRes.invoiceNumber,
-        production_stage: 'advance_confirmed',
+        production_stage: 'order_confirmed',
       },
       ord.ownerEmail,
       ord.phone
     );
-
     res.json({ ok: true, zohoInvoiceNumber: zohoRes.invoiceNumber });
   } catch (err) {
     res.status(err.status || 500).json({ error: err.message });
   }
 });
 
-// Razorpay Asynchronous Webhook Endpoint
 app.post('/api/webhooks/razorpay', async (req, res) => {
   try {
     const signature = req.headers['x-razorpay-signature'] || '';
     const paySnap = await adminDb.collection('admin_integrations').doc('payment_gateway').get();
-    const webhookSecret = (
-      paySnap.data()?.config?.razorpayWebhookSecret ||
-      process.env.RAZORPAY_WEBHOOK_SECRET ||
-      ''
-    ).trim();
-
-    if (!webhookSecret) {
-      return res.status(400).json({ error: 'Webhook secret not configured.' });
-    }
-
-    const expected = crypto
-      .createHmac('sha256', webhookSecret)
-      .update(req.rawBody || Buffer.from(''))
-      .digest('hex');
-
-    if (expected !== signature) {
+    const webhookSecret = (paySnap.data()?.config?.razorpayWebhookSecret || process.env.RAZORPAY_WEBHOOK_SECRET || '').trim();
+    if (!webhookSecret) return res.status(400).json({ error: 'Webhook secret not configured.' });
+    const expected = crypto.createHmac('sha256', webhookSecret).update(req.rawBody || Buffer.from('')).digest('hex');
+    const sigBuf = Buffer.from(String(signature || ''), 'utf8');
+    const expBuf = Buffer.from(expected, 'utf8');
+    if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
       return res.status(401).json({ error: 'Webhook signature mismatch.' });
     }
 
     const event = req.body?.event || 'unknown';
     const rzpOrderId = req.body?.payload?.payment?.entity?.order_id || '';
     if (rzpOrderId && (event === 'payment.captured' || event === 'order.paid')) {
-      const qSnap = await adminDb
-        .collection('orders')
-        .where('razorpayOrderId', '==', rzpOrderId)
-        .limit(1)
-        .get();
+      const qSnap = await adminDb.collection('orders').where('razorpayOrderId', '==', rzpOrderId).limit(1).get();
       if (!qSnap.empty) {
-        const docSnap = qSnap.docs[0];
-        await docSnap.ref.update({
-          paymentStatus: 'advance_paid',
-          productionStatus: 'advance_confirmed',
+        await qSnap.docs[0].ref.update({
+          paymentStatus: 'paid_in_full',
+          productionStatus: 'order_confirmed',
           updatedAt: new Date().toISOString(),
         });
       }
     }
-
     await logDispatch('razorpay_webhook', event, rzpOrderId, 'verified', 'HMAC SHA256 OK');
     res.json({ ok: true });
   } catch (err) {
@@ -971,18 +1018,13 @@ app.post('/api/webhooks/razorpay', async (req, res) => {
   }
 });
 
-// 8. Admin Zoho & Notification Endpoints
 app.post('/api/zoho/test-connection', async (req, res) => {
   try {
     await verifyAdminUser(req);
     const snap = await adminDb.collection('admin_integrations').doc('zoho_books').get();
     const cfg = snap.exists ? snap.data()?.config || {} : {};
     if (!cfg.organizationId || !cfg.clientId || !cfg.clientSecret || !cfg.refreshToken) {
-      return res.json({
-        ok: true,
-        message:
-          'Local GST Invoice Engine active (DFC-GST-2627-*). Populate Zoho Organization ID + OAuth Refresh Token above to enable live Zoho Books cloud push.',
-      });
+      return res.json({ ok: true, message: 'Local GST Ledger active (VNT-GST-2627-*). Add Zoho OAuth credentials above for live cloud sync.' });
     }
     const dc = cfg.dataCenter || 'in';
     const params = new URLSearchParams({
@@ -991,17 +1033,10 @@ app.post('/api/zoho/test-connection', async (req, res) => {
       client_secret: cfg.clientSecret,
       grant_type: 'refresh_token',
     });
-    const tokRes = await fetch(`https://accounts.zoho.${dc}/oauth/v2/token?${params.toString()}`, {
-      method: 'POST',
-    });
+    const tokRes = await fetch(`https://accounts.zoho.${dc}/oauth/v2/token?${params.toString()}`, { method: 'POST' });
     const tokJson = await tokRes.json();
-    if (!tokJson.access_token) {
-      return res.json({ ok: false, message: `Zoho OAuth rejected: ${tokJson.error || 'invalid token'}` });
-    }
-    res.json({
-      ok: true,
-      message: `Connected cleanly to Zoho Books (.zoho.${dc}) Organization ${cfg.organizationId}!`,
-    });
+    if (!tokJson.access_token) return res.json({ ok: false, message: `Zoho OAuth rejected: ${tokJson.error || 'invalid token'}` });
+    res.json({ ok: true, message: `Connected to Zoho Books (.zoho.${dc}) Org ${cfg.organizationId}!` });
   } catch (err) {
     res.status(err.status || 500).json({ ok: false, message: err.message });
   }
@@ -1010,15 +1045,10 @@ app.post('/api/zoho/test-connection', async (req, res) => {
 app.post('/api/zoho/sync-invoice', async (req, res) => {
   try {
     await verifyAdminUser(req);
-    const { orderDocId } = req.body || {};
-    const snap = await adminDb.collection('orders').doc(String(orderDocId)).get();
+    const snap = await adminDb.collection('orders').doc(String(req.body?.orderDocId)).get();
     if (!snap.exists) return res.status(404).json({ ok: false, message: 'Order not found' });
     const result = await syncOrderToZohoInvoice(snap.id, snap.data());
-    res.json({
-      ok: true,
-      invoiceNumber: result.invoiceNumber,
-      message: `GST Invoice ${result.invoiceNumber} synchronized (${result.source}).`,
-    });
+    res.json({ ok: true, invoiceNumber: result.invoiceNumber, message: `GST Invoice ${result.invoiceNumber} synced (${result.source}).` });
   } catch (err) {
     res.status(err.status || 500).json({ ok: false, message: err.message });
   }
@@ -1027,25 +1057,21 @@ app.post('/api/zoho/sync-invoice', async (req, res) => {
 app.post('/api/notifications/test', async (req, res) => {
   try {
     const { decoded } = await verifyAdminUser(req);
-    const event = req.body?.event || 'order_confirmed';
     const summary = await dispatchOmnichannelNotification(
-      event,
+      req.body?.event || 'order_confirmed',
       {
-        order_ref: 'DFC-2026-TEST',
-        client_name: decoded.name || 'Kshitij Goenka',
-        total_inr: '2,42,000',
-        delivery_city: 'Jaipur',
+        order_ref: 'VNT-2027-TEST',
+        client_name: decoded.name || 'Admin',
+        total_inr: '94,900',
+        delivery_city: 'Mumbai',
         gstin: '08AAHCD4821K1Z5',
-        invoice_no: 'DFC-GST-2627-1001',
-        production_stage: 'Sitapura 5-Axis CNC Milling',
+        invoice_no: 'VNT-GST-2627-1001',
+        production_stage: 'order_confirmed',
       },
       decoded.email,
       ''
     );
-    res.json({
-      ok: true,
-      message: `Test dispatch executed (${summary.join(' · ') || 'logged to audit trail'}).`,
-    });
+    res.json({ ok: true, message: `Test notification executed (${summary.join(' · ') || 'logged'}).` });
   } catch (err) {
     res.status(err.status || 500).json({ ok: false, message: err.message });
   }
@@ -1054,12 +1080,11 @@ app.post('/api/notifications/test', async (req, res) => {
 app.post('/api/notifications/send', async (req, res) => {
   try {
     await verifyAdminUser(req);
-    const { orderDocId, event } = req.body || {};
-    const snap = await adminDb.collection('orders').doc(String(orderDocId)).get();
+    const snap = await adminDb.collection('orders').doc(String(req.body?.orderDocId)).get();
     if (!snap.exists) return res.status(404).json({ ok: false, message: 'Order not found' });
     const ord = snap.data();
     const summary = await dispatchOmnichannelNotification(
-      event || 'karkhana_production_update',
+      req.body?.event || 'order_confirmed',
       {
         order_ref: ord.orderRef,
         client_name: ord.clientName,
@@ -1078,15 +1103,9 @@ app.post('/api/notifications/send', async (req, res) => {
   }
 });
 
-// 9. Static Hashed Assets & SPA Fallback
+// Static hashed assets & SPA fallback
 if (fs.existsSync(DIST_DIR)) {
-  app.use(
-    '/assets',
-    express.static(path.join(DIST_DIR, 'assets'), {
-      maxAge: '1y',
-      immutable: true,
-    })
-  );
+  app.use('/assets', express.static(path.join(DIST_DIR, 'assets'), { maxAge: '1y', immutable: true }));
   app.use(express.static(DIST_DIR, { maxAge: '1h' }));
   app.get('*', (_req, res) => {
     res.sendFile(path.join(DIST_DIR, 'index.html'));
@@ -1095,7 +1114,6 @@ if (fs.existsSync(DIST_DIR)) {
 
 const port = Number(process.env.PORT || 8080);
 const host = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
-
 app.listen(port, host, () => {
-  console.log(`Desk for CEOs server listening on http://localhost:${port}`);
+  console.log(`VANTAGE server listening on http://localhost:${port}`);
 });

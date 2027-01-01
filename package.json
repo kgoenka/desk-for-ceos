@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Desk for CEOs — Luxury Indian Executive Workspace 3D Configurator, Storefront & Admin OS",
+  "description": "VANTAGE — Sit-to-Stand Full-Metal Desks, Magnetic Ecosystem, Configurator & Admin OS",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",

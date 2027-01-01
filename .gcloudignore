@@ -54,3 +54,8 @@ __pycache__/
 /node_modules/tailwindcss/
 /node_modules/@tailwindcss/
 /node_modules/lightningcss*/
+/node_modules/hls.js/
+/node_modules/stats-gl/
+/node_modules/@mediapipe/
+/node_modules/@babel/
+/node_modules/@types/
